@@ -151,7 +151,7 @@
         "react-dropzone": "^20.1.4",
         "react-i18next": "^17.1.2",
         "react-imask": "^7.6.1",
-        "react-router-dom": "^7.18.4",
+        "react-router-dom": "^7.18.7",
         "react-toastify": "^11.1.0",
         "sass": "^1.106.1",
         "storybook": "10.6.3",
