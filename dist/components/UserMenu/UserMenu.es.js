@@ -131,7 +131,8 @@ var w = 165, T = ({ user: T, isMobile: E, isCollapsed: D, avatarLoader: O, menuI
 							sx: {
 								gap: "8px",
 								alignItems: "center",
-								cursor: "pointer"
+								cursor: "pointer",
+								minWidth: 0
 							},
 							children: [/* @__PURE__ */ S(a, {
 								sx: {

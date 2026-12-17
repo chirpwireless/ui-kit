@@ -194,6 +194,7 @@ export const UserMenu = ({
                                                 gap: '8px',
                                                 alignItems: 'center',
                                                 cursor: 'pointer',
+                                                minWidth: 0,
                                             }}
                                         >
                                             <Avatar
