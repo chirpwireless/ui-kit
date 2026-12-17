@@ -4,6 +4,7 @@ export interface UserMenuUser {
     avatar?: string;
     name: string;
     subtitle?: string;
+    email?: string;
 }
 
 /** Optional async loader for protected avatar URLs (auth-gated). Returns a Blob to display. */

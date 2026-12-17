@@ -10,8 +10,8 @@ import { Avatar } from '../../ui/Avatar';
 import * as S from './styles';
 import type { UserMenuProps } from './types';
 
-// Organization names are ellipsised, so they must not stretch the menu — its width is set by the item labels
-const ORGANIZATION_NAME_MAX_WIDTH = 165;
+// Organization names and the email are ellipsised, so they must not stretch the menu — its width is set by the item labels
+const ELLIPSISED_TEXT_MAX_WIDTH = 165;
 
 export const UserMenu = ({
     user,
@@ -202,15 +202,32 @@ export const UserMenu = ({
                                                 userName={user.name}
                                                 loader={avatarLoader}
                                             />
-                                            <Typography
-                                                color="neutral.primary"
-                                                sx={{
-                                                    fontSize: '16px',
-                                                    lineHeight: '16px',
-                                                }}
-                                            >
-                                                {user.name}
-                                            </Typography>
+                                            <Stack direction="column" sx={{ minWidth: 0, gap: '4px' }}>
+                                                <Typography
+                                                    color="neutral.primary"
+                                                    sx={{
+                                                        fontSize: '16px',
+                                                        lineHeight: '16px',
+                                                    }}
+                                                >
+                                                    {user.name}
+                                                </Typography>
+                                                {user.email ? (
+                                                    <Typography
+                                                        variant="caption"
+                                                        color="neutral.grey4"
+                                                        title={user.email}
+                                                        sx={{
+                                                            maxWidth: ELLIPSISED_TEXT_MAX_WIDTH,
+                                                            overflow: 'hidden',
+                                                            textOverflow: 'ellipsis',
+                                                            whiteSpace: 'nowrap',
+                                                        }}
+                                                    >
+                                                        {user.email}
+                                                    </Typography>
+                                                ) : null}
+                                            </Stack>
                                         </Stack>
                                     </S.IconButton>
                                     <Stack
@@ -302,7 +319,7 @@ export const UserMenu = ({
                                                               title={org.name}
                                                               sx={{
                                                                   minWidth: 0,
-                                                                  maxWidth: ORGANIZATION_NAME_MAX_WIDTH,
+                                                                  maxWidth: ELLIPSISED_TEXT_MAX_WIDTH,
                                                                   overflow: 'hidden',
                                                                   textOverflow: 'ellipsis',
                                                                   whiteSpace: 'nowrap',
