@@ -10,8 +10,8 @@ import { Avatar } from '../../ui/Avatar';
 import * as S from './styles';
 import type { UserMenuProps } from './types';
 
-// Organization names and the email are ellipsised, so they must not stretch the menu — its width is set by the item labels
-const ELLIPSISED_TEXT_MAX_WIDTH = 165;
+// Organization names are ellipsised, so they must not stretch the menu — its width is set by the item labels
+const ORGANIZATION_NAME_MAX_WIDTH = 165;
 
 export const UserMenu = ({
     user,
@@ -187,7 +187,11 @@ export const UserMenu = ({
                                         alignItems: 'center',
                                     }}
                                 >
-                                    <S.IconButton onClick={handleMenuClick}>
+                                    {/* The email widens the menu up to its max width, so the header takes the whole row */}
+                                    <S.IconButton
+                                        onClick={handleMenuClick}
+                                        sx={{ maxWidth: 'none', flex: 1, minWidth: 0 }}
+                                    >
                                         <Stack
                                             direction="row"
                                             sx={{
@@ -198,7 +202,7 @@ export const UserMenu = ({
                                             }}
                                         >
                                             <Avatar
-                                                sx={{ width: 40, height: 40 }}
+                                                sx={{ width: 40, height: 40, flexShrink: 0 }}
                                                 avatar={user.avatar}
                                                 userName={user.name}
                                                 loader={avatarLoader}
@@ -219,7 +223,6 @@ export const UserMenu = ({
                                                         color="neutral.grey4"
                                                         title={user.email}
                                                         sx={{
-                                                            maxWidth: ELLIPSISED_TEXT_MAX_WIDTH,
                                                             overflow: 'hidden',
                                                             textOverflow: 'ellipsis',
                                                             whiteSpace: 'nowrap',
@@ -320,7 +323,7 @@ export const UserMenu = ({
                                                               title={org.name}
                                                               sx={{
                                                                   minWidth: 0,
-                                                                  maxWidth: ELLIPSISED_TEXT_MAX_WIDTH,
+                                                                  maxWidth: ORGANIZATION_NAME_MAX_WIDTH,
                                                                   overflow: 'hidden',
                                                                   textOverflow: 'ellipsis',
                                                                   whiteSpace: 'nowrap',

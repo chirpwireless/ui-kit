@@ -126,6 +126,11 @@ var w = 165, T = ({ user: T, isMobile: E, isCollapsed: D, avatarLoader: O, menuI
 					},
 					children: [/* @__PURE__ */ S(c, {
 						onClick: U,
+						sx: {
+							maxWidth: "none",
+							flex: 1,
+							minWidth: 0
+						},
 						children: /* @__PURE__ */ C(v, {
 							direction: "row",
 							sx: {
@@ -137,7 +142,8 @@ var w = 165, T = ({ user: T, isMobile: E, isCollapsed: D, avatarLoader: O, menuI
 							children: [/* @__PURE__ */ S(a, {
 								sx: {
 									width: 40,
-									height: 40
+									height: 40,
+									flexShrink: 0
 								},
 								avatar: T.avatar,
 								userName: T.name,
@@ -160,7 +166,6 @@ var w = 165, T = ({ user: T, isMobile: E, isCollapsed: D, avatarLoader: O, menuI
 									color: "neutral.grey4",
 									title: T.email,
 									sx: {
-										maxWidth: w,
 										overflow: "hidden",
 										textOverflow: "ellipsis",
 										whiteSpace: "nowrap"
