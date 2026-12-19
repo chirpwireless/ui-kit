@@ -187,30 +187,51 @@ export const UserMenu = ({
                                         alignItems: 'center',
                                     }}
                                 >
-                                    <S.IconButton onClick={handleMenuClick}>
+                                    {/* The email widens the menu up to its max width, so the header takes the whole row */}
+                                    <S.IconButton
+                                        onClick={handleMenuClick}
+                                        sx={{ maxWidth: 'none', flex: 1, minWidth: 0 }}
+                                    >
                                         <Stack
                                             direction="row"
                                             sx={{
                                                 gap: '8px',
                                                 alignItems: 'center',
                                                 cursor: 'pointer',
+                                                minWidth: 0,
                                             }}
                                         >
                                             <Avatar
-                                                sx={{ width: 40, height: 40 }}
+                                                sx={{ width: 40, height: 40, flexShrink: 0 }}
                                                 avatar={user.avatar}
                                                 userName={user.name}
                                                 loader={avatarLoader}
                                             />
-                                            <Typography
-                                                color="neutral.primary"
-                                                sx={{
-                                                    fontSize: '16px',
-                                                    lineHeight: '16px',
-                                                }}
-                                            >
-                                                {user.name}
-                                            </Typography>
+                                            <Stack direction="column" sx={{ minWidth: 0, gap: '4px' }}>
+                                                <Typography
+                                                    color="neutral.primary"
+                                                    sx={{
+                                                        fontSize: '16px',
+                                                        lineHeight: '16px',
+                                                    }}
+                                                >
+                                                    {user.name}
+                                                </Typography>
+                                                {user.email ? (
+                                                    <Typography
+                                                        variant="caption"
+                                                        color="neutral.grey4"
+                                                        title={user.email}
+                                                        sx={{
+                                                            overflow: 'hidden',
+                                                            textOverflow: 'ellipsis',
+                                                            whiteSpace: 'nowrap',
+                                                        }}
+                                                    >
+                                                        {user.email}
+                                                    </Typography>
+                                                ) : null}
+                                            </Stack>
                                         </Stack>
                                     </S.IconButton>
                                     <Stack

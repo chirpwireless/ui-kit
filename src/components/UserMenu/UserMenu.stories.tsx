@@ -64,6 +64,21 @@ export const WithNotifications: Story = {
     ),
 };
 
+export const WithEmail: Story = {
+    render: () => (
+        <div style={{ width: 280 }}>
+            <UserMenu
+                user={{ ...baseUser, email: 'john.doe.operations-team@acme-industries.example.com' }}
+                onLogout={() => {}}
+                menuItems={[{ id: 'users', label: 'Users', icon: <UserIcon />, onClick: () => {} }]}
+                organizations={[{ id: 'a', name: 'Acme Inc.' }]}
+                currentOrganizationId="a"
+                onSelectOrganization={() => {}}
+            />
+        </div>
+    ),
+};
+
 export const Collapsed: Story = {
     render: () => (
         <div style={{ width: 70 }}>

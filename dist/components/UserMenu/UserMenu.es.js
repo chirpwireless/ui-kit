@@ -126,28 +126,52 @@ var w = 165, T = ({ user: T, isMobile: E, isCollapsed: D, avatarLoader: O, menuI
 					},
 					children: [/* @__PURE__ */ S(c, {
 						onClick: U,
+						sx: {
+							maxWidth: "none",
+							flex: 1,
+							minWidth: 0
+						},
 						children: /* @__PURE__ */ C(v, {
 							direction: "row",
 							sx: {
 								gap: "8px",
 								alignItems: "center",
-								cursor: "pointer"
+								cursor: "pointer",
+								minWidth: 0
 							},
 							children: [/* @__PURE__ */ S(a, {
 								sx: {
 									width: 40,
-									height: 40
+									height: 40,
+									flexShrink: 0
 								},
 								avatar: T.avatar,
 								userName: T.name,
 								loader: O
-							}), /* @__PURE__ */ S(y, {
-								color: "neutral.primary",
+							}), /* @__PURE__ */ C(v, {
+								direction: "column",
 								sx: {
-									fontSize: "16px",
-									lineHeight: "16px"
+									minWidth: 0,
+									gap: "4px"
 								},
-								children: T.name
+								children: [/* @__PURE__ */ S(y, {
+									color: "neutral.primary",
+									sx: {
+										fontSize: "16px",
+										lineHeight: "16px"
+									},
+									children: T.name
+								}), T.email ? /* @__PURE__ */ S(y, {
+									variant: "caption",
+									color: "neutral.grey4",
+									title: T.email,
+									sx: {
+										overflow: "hidden",
+										textOverflow: "ellipsis",
+										whiteSpace: "nowrap"
+									},
+									children: T.email
+								}) : null]
 							})]
 						})
 					}), /* @__PURE__ */ S(v, {
