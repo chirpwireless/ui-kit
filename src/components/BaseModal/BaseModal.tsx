@@ -1,10 +1,13 @@
 import { Box, CircularProgress, Typography, useTheme } from '@mui/material';
 import * as React from 'react';
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import { closeOnEscape } from '../../helpers/close-on-escape';
 import { BackIcon, CloseIcon } from '../../icons';
 import { chirpPalette } from '../../theme/palette';
 import { Button } from '../Button';
+import { ConfirmationDialog } from '../ConfirmationDialog';
 import { Stepper } from '../Stepper';
 
 import * as S from './style';
@@ -21,6 +24,7 @@ export const BaseModal: React.FC<BaseModalProps> = ({
     customMaxWidth = '650px',
     disabledPrimaryButton = false,
     isLoading,
+    hasUnsavedInput = false,
     activeStep,
     steps,
     onClose,
@@ -30,6 +34,15 @@ export const BaseModal: React.FC<BaseModalProps> = ({
     const { t } = useTranslation('uiKit');
     const theme = useTheme();
     const palette = chirpPalette(theme);
+    const [isAskingToLeave, setIsAskingToLeave] = useState(false);
+
+    const dismiss = onClose ?? onSecondaryAction;
+    const requestDismiss = () => (hasUnsavedInput ? setIsAskingToLeave(true) : dismiss?.());
+
+    const handleLeave = () => {
+        setIsAskingToLeave(false);
+        dismiss?.();
+    };
 
     return (
         <S.StyledDialog
@@ -40,6 +53,7 @@ export const BaseModal: React.FC<BaseModalProps> = ({
                 },
             }}
             {...dialogProps}
+            onClose={closeOnEscape(dismiss && requestDismiss)}
         >
             {onBack && steps?.length && activeStep !== steps[0] && (
                 <S.BackIconButton onClick={onBack}>
@@ -48,7 +62,7 @@ export const BaseModal: React.FC<BaseModalProps> = ({
             )}
 
             {onClose && (
-                <S.CloseIconButton onClick={onClose}>
+                <S.CloseIconButton onClick={requestDismiss}>
                     <CloseIcon />
                 </S.CloseIconButton>
             )}
@@ -95,6 +109,17 @@ export const BaseModal: React.FC<BaseModalProps> = ({
                     </Button>
                 </S.Action>
             </S.Wrapper>
+            {isAskingToLeave ? (
+                <ConfirmationDialog
+                    isOpen
+                    title={t('Leave without saving changes?')}
+                    subTitle={t('What you entered here will be lost.')}
+                    confirmButtonText={t('Leave')}
+                    cancelButtonText={t('Back')}
+                    onConfirm={handleLeave}
+                    onCancel={() => setIsAskingToLeave(false)}
+                />
+            ) : null}
         </S.StyledDialog>
     );
 };

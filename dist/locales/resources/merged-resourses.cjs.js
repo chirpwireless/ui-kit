@@ -1,1 +1,1 @@
-Object.defineProperty(exports,Symbol.toStringTag,{value:`Module`});const e=require("../../merged-resourses-D-VGNgaV.cjs");exports.mergedResources=e.mergedResources,exports.uiKitLocaleModule=e.ui_kit_default,exports.uiKitModule=e.uiKitModule;
+Object.defineProperty(exports,Symbol.toStringTag,{value:`Module`});const e=require("../../merged-resourses-BUtlwIMu.cjs");exports.mergedResources=e.mergedResources,exports.uiKitLocaleModule=e.ui_kit_default,exports.uiKitModule=e.uiKitModule;

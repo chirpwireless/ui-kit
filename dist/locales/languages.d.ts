@@ -4,4 +4,5 @@ export declare const languages: {
     fr: string;
     es: string;
     ru: string;
+    pt: string;
 };

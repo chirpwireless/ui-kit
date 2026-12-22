@@ -1,6 +1,7 @@
 import { SxProps, Typography, useTheme } from '@mui/material';
 import { ReactNode } from 'react';
 
+import { closeOnEscape } from '../../helpers/close-on-escape';
 import { CheckCircleIcon, CloseIcon } from '../../icons';
 import { Button } from '../Button';
 import { Loader } from '../Loader';
@@ -35,7 +36,7 @@ export const ActionDialog: React.FC<Props> = ({
     const { palette } = useTheme();
 
     return (
-        <S.Dialog open={isOpen} sx={sx}>
+        <S.Dialog open={isOpen} onClose={closeOnEscape(onClose)} sx={sx}>
             {onClose && (
                 <S.CloseIconButton onClick={onClose}>
                     <CloseIcon />

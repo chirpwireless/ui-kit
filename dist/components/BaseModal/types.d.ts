@@ -1,6 +1,6 @@
 import { DialogProps } from '@mui/material';
 import { ReactNode } from 'react';
-export interface BaseModalProps extends Omit<DialogProps, 'title'> {
+export interface BaseModalProps extends Omit<DialogProps, 'title' | 'onClose'> {
     title: string;
     subtitle?: string;
     primaryButtonText?: string;
@@ -11,6 +11,7 @@ export interface BaseModalProps extends Omit<DialogProps, 'title'> {
     customMaxWidth?: string | number;
     disabledPrimaryButton?: boolean;
     isLoading?: boolean;
+    hasUnsavedInput?: boolean;
     activeStep?: number;
     steps?: number[];
     onClose?: () => void;
