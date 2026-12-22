@@ -8,7 +8,7 @@ import { themeMixins } from './mixins';
 import { ChirpPaletteOptions } from './palette';
 import { themeTemplate } from './template';
 export type { ThemeVariant } from './augmentation';
-export type { PaletteNeutral, PalettePrimaryColors, PaletteBorders, PaletteAlerts, PaletteFraming, PaletteAdditionalColors, PaletteWidgets, } from './augmentation';
+export type { PaletteNeutral, PalettePrimaryColors, PaletteBorders, PaletteAlerts, PaletteFraming, PaletteAdditionalColors, PaletteWidgets, PaletteChartColors, PaletteShades, PaletteWidgetNeutral, PaletteElevation, DesignSystemTypographyKey, } from './augmentation';
 export type { ChirpPaletteOptions };
 export { lightTheme, darkTheme, chirpLightTheme, chirpDarkTheme, themeTemplate, themeMixins, createComponents };
 export { createBarTheme } from './chartTheme';

@@ -27,23 +27,52 @@ var e = {
 			letterSpacing: "0.3px"
 		},
 		h5: {
-			fontSize: 18,
-			fontWeight: 400,
-			letterSpacing: "0.3px"
+			fontSize: 24,
+			lineHeight: "32px",
+			fontWeight: 500,
+			letterSpacing: 0
 		},
 		paragraphPrimary: {
 			fontSize: 14,
 			lineHeight: "20px",
 			fontWeight: 400,
-			letterSpacing: "0.5px",
+			letterSpacing: "0.07px",
 			fontFamily: "\"Simplon mono\", Arial, sans-serif"
 		},
 		paragraphSecondary: {
 			fontSize: 12,
-			lineHeight: "18px",
+			lineHeight: "20px",
 			fontWeight: 400,
-			letterSpacing: "0px",
+			letterSpacing: "0.06px",
 			fontFamily: "\"Simplon mono\", Arial, sans-serif"
+		},
+		paragraphAlliancePrimary: {
+			fontSize: 13,
+			lineHeight: "20px",
+			fontWeight: 400,
+			letterSpacing: "0.065px",
+			fontFamily: "\"Alliance No.2\", Arial, sans-serif"
+		},
+		paragraphAllianceSecondary: {
+			fontSize: 12,
+			lineHeight: "16px",
+			fontWeight: 400,
+			letterSpacing: "0.06px",
+			fontFamily: "\"Alliance No.2\", Arial, sans-serif"
+		},
+		titleSecondary: {
+			fontSize: 16,
+			lineHeight: "20px",
+			fontWeight: 500,
+			letterSpacing: "0.08px",
+			fontFamily: "\"Alliance No.2\", Arial, sans-serif"
+		},
+		titleTertiary: {
+			fontSize: 14,
+			lineHeight: "20px",
+			fontWeight: 500,
+			letterSpacing: "0.07px",
+			fontFamily: "\"Alliance No.2\", Arial, sans-serif"
 		},
 		subtitle1: {
 			fontSize: 16,
@@ -51,13 +80,7 @@ var e = {
 			fontWeight: 400,
 			letterSpacing: "0.3px"
 		},
-		subtitle2: {
-			fontSize: 12,
-			lineHeight: "20px",
-			fontWeight: 400,
-			letterSpacing: "0.5px",
-			fontFamily: "\"Simplon mono\", Arial, sans-serif"
-		},
+		subtitle2: void 0,
 		body1: {
 			fontSize: 14,
 			lineHeight: "20px",
@@ -76,7 +99,7 @@ var e = {
 			lineHeight: "20px",
 			fontWeight: 500,
 			textTransform: "none",
-			letterSpacing: "0.5px",
+			letterSpacing: "0.4px",
 			fontFamily: "\"Alliance No.2\", Arial, sans-serif"
 		},
 		caption: {
@@ -92,6 +115,13 @@ var e = {
 			fontWeight: 400,
 			letterSpacing: "0.5px",
 			textTransform: "none",
+			fontFamily: "\"Alliance No.2\", Arial, sans-serif"
+		},
+		underline: {
+			fontSize: 10,
+			lineHeight: "10px",
+			fontWeight: 400,
+			letterSpacing: 0,
 			fontFamily: "\"Alliance No.2\", Arial, sans-serif"
 		}
 	},

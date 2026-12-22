@@ -44,7 +44,7 @@ export const Toast: FC<Props> = ({ id, status, message }) => {
             </S.IconWrap>
             <Box>
                 <S.Title
-                    variant="h5"
+                    variant="h4"
                     sx={{
                         mb: 0.5,
                     }}

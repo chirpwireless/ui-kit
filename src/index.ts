@@ -25,6 +25,11 @@ export type {
     PaletteFraming,
     PaletteAdditionalColors,
     PaletteWidgets,
+    PaletteChartColors,
+    PaletteShades,
+    PaletteWidgetNeutral,
+    PaletteElevation,
+    DesignSystemTypographyKey,
 } from './theme';
 
 // Shell components

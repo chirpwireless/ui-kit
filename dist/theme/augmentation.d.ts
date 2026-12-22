@@ -1,3 +1,4 @@
+import { CSSProperties } from 'react';
 import { CSSObject } from '@mui/material/styles';
 declare module '@mui/material/styles' {
     interface BreakpointOverrides {
@@ -12,7 +13,17 @@ declare module '@mui/material/styles' {
     interface Mixins {
         linearBackground?: CSSObject;
     }
+    interface TypographyVariants extends Record<DesignSystemTypographyKey, CSSProperties> {
+    }
+    interface TypographyVariantsOptions extends Partial<Record<DesignSystemTypographyKey, CSSProperties>> {
+    }
 }
+declare module '@mui/material/Typography' {
+    interface TypographyPropsVariantOverrides extends Record<DesignSystemTypographyKey, true> {
+        subtitle2: false;
+    }
+}
+export type DesignSystemTypographyKey = 'titleSecondary' | 'titleTertiary' | 'paragraphAlliancePrimary' | 'paragraphAllianceSecondary' | 'underline';
 export interface PaletteNeutral {
     primary: string;
     white: string;
@@ -56,6 +67,28 @@ export interface PaletteAdditionalColors {
     air: string;
     purple: string;
     pink: string;
+    buttonSecondary: string;
+    buttonSecondaryHv: string;
+}
+export interface PaletteChartColors {
+    blue: string;
+    lightBlue: string;
+    air: string;
+    yellow: string;
+    lightYellow: string;
+    purple: string;
+}
+export interface PaletteShades {
+    secondary: string;
+    ternary: string;
+    quaternary: string;
+}
+export interface PaletteWidgetNeutral extends PaletteShades {
+    fifth: string;
+}
+export interface PaletteElevation {
+    selector: string;
+    xSmall: string;
 }
 export interface PaletteWidgets {
     text: string;

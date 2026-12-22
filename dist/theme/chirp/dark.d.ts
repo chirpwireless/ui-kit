@@ -56,6 +56,8 @@ export declare const chirpDarkTheme: {
             air: string;
             purple: string;
             pink: string;
+            buttonSecondary: string;
+            buttonSecondaryHv: string;
         };
         widgets: {
             text: string;
@@ -92,5 +94,9 @@ export declare const chirpDarkTheme: {
             primary: string;
             secondary: string;
         };
+        chartColors: import('..').PaletteChartColors;
+        lightShades: import('..').PaletteShades;
+        widgetNeutral: import('..').PaletteWidgetNeutral;
+        elevation: import('..').PaletteElevation;
     };
 };

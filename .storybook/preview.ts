@@ -30,6 +30,18 @@ const preview: Preview = {
                 dynamicTitle: true,
             },
         },
+        brand: {
+            name: 'Brand',
+            description: 'Brand variant of the theme',
+            toolbar: {
+                icon: 'paintbrush',
+                items: [
+                    { value: 'default', title: 'Kilo' },
+                    { value: 'chirp', title: 'Chirp' },
+                ],
+                dynamicTitle: true,
+            },
+        },
         language: {
             name: 'Language',
             description: 'Global language for components',
@@ -42,8 +54,8 @@ const preview: Preview = {
     },
     initialGlobals: {
         theme: 'dark',
+        brand: 'default',
         language: 'en',
-        backgrounds: { value: 'dark' },
     },
     decorators: [MuiDecorator],
 };

@@ -4,9 +4,13 @@ import type {
     PaletteAdditionalColors,
     PaletteAlerts,
     PaletteBorders,
+    PaletteChartColors,
+    PaletteElevation,
     PaletteFraming,
     PaletteNeutral,
     PalettePrimaryColors,
+    PaletteShades,
+    PaletteWidgetNeutral,
     PaletteWidgets,
 } from './augmentation';
 
@@ -22,6 +26,10 @@ export type ChirpPaletteOptions = PaletteOptions & {
     additionalColors?: PaletteAdditionalColors;
     widgets?: PaletteWidgets;
     shadow?: string;
+    chartColors?: PaletteChartColors;
+    lightShades?: PaletteShades;
+    widgetNeutral?: PaletteWidgetNeutral;
+    elevation?: PaletteElevation;
 };
 
 // Non-optional view of the v1 palette extensions for use inside styled() callbacks.
@@ -37,6 +45,10 @@ export interface ChirpPalette {
     additionalColors: PaletteAdditionalColors;
     widgets: PaletteWidgets;
     shadow: string;
+    chartColors: PaletteChartColors;
+    lightShades: PaletteShades;
+    widgetNeutral: PaletteWidgetNeutral;
+    elevation: PaletteElevation;
 }
 
 export const chirpPalette = (theme: { palette: Palette }): ChirpPalette => theme.palette as unknown as ChirpPalette;

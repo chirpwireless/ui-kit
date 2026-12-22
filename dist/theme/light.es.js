@@ -1,6 +1,8 @@
 import { CurrentTheme as e } from "../styles/constants.es.js";
+import { lightModeTokens as t } from "./tokens.es.js";
 // src/theme/light.ts
-var t = { palette: {
+var n = { palette: {
+	...t,
 	mode: e.Light,
 	neutral: {
 		primary: "rgba(16, 16, 16, 1)",
@@ -36,26 +38,28 @@ var t = { palette: {
 		ternary: "rgba(228, 228, 228, 1)"
 	},
 	alerts: {
-		success: "rgba(0, 190, 17, 1)",
+		success: "rgba(1, 190, 17, 1)",
 		warning: "rgba(255, 168, 36, 1)",
-		alert: "rgba(208, 55, 55, 1)",
-		successLight: "rgba(1, 190, 17, 1)",
-		warningLight: "rgba(255, 168, 36, 1)",
-		alertLight: "rgba(219, 55, 55, 1)"
+		alert: "rgba(219, 55, 55, 1)",
+		successLight: "rgba(1, 190, 17, 0.1)",
+		warningLight: "rgba(255, 168, 36, 0.1)",
+		alertLight: "rgba(219, 55, 55, 0.1)"
 	},
-	shadow: "rgba(101, 101, 101, 1)",
+	shadow: "rgba(101, 101, 101, 0.14)",
 	framing: {
 		grayGradient: "linear-gradient(84.16deg, #F4F4F4 -2.19%, #D7D7D7 89.54%)",
 		opacityGradient: "linear-gradient(180deg, rgba(166, 166, 166, 0.5) 0%, rgba(166, 166, 166, 0) 100%)"
 	},
 	additionalColors: {
 		blue: "rgba(88, 112, 255, 1)",
-		lightYellow: "rgba(255, 168, 36, 1)",
+		lightYellow: "rgba(253, 255, 132, 1)",
 		yellow: "rgba(255, 210, 98, 1)",
 		lightBlue: "rgba(123, 204, 255, 1)",
 		air: "rgba(152, 218, 216, 1)",
 		purple: "rgba(204, 166, 255, 1)",
-		pink: "rgba(250, 156, 208, 1)"
+		pink: "rgba(250, 156, 208, 1)",
+		buttonSecondary: "rgba(103, 138, 251, 0.1)",
+		buttonSecondaryHv: "rgba(103, 138, 251, 0.15)"
 	},
 	widgets: {
 		text: "rgba(16, 16, 16, 1)",
@@ -93,4 +97,4 @@ var t = { palette: {
 		secondary: "rgba(101, 101, 101, 1)"
 	}
 } };
-export { t as lightTheme };
+export { n as lightTheme };

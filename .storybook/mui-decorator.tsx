@@ -6,14 +6,15 @@ import { useEffect } from 'react';
 import { I18nextProvider } from 'react-i18next';
 
 import '@chirp/ui/styles/style.scss';
-import { getTheme } from '@chirp/ui/theme';
+import { getTheme, type ThemeVariant } from '@chirp/ui/theme';
 import i18n, { changeLanguage } from '../src/locales/i18n';
 
 const MuiDecorator = (Story: React.ComponentType, context: StoryContext) => {
     const mode = String(context.parameters.theme || context.globals.theme || 'light') as PaletteMode;
+    const variant = String(context.globals.brand || 'default') as ThemeVariant;
     const lang: string = String(context.parameters.language || context.globals.language || 'en');
 
-    const theme = getTheme({ mode });
+    const theme = getTheme({ mode, variant });
 
     useEffect(() => {
         changeLanguage(lang);

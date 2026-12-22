@@ -1,50 +1,52 @@
 import { CurrentTheme } from '../../styles/constants';
+import { darkModeTokens } from '../tokens';
 import '../augmentation';
 
 // Chirp-branded dark palette: orange accent.
 export const chirpDarkTheme = {
     palette: {
+        ...darkModeTokens,
         mode: CurrentTheme.Dark,
         neutral: {
-            primary: 'rgba(255, 255, 255, 1)',
-            white: 'rgba(247, 247, 247, 1)',
+            primary: 'rgba(251, 251, 251, 1)',
+            white: 'rgba(251, 251, 251, 1)',
             grey1: 'rgba(23, 23, 23, 1)',
             grey2: 'rgba(35, 35, 35, 1)',
             grey3: 'rgba(101, 101, 101, 1)',
             grey4: 'rgba(158, 158, 158, 1)',
             grey5: 'rgba(186, 186, 186, 1)',
             black: 'rgba(16, 16, 16, 1)',
-            contrast: 'rgba(247, 247, 247, 1)',
+            contrast: 'rgba(251, 251, 251, 1)',
         },
         primary: {
             main: 'rgba(255, 77, 20, 1)',
-            light: 'rgba(247, 247, 247, 1)',
+            light: 'rgba(251, 251, 251, 1)',
             dark: 'rgba(16, 16, 16, 1)',
             contrastText: 'rgba(101, 101, 101, 1)',
         },
         secondary: {
-            main: 'rgba(247, 247, 247, 1)',
+            main: 'rgba(251, 251, 251, 1)',
             contrastText: 'rgba(16, 16, 16, 1)',
         },
         primaryColors: {
             accent: 'rgba(255, 77, 20, 1)',
             accentHover: 'rgba(231, 68, 15, 1)',
             accentLight: 'rgba(255, 77, 20, 0.1)',
-            accentLightHover: 'rgba(255, 77, 20, 0.3)',
+            accentLightHover: 'rgba(255, 77, 20, 0.2)',
             accentLight2: 'rgba(255, 77, 20, 0.05)',
         },
         borders: {
-            primary: 'rgba(186, 186, 186, 0.3)',
-            secondary: 'rgba(186, 186, 186, 0.5)',
+            primary: 'rgba(186, 186, 186, 0.1)',
+            secondary: 'rgba(186, 186, 186, 0.3)',
             ternary: 'rgba(35, 35, 35, 1)',
         },
         alerts: {
-            success: 'rgba(0, 190, 17, 1)',
+            success: 'rgba(1, 190, 17, 1)',
             warning: 'rgba(255, 168, 36, 1)',
-            alert: 'rgba(208, 55, 55, 1)',
-            successLight: 'rgba(1, 190, 17, 1)',
-            warningLight: 'rgba(255, 168, 36, 1)',
-            alertLight: 'rgba(219, 55, 55, 1)',
+            alert: 'rgba(219, 55, 55, 1)',
+            successLight: 'rgba(1, 190, 17, 0.1)',
+            warningLight: 'rgba(255, 168, 36, 0.1)',
+            alertLight: 'rgba(219, 55, 55, 0.1)',
         },
         shadow: 'rgba(0, 0, 0, 0.14)',
         framing: {
@@ -53,15 +55,17 @@ export const chirpDarkTheme = {
         },
         additionalColors: {
             blue: 'rgba(88, 112, 255, 1)',
-            lightYellow: 'rgba(255, 168, 36, 1)',
+            lightYellow: 'rgba(253, 255, 132, 1)',
             yellow: 'rgba(255, 210, 98, 1)',
             lightBlue: 'rgba(123, 204, 255, 1)',
             air: 'rgba(152, 218, 216, 1)',
             purple: 'rgba(204, 166, 255, 1)',
             pink: 'rgba(250, 156, 208, 1)',
+            buttonSecondary: 'rgba(255, 77, 20, 0.1)',
+            buttonSecondaryHv: 'rgba(255, 77, 20, 0.2)',
         },
         widgets: {
-            text: 'rgba(247, 247, 247, 1)',
+            text: 'rgba(251, 251, 251, 1)',
             values: {
                 min: 'rgba(166, 173, 219, 1)',
                 avg: 'rgba(236, 227, 209, 1)',
@@ -92,7 +96,7 @@ export const chirpDarkTheme = {
             secondary: 'rgba(35, 35, 35, 1)',
         },
         text: {
-            primary: 'rgba(255, 255, 255, 1)',
+            primary: 'rgba(251, 251, 251, 1)',
             secondary: 'rgba(186, 186, 186, 1)',
         },
     },

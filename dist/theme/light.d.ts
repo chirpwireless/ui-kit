@@ -56,6 +56,8 @@ export declare const lightTheme: {
             air: string;
             purple: string;
             pink: string;
+            buttonSecondary: string;
+            buttonSecondaryHv: string;
         };
         widgets: {
             text: string;
@@ -92,5 +94,9 @@ export declare const lightTheme: {
             primary: string;
             secondary: string;
         };
+        chartColors: import('./augmentation').PaletteChartColors;
+        lightShades: import('./augmentation').PaletteShades;
+        widgetNeutral: import('./augmentation').PaletteWidgetNeutral;
+        elevation: import('./augmentation').PaletteElevation;
     };
 };
