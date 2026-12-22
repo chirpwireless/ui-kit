@@ -1,0 +1,1 @@
+Object.defineProperty(exports,Symbol.toStringTag,{value:`Module`});const e=require("./style.cjs.js");let t=require("@mui/material"),n=require("react/jsx-runtime");var r=({tone:r,children:i,sx:a})=>(0,n.jsx)(e.Pill,{tone:r,sx:a,children:(0,n.jsx)(t.Typography,{component:`span`,variant:`caption`,noWrap:!0,sx:{color:`inherit`,minWidth:0},children:i})});exports.StatusPill=r;
