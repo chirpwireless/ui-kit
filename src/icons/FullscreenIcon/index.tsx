@@ -2,7 +2,7 @@ import type { SVGProps } from 'react';
 
 export const FullscreenIcon = (props: SVGProps<SVGSVGElement>) => (
     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" {...props}>
-        <g opacity="0.6">
+        <g>
             <path
                 d="M21 9V3H15"
                 stroke="currentColor"
