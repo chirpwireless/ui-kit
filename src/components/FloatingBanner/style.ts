@@ -3,8 +3,7 @@ import { Box, styled } from '@mui/material';
 import { CurrentTheme } from '../../styles/constants';
 import { chirpPalette } from '../../theme/palette';
 
-// Sticky, not fixed: the banner keeps its own place under the content, so it never covers the end of the page.
-// `marginTop: auto` drops it to the bottom of a page shorter than the screen when the page is a flex column.
+// Sticky, not fixed: the banner keeps its own place under the content and never covers the end of the page
 export const Place = styled(Box)(({ theme }) => ({
     position: 'sticky',
     bottom: 0,

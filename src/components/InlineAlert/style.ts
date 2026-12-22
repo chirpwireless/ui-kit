@@ -20,8 +20,9 @@ export const Alert = styled(Box, { shouldForwardProp: (prop) => prop !== 'tone' 
 
     return {
         display: 'flex',
+        flexWrap: 'wrap',
         alignItems: 'center',
-        gap: '16px',
+        gap: '12px 16px',
         boxSizing: 'border-box',
         width: '100%',
         padding: '20px',
@@ -31,6 +32,7 @@ export const Alert = styled(Box, { shouldForwardProp: (prop) => prop !== 'tone' 
 
         [theme.breakpoints.down('sm')]: {
             flexDirection: 'column',
+            flexWrap: 'nowrap',
             alignItems: 'flex-start',
             gap: '12px',
             padding: '16px',
@@ -59,7 +61,7 @@ export const Icon = styled(Box, { shouldForwardProp: (prop) => prop !== 'tone' }
 export const Content = styled(Box)(({ theme }) => ({
     display: 'flex',
     flexDirection: 'column',
-    flex: '1 1 0',
+    flex: '1 1 200px',
     gap: '4px',
     minWidth: 0,
     overflowWrap: 'anywhere',

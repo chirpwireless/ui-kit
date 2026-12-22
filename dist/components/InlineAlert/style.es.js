@@ -5,8 +5,9 @@ var i = .1, a = r(t, { shouldForwardProp: (e) => e !== "tone" })(({ theme: t, to
 	let { neutral: a, alerts: o } = e(t);
 	return {
 		display: "flex",
+		flexWrap: "wrap",
 		alignItems: "center",
-		gap: "16px",
+		gap: "12px 16px",
 		boxSizing: "border-box",
 		width: "100%",
 		padding: "20px",
@@ -19,6 +20,7 @@ var i = .1, a = r(t, { shouldForwardProp: (e) => e !== "tone" })(({ theme: t, to
 		color: a.primary,
 		[t.breakpoints.down("sm")]: {
 			flexDirection: "column",
+			flexWrap: "nowrap",
 			alignItems: "flex-start",
 			gap: "12px",
 			padding: "16px"
@@ -38,7 +40,7 @@ var i = .1, a = r(t, { shouldForwardProp: (e) => e !== "tone" })(({ theme: t, to
 }), s = r(t)(({ theme: e }) => ({
 	display: "flex",
 	flexDirection: "column",
-	flex: "1 1 0",
+	flex: "1 1 200px",
 	gap: "4px",
 	minWidth: 0,
 	overflowWrap: "anywhere",
