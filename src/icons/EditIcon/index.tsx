@@ -7,13 +7,14 @@ export const EditIcon = (props: SVGProps<SVGSVGElement>) => (
             stroke="currentColor"
             strokeLinecap="round"
             strokeLinejoin="round"
+            vectorEffect="non-scaling-stroke"
         />
         <path
             d="M16.0413 16.0417H11.458"
             stroke="currentColor"
-            strokeWidth="1.25"
             strokeLinecap="round"
             strokeLinejoin="round"
+            vectorEffect="non-scaling-stroke"
         />
     </svg>
 );

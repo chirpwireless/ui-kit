@@ -11,23 +11,23 @@ var n = (n) => /* @__PURE__ */ t("svg", {
 		/* @__PURE__ */ e("path", {
 			d: "M4.75 5.75H19.25",
 			stroke: "currentColor",
-			strokeWidth: "1.2",
 			strokeLinecap: "round",
-			strokeLinejoin: "round"
+			strokeLinejoin: "round",
+			vectorEffect: "non-scaling-stroke"
 		}),
 		/* @__PURE__ */ e("path", {
 			d: "M4.75 18.25H19.25",
 			stroke: "currentColor",
-			strokeWidth: "1.5",
 			strokeLinecap: "round",
-			strokeLinejoin: "round"
+			strokeLinejoin: "round",
+			vectorEffect: "non-scaling-stroke"
 		}),
 		/* @__PURE__ */ e("path", {
 			d: "M4.75 12H19.25",
 			stroke: "currentColor",
-			strokeWidth: "1.5",
 			strokeLinecap: "round",
-			strokeLinejoin: "round"
+			strokeLinejoin: "round",
+			vectorEffect: "non-scaling-stroke"
 		})
 	]
 });

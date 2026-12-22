@@ -1,10 +1,18 @@
 export * from './AerialIcon';
 
+export * from './ArrowDownIcon';
+
+export * from './ArrowForwardIcon';
+
 export * from './ArrowLeftIcon';
 
 export * from './ArrowRightIcon';
 
 export * from './ArrowsIcon';
+
+export * from './ArrowUpIcon';
+
+export * from './AssistantKiloIcon';
 
 export { BackIcon } from './BackIcon';
 
@@ -76,6 +84,10 @@ export * from './CoinsIcon';
 
 export * from './CollapseIcon';
 
+export * from './ColumnsHorizontalIcon';
+
+export * from './ColumnsVerticalIcon';
+
 export * from './CopyIcon';
 
 export * from './CountriesIcon';
@@ -86,6 +98,8 @@ export * from './CurrencyCoinsIcon';
 
 export { DashboardIcon } from './DashboardIcon';
 
+export * from './DatabaseIcon';
+
 export * from './DataCreditsIcon';
 
 export * from './DataCreditsIconBig';
@@ -95,6 +109,8 @@ export * from './DeviceGearIcon';
 export * from './DeviceIcon';
 
 export * from './DeviceMenuIcon';
+
+export * from './DiamondsIcon';
 
 export * from './DisconnectWallet';
 
@@ -135,6 +151,8 @@ export * from './FaceSadIcon';
 export * from './FinishedIcon';
 
 export * from './FireIcon';
+
+export * from './FolderIcon';
 
 export * from './FullscreenIcon';
 
@@ -198,6 +216,8 @@ export * from './PinIcon';
 
 export * from './PlayIcon';
 
+export * from './PlusIcon';
+
 export * from './PowerIcon';
 
 export * from './Processing';
@@ -227,6 +247,8 @@ export { SelectIcon } from './SelectIcon';
 export * from './SendIcon';
 
 export { Settings } from './Settings';
+
+export * from './SettingsSlidersIcon';
 
 export * from './ShareIcon';
 

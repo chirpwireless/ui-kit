@@ -5,9 +5,9 @@ export const CaretDownIcon = (props: SVGProps<SVGSVGElement>) => (
         <path
             d="M8.46997 10.74L12 14.26L15.53 10.74"
             stroke="currentColor"
-            strokeWidth="1.5"
             strokeLinecap="round"
             strokeLinejoin="round"
+            vectorEffect="non-scaling-stroke"
         />
     </svg>
 );

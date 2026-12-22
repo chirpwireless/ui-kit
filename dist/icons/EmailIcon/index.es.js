@@ -10,7 +10,7 @@ var t = (t) => /* @__PURE__ */ e("svg", {
 	children: /* @__PURE__ */ e("path", {
 		d: "M22 4.00002V20H12L2 20V4M22 4.00002H12L2 4M22 4.00002L12 13.2727L2 4",
 		stroke: "currentColor",
-		strokeWidth: "1.5"
+		vectorEffect: "non-scaling-stroke"
 	})
 });
 export { t as EmailIcon };

@@ -5,14 +5,63 @@ export const CpuIcon = (props: React.SVGProps<SVGSVGElement>) => (
             stroke="currentColor"
             strokeLinecap="round"
             strokeLinejoin="round"
+            vectorEffect="non-scaling-stroke"
         />
-        <path d="M11.375 5.54169V7.29169" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" />
-        <path d="M22.4583 11.375L20.7083 11.375" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" />
-        <path d="M11.375 20.7083V22.4583" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" />
-        <path d="M7.29169 11.375L5.54169 11.375" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" />
-        <path d="M16.625 5.54169V7.29169" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" />
-        <path d="M22.4583 16.625L20.7083 16.625" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" />
-        <path d="M16.625 20.7083V22.4583" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" />
-        <path d="M7.29169 16.625L5.54169 16.625" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" />
+        <path
+            d="M11.375 5.54169V7.29169"
+            stroke="currentColor"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            vectorEffect="non-scaling-stroke"
+        />
+        <path
+            d="M22.4583 11.375L20.7083 11.375"
+            stroke="currentColor"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            vectorEffect="non-scaling-stroke"
+        />
+        <path
+            d="M11.375 20.7083V22.4583"
+            stroke="currentColor"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            vectorEffect="non-scaling-stroke"
+        />
+        <path
+            d="M7.29169 11.375L5.54169 11.375"
+            stroke="currentColor"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            vectorEffect="non-scaling-stroke"
+        />
+        <path
+            d="M16.625 5.54169V7.29169"
+            stroke="currentColor"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            vectorEffect="non-scaling-stroke"
+        />
+        <path
+            d="M22.4583 16.625L20.7083 16.625"
+            stroke="currentColor"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            vectorEffect="non-scaling-stroke"
+        />
+        <path
+            d="M16.625 20.7083V22.4583"
+            stroke="currentColor"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            vectorEffect="non-scaling-stroke"
+        />
+        <path
+            d="M7.29169 16.625L5.54169 16.625"
+            stroke="currentColor"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            vectorEffect="non-scaling-stroke"
+        />
     </svg>
 );

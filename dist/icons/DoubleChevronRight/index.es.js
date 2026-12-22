@@ -13,12 +13,14 @@ var n = ({ size: n = 28, sx: r }) => /* @__PURE__ */ t("svg", {
 			d: "M14.8737 10.2085L18.957 14.0002L14.8737 17.7918",
 			stroke: "currentColor",
 			strokeLinecap: "round",
-			strokeLinejoin: "round"
+			strokeLinejoin: "round",
+			vectorEffect: "non-scaling-stroke"
 		}), /* @__PURE__ */ e("path", {
 			d: "M9.04167 10.2085L13.125 14.0002L9.04167 17.7918",
 			stroke: "currentColor",
 			strokeLinecap: "round",
-			strokeLinejoin: "round"
+			strokeLinejoin: "round",
+			vectorEffect: "non-scaling-stroke"
 		})]
 	}), /* @__PURE__ */ e("defs", { children: /* @__PURE__ */ e("clipPath", {
 		id: "clip0_14785_137812",

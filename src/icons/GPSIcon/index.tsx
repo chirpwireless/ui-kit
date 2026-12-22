@@ -6,7 +6,7 @@ export const GPSIcon = (props: SVGProps<SVGSVGElement>) => (
             <path
                 d="M3.05518 5.83295L9.99962 16.9441L16.9441 5.83295M9.99962 9.30518L6.5274 3.05518H13.4718L9.99962 9.30518Z"
                 stroke="currentColor"
-                strokeWidth="1.25"
+                vectorEffect="non-scaling-stroke"
             />
         </g>
         <defs>

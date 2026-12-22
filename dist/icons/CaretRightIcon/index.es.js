@@ -9,8 +9,8 @@ var t = (t) => /* @__PURE__ */ e("svg", {
 	...t,
 	children: /* @__PURE__ */ e("path", {
 		d: "M10 7L14 12L10 17",
-		stroke: "#BABABA",
-		strokeWidth: "1.5"
+		stroke: "currentColor",
+		vectorEffect: "non-scaling-stroke"
 	})
 });
 export { t as CaretRightIcon };

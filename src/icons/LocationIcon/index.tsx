@@ -7,12 +7,14 @@ export const LocationIcon = (props: SVGProps<SVGSVGElement>) => (
             stroke="currentColor"
             strokeLinecap="round"
             strokeLinejoin="round"
+            vectorEffect="non-scaling-stroke"
         />
         <path
             d="M11.875 9.16602C11.875 10.2015 11.0355 11.041 10 11.041C8.96447 11.041 8.125 10.2015 8.125 9.16602C8.125 8.13048 8.96447 7.29102 10 7.29102C11.0355 7.29102 11.875 8.13048 11.875 9.16602Z"
             stroke="currentColor"
             strokeLinecap="round"
             strokeLinejoin="round"
+            vectorEffect="non-scaling-stroke"
         />
     </svg>
 );

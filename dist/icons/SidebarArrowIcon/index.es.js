@@ -9,16 +9,16 @@ var n = (n) => /* @__PURE__ */ t("svg", {
 	...n,
 	children: [/* @__PURE__ */ e("path", {
 		d: "M9.71997 8.56012L6 12.2802L9.71997 16.0001",
-		stroke: "#D1D1D1",
-		strokeWidth: "1.5",
+		stroke: "currentColor",
 		strokeLinecap: "round",
-		strokeLinejoin: "round"
+		strokeLinejoin: "round",
+		vectorEffect: "non-scaling-stroke"
 	}), /* @__PURE__ */ e("path", {
 		d: "M17 8.56018L13.28 12.2802L17 16.0002",
-		stroke: "#D1D1D1",
-		strokeWidth: "1.5",
+		stroke: "currentColor",
 		strokeLinecap: "round",
-		strokeLinejoin: "round"
+		strokeLinejoin: "round",
+		vectorEffect: "non-scaling-stroke"
 	})]
 });
 export { n as SidebarArrowIcon };

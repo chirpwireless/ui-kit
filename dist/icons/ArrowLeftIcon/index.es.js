@@ -10,8 +10,8 @@ var t = (t) => /* @__PURE__ */ e("svg", {
 	children: /* @__PURE__ */ e("path", {
 		d: "M15 6L9 12L15 18",
 		stroke: "currentColor",
-		strokeWidth: "1.5",
-		strokeLinejoin: "bevel"
+		strokeLinejoin: "bevel",
+		vectorEffect: "non-scaling-stroke"
 	})
 });
 export { t as ArrowLeftIcon };

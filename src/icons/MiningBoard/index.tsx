@@ -7,12 +7,14 @@ export const MiningBoard = (props: SVGProps<SVGSVGElement>) => (
             stroke="currentColor"
             strokeLinecap="round"
             strokeLinejoin="round"
+            vectorEffect="non-scaling-stroke"
         />
         <path
             d="M12.708 11.25V14.5833C12.708 15.3887 10.7493 16.0417 8.33301 16.0417C5.91676 16.0417 3.95801 15.3887 3.95801 14.5833V11.25M12.708 11.25C12.708 12.0554 10.7493 12.7083 8.33301 12.7083C5.91676 12.7083 3.95801 12.0554 3.95801 11.25M12.708 11.25C12.708 10.4446 10.7493 9.79167 8.33301 9.79167C5.91676 9.79167 3.95801 10.4446 3.95801 11.25"
             stroke="currentColor"
             strokeLinecap="round"
             strokeLinejoin="round"
+            vectorEffect="non-scaling-stroke"
         />
     </svg>
 );

@@ -5,9 +5,9 @@ export const CheckDailyIcon = (props: SVGProps<SVGSVGElement>) => (
         <path
             d="M7.75 12.75L10 15.25L16.25 8.75"
             stroke="currentColor"
-            strokeWidth="1.5"
             strokeLinecap="round"
             strokeLinejoin="round"
+            vectorEffect="non-scaling-stroke"
         />
     </svg>
 );

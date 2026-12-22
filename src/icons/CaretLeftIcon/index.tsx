@@ -5,9 +5,9 @@ export const CaretLeftIcon = (props: SVGProps<SVGSVGElement>) => (
         <path
             d="m13.8 8.47-3.52 3.53 3.52 3.53"
             stroke="currentColor"
-            strokeWidth="1.5"
             strokeLinecap="round"
             strokeLinejoin="round"
+            vectorEffect="non-scaling-stroke"
         />
     </svg>
 );

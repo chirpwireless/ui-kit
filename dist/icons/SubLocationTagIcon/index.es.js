@@ -7,58 +7,19 @@ var n = (n) => /* @__PURE__ */ t("svg", {
 	fill: "none",
 	xmlns: "http://www.w3.org/2000/svg",
 	...n,
-	children: [
-		/* @__PURE__ */ t("g", {
-			filter: "url(#filter0_b_5860_43759)",
-			children: [/* @__PURE__ */ e("circle", {
-				cx: "6",
-				cy: "6",
-				r: "6",
-				fill: "#FF4D14",
-				fillOpacity: "0.2"
-			}), /* @__PURE__ */ e("circle", {
-				cx: "6",
-				cy: "6",
-				r: "5.5",
-				stroke: "#FF4D14"
-			})]
-		}),
-		/* @__PURE__ */ e("circle", {
-			cx: "6",
-			cy: "6",
-			r: "1",
-			fill: "#FF4D14"
-		}),
-		/* @__PURE__ */ e("defs", { children: /* @__PURE__ */ t("filter", {
-			id: "filter0_b_5860_43759",
-			x: "-4",
-			y: "-4",
-			width: "20",
-			height: "20",
-			filterUnits: "userSpaceOnUse",
-			colorInterpolationFilters: "sRGB",
-			children: [
-				/* @__PURE__ */ e("feFlood", {
-					floodOpacity: "0",
-					result: "BackgroundImageFix"
-				}),
-				/* @__PURE__ */ e("feGaussianBlur", {
-					in: "BackgroundImageFix",
-					stdDeviation: "2"
-				}),
-				/* @__PURE__ */ e("feComposite", {
-					in2: "SourceAlpha",
-					operator: "in",
-					result: "effect1_backgroundBlur_5860_43759"
-				}),
-				/* @__PURE__ */ e("feBlend", {
-					mode: "normal",
-					in: "SourceGraphic",
-					in2: "effect1_backgroundBlur_5860_43759",
-					result: "shape"
-				})
-			]
-		}) })
-	]
+	children: [/* @__PURE__ */ e("circle", {
+		cx: "6",
+		cy: "6",
+		r: "5.5",
+		fill: "currentColor",
+		fillOpacity: "0.2",
+		stroke: "currentColor",
+		vectorEffect: "non-scaling-stroke"
+	}), /* @__PURE__ */ e("circle", {
+		cx: "6",
+		cy: "6",
+		r: "1",
+		fill: "currentColor"
+	})]
 });
 export { n as SubLocationTagIcon };

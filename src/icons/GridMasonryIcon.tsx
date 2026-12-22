@@ -5,9 +5,28 @@ export const GridMasonryIcon = (props: React.SVGProps<SVGSVGElement>) => (
             stroke="currentColor"
             strokeLinecap="round"
             strokeLinejoin="round"
+            vectorEffect="non-scaling-stroke"
         />
-        <path d="M9.79102 4.16699V15.8337" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" />
-        <path d="M4.16602 11.458H9.58268" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" />
-        <path d="M10 8.95801H15.4167" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" />
+        <path
+            d="M9.79102 4.16699V15.8337"
+            stroke="currentColor"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            vectorEffect="non-scaling-stroke"
+        />
+        <path
+            d="M4.16602 11.458H9.58268"
+            stroke="currentColor"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            vectorEffect="non-scaling-stroke"
+        />
+        <path
+            d="M10 8.95801H15.4167"
+            stroke="currentColor"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            vectorEffect="non-scaling-stroke"
+        />
     </svg>
 );

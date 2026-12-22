@@ -5,13 +5,15 @@ export const CctvIcon = (props: React.SVGProps<SVGSVGElement>) => (
             stroke="currentColor"
             strokeLinecap="round"
             strokeLinejoin="round"
+            vectorEffect="non-scaling-stroke"
         />
         <path
             d="M7.70831 10.4167V13.5417C7.70831 14.4622 6.96212 15.2084 6.04165 15.2084H3.95831"
             stroke="currentColor"
             strokeLinecap="round"
             strokeLinejoin="round"
+            vectorEffect="non-scaling-stroke"
         />
-        <path d="M14.7917 12.2917L15.2084 12.7084" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" />
+        <circle cx="15" cy="12.5" r="0.75" fill="currentColor" />
     </svg>
 );

@@ -11,9 +11,9 @@ var t = (t) => /* @__PURE__ */ e("svg", {
 	children: /* @__PURE__ */ e("path", {
 		d: "M12.7087 8.95801L10.0003 11.8747L7.29199 8.95801",
 		stroke: "currentColor",
-		strokeWidth: "1.25",
 		strokeLinecap: "round",
-		strokeLinejoin: "round"
+		strokeLinejoin: "round",
+		vectorEffect: "non-scaling-stroke"
 	})
 });
 export { t as SelectIcon };

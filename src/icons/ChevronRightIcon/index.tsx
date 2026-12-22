@@ -5,9 +5,9 @@ export const CheckIconIcon = (props: SVGProps<SVGSVGElement>) => (
         <path
             d="M9 5.25L15.75 12L9 18.75"
             stroke="currentColor"
-            strokeWidth="1.5"
             strokeLinecap="square"
             strokeLinejoin="bevel"
+            vectorEffect="non-scaling-stroke"
         />
     </svg>
 );

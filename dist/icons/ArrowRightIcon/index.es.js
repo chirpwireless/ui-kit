@@ -9,10 +9,10 @@ var t = (t) => /* @__PURE__ */ e("svg", {
 	...t,
 	children: /* @__PURE__ */ e("path", {
 		d: "M10 8L13.2929 11.2929C13.6262 11.6262 13.7929 11.7929 13.7929 12C13.7929 12.2071 13.6262 12.3738 13.2929 12.7071L10 16",
-		stroke: "#656565",
-		strokeWidth: "1.5",
+		stroke: "currentColor",
 		strokeLinecap: "round",
-		strokeLinejoin: "round"
+		strokeLinejoin: "round",
+		vectorEffect: "non-scaling-stroke"
 	})
 });
 export { t as ArrowRightIcon };

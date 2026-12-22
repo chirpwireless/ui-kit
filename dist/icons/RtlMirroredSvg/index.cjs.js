@@ -1,0 +1,1 @@
+Object.defineProperty(exports,Symbol.toStringTag,{value:`Module`});var e=(0,require("@mui/material/styles").styled)(`svg`)({'[dir="rtl"] &':{transform:`scaleX(-1)`}});exports.RtlMirroredSvg=e;

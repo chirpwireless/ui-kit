@@ -10,9 +10,9 @@ var t = (t) => /* @__PURE__ */ e("svg", {
 	children: /* @__PURE__ */ e("path", {
 		d: "m13.8 8.47-3.52 3.53 3.52 3.53",
 		stroke: "currentColor",
-		strokeWidth: "1.5",
 		strokeLinecap: "round",
-		strokeLinejoin: "round"
+		strokeLinejoin: "round",
+		vectorEffect: "non-scaling-stroke"
 	})
 });
 export { t as CaretLeftIcon };

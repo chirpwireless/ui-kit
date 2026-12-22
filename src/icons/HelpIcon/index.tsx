@@ -7,18 +7,15 @@ export const HelpIcon = (props: SVGProps<SVGSVGElement>) => (
             stroke="currentColor"
             strokeLinecap="round"
             strokeLinejoin="round"
+            vectorEffect="non-scaling-stroke"
         />
         <path
             d="M8.125 8.33203C8.125 8.33203 8.33333 6.45703 10 6.45703C11.6667 6.45703 11.875 7.4987 11.875 8.33203C11.875 8.95815 11.5222 9.58428 10.8165 9.85694C10.3872 10.0228 10 10.3718 10 10.832V11.0404"
             stroke="currentColor"
             strokeLinecap="round"
             strokeLinejoin="round"
+            vectorEffect="non-scaling-stroke"
         />
-        <path
-            d="M10.4163 13.3346C10.4163 13.5648 10.2298 13.7513 9.99967 13.7513C9.76956 13.7513 9.58301 13.5648 9.58301 13.3346C9.58301 13.1045 9.76956 12.918 9.99967 12.918C10.2298 12.918 10.4163 13.1045 10.4163 13.3346Z"
-            stroke="currentColor"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-        />
+        <circle cx="10" cy="13.33" r="0.75" fill="currentColor" />
     </svg>
 );

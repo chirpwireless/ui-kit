@@ -11,7 +11,8 @@ var t = (t) => /* @__PURE__ */ e("svg", {
 		d: "M5.8125 9.5625L7.5 11.4375L12.1875 6.5625",
 		stroke: "currentColor",
 		strokeLinecap: "round",
-		strokeLinejoin: "round"
+		strokeLinejoin: "round",
+		vectorEffect: "non-scaling-stroke"
 	})
 });
 export { t as Checkmark };

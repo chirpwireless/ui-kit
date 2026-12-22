@@ -7,18 +7,15 @@ export const DisconnectWallet = (props: SVGProps<SVGSVGElement>) => (
             stroke="currentColor"
             strokeLinecap="round"
             strokeLinejoin="round"
+            vectorEffect="non-scaling-stroke"
         />
-        <path
-            d="M13.7503 10.8346C13.7503 11.0648 13.5638 11.2513 13.3337 11.2513C13.1035 11.2513 12.917 11.0648 12.917 10.8346C12.917 10.6045 13.1035 10.418 13.3337 10.418C13.5638 10.418 13.7503 10.6045 13.7503 10.8346Z"
-            stroke="currentColor"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-        />
+        <circle cx="13.33" cy="10.83" r="0.75" fill="currentColor" />
         <path
             d="M14.3747 6.8737H5.41634C4.61093 6.8737 3.95801 6.22078 3.95801 5.41536C3.95801 4.60995 4.61093 3.95703 5.41634 3.95703H12.708C13.6285 3.95703 14.3747 4.70322 14.3747 5.6237V6.8737ZM14.3747 6.8737H16.0413"
             stroke="currentColor"
             strokeLinecap="round"
             strokeLinejoin="round"
+            vectorEffect="non-scaling-stroke"
         />
     </svg>
 );

@@ -10,7 +10,7 @@ var n = (n) => /* @__PURE__ */ t("svg", {
 	children: [/* @__PURE__ */ e("path", {
 		d: "M15 29H3V3H15V7M15 29V7M15 29H29V16L23.5 12.5V7H15",
 		stroke: "currentColor",
-		strokeWidth: "1.5"
+		vectorEffect: "non-scaling-stroke"
 	}), /* @__PURE__ */ t("g", {
 		fill: "currentColor",
 		children: [

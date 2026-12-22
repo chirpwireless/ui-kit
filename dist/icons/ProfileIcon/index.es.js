@@ -12,12 +12,12 @@ var n = (n) => /* @__PURE__ */ t("svg", {
 		cy: "6.75",
 		r: "4.25",
 		stroke: "currentColor",
-		strokeWidth: "1.5"
+		vectorEffect: "non-scaling-stroke"
 	}), /* @__PURE__ */ e("path", {
 		d: "M20 11H4L12 22L20 11Z",
 		stroke: "currentColor",
-		strokeWidth: "1.5",
-		strokeLinecap: "round"
+		strokeLinecap: "round",
+		vectorEffect: "non-scaling-stroke"
 	})]
 });
 export { n as ProfileIcon };

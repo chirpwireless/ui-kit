@@ -9,11 +9,19 @@ var n = (n) => /* @__PURE__ */ e("svg", {
 	...n,
 	children: /* @__PURE__ */ t("g", {
 		stroke: "currentColor",
-		strokeWidth: "1.5",
 		children: [
-			/* @__PURE__ */ e("path", { d: "m17 27 1.9-8m2.14-9h11l-2.81 9h-10.3m2.14-9-2.14 9m2.14-9 0.476-2" }),
-			/* @__PURE__ */ e("path", { d: "m17 27-1.9-8m-2.14-9h-11l2.81 9h10.3m-2.14-9 2.14 9m-2.14-9-0.476-2" }),
-			/* @__PURE__ */ e("path", { d: "m13 27h8" })
+			/* @__PURE__ */ e("path", {
+				d: "m17 27 1.9-8m2.14-9h11l-2.81 9h-10.3m2.14-9-2.14 9m2.14-9 0.476-2",
+				vectorEffect: "non-scaling-stroke"
+			}),
+			/* @__PURE__ */ e("path", {
+				d: "m17 27-1.9-8m-2.14-9h-11l2.81 9h10.3m-2.14-9 2.14 9m-2.14-9-0.476-2",
+				vectorEffect: "non-scaling-stroke"
+			}),
+			/* @__PURE__ */ e("path", {
+				d: "m13 27h8",
+				vectorEffect: "non-scaling-stroke"
+			})
 		]
 	})
 });

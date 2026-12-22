@@ -11,29 +11,29 @@ var n = (n) => /* @__PURE__ */ t("svg", {
 		/* @__PURE__ */ e("path", {
 			d: "M10 1.25L10 3.75",
 			stroke: "currentColor",
-			strokeWidth: "1.25"
+			vectorEffect: "non-scaling-stroke"
 		}),
 		/* @__PURE__ */ e("path", {
 			d: "M18.75 10L16.25 10",
 			stroke: "currentColor",
-			strokeWidth: "1.25"
+			vectorEffect: "non-scaling-stroke"
 		}),
 		/* @__PURE__ */ e("path", {
 			d: "M10 16.25L10 18.75",
 			stroke: "currentColor",
-			strokeWidth: "1.25"
+			vectorEffect: "non-scaling-stroke"
 		}),
 		/* @__PURE__ */ e("path", {
 			d: "M3.75 10L1.25 10",
 			stroke: "currentColor",
-			strokeWidth: "1.25"
+			vectorEffect: "non-scaling-stroke"
 		}),
 		/* @__PURE__ */ e("circle", {
 			cx: "10.0002",
 			cy: "10.0002",
 			r: "6.04167",
 			stroke: "currentColor",
-			strokeWidth: "1.25"
+			vectorEffect: "non-scaling-stroke"
 		}),
 		/* @__PURE__ */ e("circle", {
 			cx: "10.0002",

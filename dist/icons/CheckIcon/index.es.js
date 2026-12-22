@@ -10,9 +10,9 @@ var t = (t) => /* @__PURE__ */ e("svg", {
 	children: /* @__PURE__ */ e("path", {
 		d: "M20 6L9 17L4 12",
 		stroke: "currentColor",
-		strokeWidth: "1.5",
 		strokeLinecap: "round",
-		strokeLinejoin: "round"
+		strokeLinejoin: "round",
+		vectorEffect: "non-scaling-stroke"
 	})
 });
 export { t as CheckIcon };

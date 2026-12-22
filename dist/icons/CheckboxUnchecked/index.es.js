@@ -12,8 +12,8 @@ var t = (t) => /* @__PURE__ */ e("svg", {
 		y: "1",
 		width: "22",
 		height: "22",
-		stroke: "#656565",
-		strokeWidth: "2"
+		stroke: "currentColor",
+		vectorEffect: "non-scaling-stroke"
 	})
 });
 export { t as CheckboxUnchecked };

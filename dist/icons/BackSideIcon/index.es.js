@@ -9,9 +9,9 @@ var t = ({ color: t, height: n, width: r }) => /* @__PURE__ */ e("svg", {
 	children: /* @__PURE__ */ e("path", {
 		d: "M11.0417 7.29167L8.125 10L11.0417 12.7083",
 		stroke: t ?? "currentColor",
-		strokeWidth: "1.2",
 		strokeLinecap: "round",
-		strokeLinejoin: "round"
+		strokeLinejoin: "round",
+		vectorEffect: "non-scaling-stroke"
 	})
 });
 export { t as BackSideIcon };

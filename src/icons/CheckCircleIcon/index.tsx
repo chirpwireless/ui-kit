@@ -5,12 +5,14 @@ export const CheckCircleIcon = (props: React.SVGProps<SVGSVGElement>) => (
             stroke="currentColor"
             strokeLinecap="round"
             strokeLinejoin="round"
+            vectorEffect="non-scaling-stroke"
         />
         <path
             d="M9.59998 12.8003L10.0626 13.7864C10.4293 14.5678 11.5239 14.6129 11.9535 13.8641L14.4 9.60001"
             stroke="currentColor"
             strokeLinecap="round"
             strokeLinejoin="round"
+            vectorEffect="non-scaling-stroke"
         />
     </svg>
 );

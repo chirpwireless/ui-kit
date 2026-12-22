@@ -11,7 +11,8 @@ var t = (t) => /* @__PURE__ */ e("svg", {
 		d: "M13.125 7.29163L16.0416 9.99996L13.125 12.7083M6.87498 7.29163L3.95831 9.99996L6.87498 12.7083M11.0416 4.79163L8.95831 15.2083",
 		stroke: "currentColor",
 		strokeLinecap: "round",
-		strokeLinejoin: "round"
+		strokeLinejoin: "round",
+		vectorEffect: "non-scaling-stroke"
 	})
 });
 export { t as CodeIcon };

@@ -7,12 +7,14 @@ export const CurrencyCoinsIcon = (props: SVGProps<SVGSVGElement>) => (
             stroke="currentColor"
             strokeLinecap="round"
             strokeLinejoin="round"
+            vectorEffect="non-scaling-stroke"
         />
         <path
             d="M12.708 11.2513V14.5846C12.708 15.3901 10.7493 16.043 8.33301 16.043C5.91676 16.043 3.95801 15.3901 3.95801 14.5846V11.2513M12.708 11.2513C12.708 12.0567 10.7493 12.7096 8.33301 12.7096C5.91676 12.7096 3.95801 12.0567 3.95801 11.2513M12.708 11.2513C12.708 10.4459 10.7493 9.79297 8.33301 9.79297C5.91676 9.79297 3.95801 10.4459 3.95801 11.2513"
             stroke="currentColor"
             strokeLinecap="round"
             strokeLinejoin="round"
+            vectorEffect="non-scaling-stroke"
         />
     </svg>
 );
