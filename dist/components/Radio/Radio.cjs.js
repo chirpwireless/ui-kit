@@ -1,0 +1,1 @@
+Object.defineProperty(exports,Symbol.toStringTag,{value:`Module`});const e=require("./style.cjs.js");let t=require("react/jsx-runtime");var n=n=>(0,t.jsx)(e.Radio,{...n,disableRipple:!0,icon:(0,t.jsx)(e.Ring,{className:`radio-ring`}),checkedIcon:(0,t.jsx)(e.Ring,{className:`radio-ring`,isChecked:!0})});exports.Radio=n;

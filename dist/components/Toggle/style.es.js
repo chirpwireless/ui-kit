@@ -55,10 +55,11 @@ var i = (e, t) => {
 }), u = r(n, { shouldForwardProp: (e) => e !== "checked" && e !== "disabled" })(({ theme: t, checked: n, disabled: r }) => {
 	let i = e(t);
 	return {
-		marginRight: "12px",
+		marginRight: "8px",
 		userSelect: "none",
 		fontSize: "12px",
-		minWidth: "60px",
+		minWidth: "20px",
+		textAlign: "end",
 		color: r ? i.neutral.grey4 : n ? i.neutral.primary : i.neutral.grey4
 	};
 });

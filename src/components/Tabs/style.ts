@@ -116,6 +116,12 @@ export const Tab = styled(MuiTab)(({ theme }) => {
             borderColor: palette.neutral.grey2,
         },
 
+        // Inside the tab: the row clips whatever stands out of it
+        '&.Mui-focusVisible': {
+            outline: `2px solid ${palette.neutral.primary}`,
+            outlineOffset: '-2px',
+        },
+
         '&.Mui-selected': {
             color: palette.neutral.white,
             backgroundColor: palette.primaryColors.accent,

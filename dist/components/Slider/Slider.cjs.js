@@ -1,0 +1,1 @@
+Object.defineProperty(exports,Symbol.toStringTag,{value:`Module`});const e=require("./style.cjs.js");let t=require("react/jsx-runtime");var n=({edgeLabels:n,min:r=0,max:i=100,...a})=>(0,t.jsx)(e.Slider,{...a,min:r,max:i,marks:n?[{value:r,label:n[0]},{value:i,label:n[1]}]:!1});exports.Slider=n;

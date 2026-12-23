@@ -137,13 +137,21 @@ var t = {
 		tooltip: {
 			borderRadius: "8px",
 			background: n?.mode === e.Dark ? n?.neutral?.grey1 : n?.neutral?.white,
-			border: `1px solid ${n?.borders?.primary ?? "transparent"}`,
+			border: `1px solid ${n?.borders?.secondary ?? "transparent"}`,
 			padding: "8px 16px",
-			fontSize: "14px",
-			lineHeight: "20px",
-			color: n?.text?.primary
+			fontSize: "12px",
+			lineHeight: "16px",
+			fontWeight: 400,
+			letterSpacing: "0.4px",
+			color: n?.neutral?.grey5
 		},
-		arrow: { color: n?.mode === e.Dark ? n?.neutral?.grey1 : n?.neutral?.white }
+		arrow: {
+			color: n?.mode === e.Dark ? n?.neutral?.grey1 : n?.neutral?.white,
+			"&::before": {
+				boxSizing: "border-box",
+				border: `1px solid ${n?.borders?.secondary ?? "transparent"}`
+			}
+		}
 	} },
 	MuiDivider: { styleOverrides: { root: { borderColor: n?.borders?.primary } } },
 	MuiSnackbarContent: { styleOverrides: {

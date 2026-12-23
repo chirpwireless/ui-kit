@@ -11,6 +11,7 @@ var i = r(n)(({ theme: n, size: r }) => {
 			height: r === "small" ? "32px" : "36px",
 			minHeight: r === "small" ? "32px" : "36px",
 			boxSizing: "border-box",
+			paddingLeft: "12px",
 			borderRadius: "8px",
 			backgroundColor: n.palette.mode === e.Dark ? i.neutral.grey1 : i.neutral.white,
 			"& fieldset": {
@@ -26,14 +27,17 @@ var i = r(n)(({ theme: n, size: r }) => {
 		},
 		"& .MuiOutlinedInput-input": {
 			fontSize: "14px",
-			padding: "7px 8px 7px 0",
+			padding: "9px 8px 5px 0",
 			color: i.neutral.primary,
 			"&::placeholder": {
-				color: i.neutral.grey4,
+				color: i.neutral.grey5,
 				opacity: 1
 			}
 		},
-		"& .MuiInputAdornment-root": { marginRight: "4px" }
+		"& .MuiInputAdornment-root": {
+			marginRight: "8px",
+			color: i.neutral.grey5
+		}
 	};
 });
 export { i as Search };

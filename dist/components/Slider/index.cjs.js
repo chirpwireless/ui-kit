@@ -1,0 +1,1 @@
+Object.defineProperty(exports,Symbol.toStringTag,{value:`Module`});const e=require("./Slider.cjs.js");exports.Slider=e.Slider;

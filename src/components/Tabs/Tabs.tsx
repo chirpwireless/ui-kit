@@ -56,7 +56,7 @@ export function Tabs<T extends string>({
                     <Typography variant="caption">{text}</Typography>
                 );
 
-                return <S.Tab key={tab} label={label} value={tab} sx={tabSx} />;
+                return <S.Tab key={tab} label={label} value={tab} sx={tabSx} disableFocusRipple />;
             })}
         </S.Tabs>
     );

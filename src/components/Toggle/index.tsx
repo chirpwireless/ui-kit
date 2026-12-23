@@ -51,7 +51,7 @@ const MobileToggle = ({ name, label, checked, isLoading, disabled = false, onCha
                 component="span"
                 checked={checked}
                 disabled={disabled}
-                sx={mergeSx({ mr: '0 !important' }, labelSx)}
+                sx={mergeSx({ mr: '0 !important', textAlign: 'start' }, labelSx)}
             >
                 {label}
             </S.Label>

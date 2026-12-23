@@ -18,6 +18,7 @@ export const Search = styled(TextField)<SearchProps>(({ theme, size }) => {
             height: size === 'small' ? '32px' : '36px',
             minHeight: size === 'small' ? '32px' : '36px',
             boxSizing: 'border-box',
+            paddingLeft: '12px',
             borderRadius: '8px',
             backgroundColor: theme.palette.mode === CurrentTheme.Dark ? palette.neutral.grey1 : palette.neutral.white,
             '& fieldset': {
@@ -37,15 +38,17 @@ export const Search = styled(TextField)<SearchProps>(({ theme, size }) => {
         },
         '& .MuiOutlinedInput-input': {
             fontSize: '14px',
-            padding: '7px 8px 7px 0',
+            // Alliance No.2 draws its letters 2 px above the middle of the line
+            padding: '9px 8px 5px 0',
             color: palette.neutral.primary,
             '&::placeholder': {
-                color: palette.neutral.grey4,
+                color: palette.neutral.grey5,
                 opacity: 1,
             },
         },
         '& .MuiInputAdornment-root': {
-            marginRight: '4px',
+            marginRight: '8px',
+            color: palette.neutral.grey5,
         },
     };
 });
