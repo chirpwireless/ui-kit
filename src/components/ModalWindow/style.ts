@@ -60,6 +60,13 @@ const NARROW_DIRECTION: Record<ButtonDirection, ButtonDirection> = {
     'column-reverse': 'column-reverse',
 };
 
+const WRAP: Record<ButtonDirection, 'wrap' | 'wrap-reverse' | 'nowrap'> = {
+    row: 'wrap-reverse',
+    'row-reverse': 'wrap',
+    column: 'nowrap',
+    'column-reverse': 'nowrap',
+};
+
 export const Actions = styled(Box, { shouldForwardProp: (prop) => prop !== 'direction' })<{
     direction: ButtonDirection;
 }>(({ theme, direction }) => {
@@ -69,9 +76,7 @@ export const Actions = styled(Box, { shouldForwardProp: (prop) => prop !== 'dire
         display: 'flex',
         flexDirection: direction,
         // Labels that do not fit side by side stack with the main button on top
-        flexWrap: { row: 'wrap-reverse', 'row-reverse': 'wrap', column: 'nowrap', 'column-reverse': 'nowrap' }[
-            direction
-        ] as 'wrap' | 'wrap-reverse' | 'nowrap',
+        flexWrap: WRAP[direction],
         gap: '12px',
 
         ...(isRow && {
@@ -84,6 +89,7 @@ export const Actions = styled(Box, { shouldForwardProp: (prop) => prop !== 'dire
         [theme.breakpoints.down('sm')]: {
             flexDirection: NARROW_DIRECTION[direction],
             flexWrap: 'nowrap',
+            alignItems: 'center',
 
             '& > button': {
                 flex: 'none',

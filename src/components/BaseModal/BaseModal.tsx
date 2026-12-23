@@ -37,7 +37,8 @@ export const BaseModal: React.FC<BaseModalProps> = ({
     ...windowProps
 }) => {
     const { t } = useTranslation('uiKit');
-    const onCancel = onSecondaryAction ?? (onClose === onPrimaryAction ? undefined : onClose);
+    const isClosedByPrimary = onClose === onPrimaryAction && !disabledPrimaryButton;
+    const onCancel = onSecondaryAction ?? (isClosedByPrimary ? undefined : onClose);
 
     return (
         <ModalWindow

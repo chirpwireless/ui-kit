@@ -33,17 +33,17 @@ var o = a(n, { shouldForwardProp: (e) => e !== "width" })(({ theme: t, width: n 
 	"row-reverse": "column",
 	column: "column",
 	"column-reverse": "column-reverse"
-}, f = a(t, { shouldForwardProp: (e) => e !== "direction" })(({ theme: e, direction: t }) => {
+}, f = {
+	row: "wrap-reverse",
+	"row-reverse": "wrap",
+	column: "nowrap",
+	"column-reverse": "nowrap"
+}, p = a(t, { shouldForwardProp: (e) => e !== "direction" })(({ theme: e, direction: t }) => {
 	let n = t === "row" || t === "row-reverse";
 	return {
 		display: "flex",
 		flexDirection: t,
-		flexWrap: {
-			row: "wrap-reverse",
-			"row-reverse": "wrap",
-			column: "nowrap",
-			"column-reverse": "nowrap"
-		}[t],
+		flexWrap: f[t],
 		gap: "12px",
 		...n && { "& > button": {
 			flex: "1 1 calc(50% - 6px)",
@@ -52,10 +52,11 @@ var o = a(n, { shouldForwardProp: (e) => e !== "width" })(({ theme: t, width: n 
 		[e.breakpoints.down("sm")]: {
 			flexDirection: d[t],
 			flexWrap: "nowrap",
+			alignItems: "center",
 			"& > button": { flex: "none" }
 		}
 	};
-}), p = a("span")(() => ({ position: "relative" })), m = a("span")(() => ({
+}), m = a("span")(() => ({ position: "relative" })), h = a("span")(() => ({
 	position: "absolute",
 	top: "50%",
 	right: "100%",
@@ -63,4 +64,4 @@ var o = a(n, { shouldForwardProp: (e) => e !== "width" })(({ theme: t, width: n 
 	marginRight: "4px",
 	transform: "translateY(-50%)"
 }));
-export { f as Actions, s as Column, o as Dialog, l as Header, c as Icon, p as Label, m as LoaderSlot, u as Titles };
+export { p as Actions, s as Column, o as Dialog, l as Header, c as Icon, m as Label, h as LoaderSlot, u as Titles };

@@ -26,7 +26,7 @@ export interface BaseModalProps extends Omit<DialogProps, 'title'> {
     isDestructive?: boolean;
     activeStep?: number;
     steps?: number[];
-    /** Leaves the window. The window has no cross: unless a button already closes it, a Cancel button does */
+    /** Adds a Cancel button, unless there is `onSecondaryAction` or an enabled main button with this same function */
     onClose?: () => void;
     onBack?: () => void;
 }

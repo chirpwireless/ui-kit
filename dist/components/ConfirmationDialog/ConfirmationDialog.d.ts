@@ -20,6 +20,6 @@ type Props = {
     hideCancelButton?: boolean;
     sx?: SxProps<Theme>;
 } & PropsWithChildren;
-/** Asks before an action, 320 px: `StatusModal` with the props the product already uses. */
+/** Asks before an action, 320 px. `disabled` turns off only the confirm button. */
 export declare const ConfirmationDialog: React.FC<Props>;
 export {};

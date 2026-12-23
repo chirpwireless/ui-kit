@@ -25,7 +25,7 @@ type Props = {
     sx?: SxProps<Theme>;
 } & PropsWithChildren;
 
-/** Asks before an action, 320 px: `StatusModal` with the props the product already uses. */
+/** Asks before an action, 320 px. `disabled` turns off only the confirm button. */
 export const ConfirmationDialog: React.FC<Props> = ({
     isOpen,
     title,
@@ -57,11 +57,7 @@ export const ConfirmationDialog: React.FC<Props> = ({
             actions={
                 <>
                     {hideCancelButton ? null : (
-                        <ModalButton
-                            variant={isDestructive ? 'tertiary' : 'secondary'}
-                            disabled={disabled}
-                            onClick={onCancel}
-                        >
+                        <ModalButton variant={isDestructive ? 'tertiary' : 'secondary'} onClick={onCancel}>
                             {cancelButtonText || t('Cancel')}
                         </ModalButton>
                     )}

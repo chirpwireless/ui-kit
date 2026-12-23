@@ -19,7 +19,6 @@ var c = ({ isOpen: c, title: l, subTitle: u, status: d, icon: f, disabled: p = !
 		}) : null,
 		actions: /* @__PURE__ */ o(i, { children: [x ? null : /* @__PURE__ */ a(t, {
 			variant: b ? "tertiary" : "secondary",
-			disabled: p,
 			onClick: v,
 			children: h || C("Cancel")
 		}), /* @__PURE__ */ a(t, {

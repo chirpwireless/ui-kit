@@ -3,6 +3,8 @@ import { fn } from 'storybook/test';
 
 import { BaseModal } from './BaseModal';
 
+const close = fn();
+
 const meta: Meta<typeof BaseModal> = {
     title: 'UI/BaseModal',
     component: BaseModal,
@@ -38,5 +40,23 @@ export const Destructive: Story = {
         onPrimaryAction: fn(),
         onSecondaryAction: fn(),
         isDestructive: true,
+    },
+};
+
+export const ClosedByMainButton: Story = {
+    args: {
+        open: true,
+        size: 'content',
+        title: 'Connection token',
+        primaryButtonText: 'Done',
+        onPrimaryAction: close,
+        onClose: close,
+    },
+};
+
+export const MainButtonDisabled: Story = {
+    args: {
+        ...ClosedByMainButton.args,
+        disabledPrimaryButton: true,
     },
 };

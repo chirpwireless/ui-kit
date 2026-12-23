@@ -3,7 +3,7 @@ import { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { ModalButton, ModalWindow } from '../ModalWindow';
-import { StatusIcon } from '../StatusIcon';
+import { StatusIcon, type StatusIconType } from '../StatusIcon';
 
 type Props = {
     isOpen: boolean;
@@ -13,7 +13,9 @@ type Props = {
     nodeDescription?: ReactNode | ReactNode[];
     buttonText: string;
     sx?: SxProps<Theme>;
-    /** Replaces the success status over the title */
+    /** The status icon over the title */
+    status?: StatusIconType;
+    /** Any other icon in its place */
     icon?: ReactNode;
     onApply(): void;
     /** Adds a Close button beside the main one */
@@ -28,6 +30,7 @@ export const ActionDialog: React.FC<Props> = ({
     nodeDescription,
     buttonText,
     sx,
+    status = 'accent',
     icon,
     onApply,
     onClose,
@@ -49,7 +52,7 @@ export const ActionDialog: React.FC<Props> = ({
                     </>
                 ) : null
             }
-            icon={icon ?? <StatusIcon type="success" />}
+            icon={icon ?? <StatusIcon type={status} />}
             actions={
                 <>
                     {onClose ? (
