@@ -54,8 +54,8 @@ var a = {
 	minHeight: "auto",
 	[e.breakpoints.down("sm")]: { minWidth: 0 },
 	".MuiTabs-list": { columnGap: "4px" },
-	".MuiTabs-fixed > .MuiTabs-list": { [e.breakpoints.down("sm")]: {
-		overflowX: "auto",
+	".MuiTabs-fixed": { [e.breakpoints.down("sm")]: {
+		overflowX: "auto !important",
 		scrollbarWidth: "none"
 	} },
 	".MuiTabs-scrollableX": { scrollPaddingInlineEnd: "80px" },

@@ -74,10 +74,10 @@ export const Tabs = styled(MuiTabs)(({ theme }) => ({
         columnGap: '4px',
     },
 
-    // `scrollable` tabs scroll by themselves
-    '.MuiTabs-fixed > .MuiTabs-list': {
+    '.MuiTabs-fixed': {
         [theme.breakpoints.down('sm')]: {
-            overflowX: 'auto',
+            // MUI sets `overflow: hidden` inline
+            overflowX: 'auto !important',
             scrollbarWidth: 'none',
         },
     },
