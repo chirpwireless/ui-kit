@@ -1,3 +1,3 @@
 // src/styles/capitals.ts
-var e = (e) => /Alliance/.test(String(e.typography.fontFamily)) ? 2 : 0;
-export { e as capitalsLift };
+var e = /^\s*["']?Alliance/, t = (t) => e.test(String(t.typography.fontFamily)) ? 2 : 0;
+export { t as capitalsLift };

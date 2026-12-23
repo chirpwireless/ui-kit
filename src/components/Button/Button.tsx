@@ -25,20 +25,23 @@ export type ButtonProps = {
 const isText = (node: ReactNode): node is string | number => typeof node === 'string' || typeof node === 'number';
 
 /** Puts neighbouring text into one label, so `Save {count}` stays one phrase; icons stay as they are. */
-const withLabels = (children: ReactNode) =>
-    Children.toArray(children)
-        .reduce<ReactNode[][]>((groups, node) => {
-            const last = groups[groups.length - 1];
+const withLabels = (children: ReactNode) => {
+    const parts: ReactNode[] = [];
 
-            if (last && isText(node) && isText(last[0])) {
-                last.push(node);
-            } else {
-                groups.push([node]);
-            }
+    Children.toArray(children).forEach((node) => {
+        const last = parts[parts.length - 1];
 
-            return groups;
-        }, [])
-        .map((group, index) => (isText(group[0]) ? <S.Label key={index}>{group}</S.Label> : group[0]));
+        if (isText(node) && isText(last)) {
+            parts[parts.length - 1] = `${last}${node}`;
+        } else {
+            parts.push(node);
+        }
+    });
+
+    return parts.map((part, index) =>
+        isText(part) && String(part).trim() ? <S.Label key={index}>{part}</S.Label> : part,
+    );
+};
 
 export const Button: FC<ButtonProps> = ({ children, ...props }) => (
     <S.Button {...props} disableRipple>
