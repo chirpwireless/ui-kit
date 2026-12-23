@@ -1,16 +1,17 @@
 import { CurrentTheme as e } from "../../styles/constants.es.js";
 import { chirpPalette as t } from "../../theme/palette.es.js";
-import { styled as n } from "@mui/material";
-import { MuiTelInput as r } from "mui-tel-input";
+import { fieldLabel as n, labelRoom as r } from "../../styles/field.es.js";
+import { styled as i } from "@mui/material";
+import { MuiTelInput as a } from "mui-tel-input";
 // src/components/PhoneField/styles.ts
-var i = n(r)(({ theme: n }) => {
-	let r = t(n);
+var o = i(a)(({ theme: i, label: a }) => {
+	let o = t(i), s = r(!!a);
 	return {
-		backgroundColor: n.palette.mode === e.Dark ? r.neutral.grey1 : r.neutral.white,
+		backgroundColor: i.palette.mode === e.Dark ? o.neutral.grey1 : o.neutral.white,
 		borderRadius: "8px",
 		border: "none",
-		fontFamily: n?.typography.fontFamily,
-		marginTop: "16px",
+		fontFamily: i?.typography.fontFamily,
+		marginTop: s,
 		"& svg": { height: "20px" },
 		"& .MuiInputBase-root": {
 			height: "auto",
@@ -28,7 +29,7 @@ var i = n(r)(({ theme: n }) => {
 			paddingTop: "12px",
 			paddingLeft: "16px",
 			paddingBottom: "10px",
-			fontFamily: n?.typography.fontFamily,
+			fontFamily: i?.typography.fontFamily,
 			"&.MuiInputBase-input": {
 				paddingTop: "12px",
 				paddingLeft: "16px",
@@ -43,38 +44,30 @@ var i = n(r)(({ theme: n }) => {
 			borderBottomLeftRadius: "8px",
 			border: "none",
 			borderRadius: "8px",
-			boxShadow: `0 0 0 100px ${n.palette.mode === e.Dark ? r.neutral.grey1 : r.neutral.white} inset!important`,
+			boxShadow: `0 0 0 100px ${i.palette.mode === e.Dark ? o.neutral.grey1 : o.neutral.white} inset!important`,
 			transitionDelay: "9999s",
 			transitionProperty: "background-color, color"
 		},
 		input: {
 			padding: "12px 16px 10px 16px",
-			fontSize: "13px",
+			fontSize: "14px",
 			lineHeight: "20px",
-			fontFamily: n?.typography.fontFamily,
-			color: r.neutral.primary
+			fontFamily: i?.typography.fontFamily,
+			color: o.neutral.primary
 		},
 		fieldset: {
 			border: "none",
 			top: 0
 		},
 		legend: {
-			fontFamily: n?.typography.fontFamily,
+			fontFamily: i?.typography.fontFamily,
 			backgroundColor: "transparent",
 			span: { padding: 0 }
 		},
 		label: {
-			padding: 0,
-			left: "-12px",
-			backgroundColor: "transparent",
-			color: r.neutral.primary,
-			"&.MuiInputLabel-shrink": {
-				fontSize: "14px",
-				lineHeight: "20px",
-				top: "-8px",
-				left: "-12px"
-			}
+			...n(i),
+			top: `-${s}`
 		}
 	};
 });
-export { i as PhoneField };
+export { o as PhoneField };

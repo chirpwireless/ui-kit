@@ -1,11 +1,12 @@
-import { SelectIcon as e } from "../../icons/SelectIcon/index.es.js";
-import { Autocomplete as t, styled as n } from "@mui/material";
-import { jsx as r } from "react/jsx-runtime";
+import { chirpPalette as e } from "../../theme/palette.es.js";
+import { SelectIcon as t } from "../../icons/SelectIcon/index.es.js";
+import { Autocomplete as n, styled as r } from "@mui/material";
+import { jsx as i } from "react/jsx-runtime";
 // src/components/Autocomplete/index.tsx
-var i = n(t)(({ theme: e }) => ({
+var a = r(n)(({ theme: t }) => ({
 	borderRadius: "8px",
 	border: "none",
-	fontFamily: e?.typography.fontFamily,
+	fontFamily: t?.typography.fontFamily,
 	".MuiInputBase-root": {
 		height: "36px",
 		minHeight: "36px",
@@ -14,7 +15,7 @@ var i = n(t)(({ theme: e }) => ({
 		"input.MuiInputBase-input": { padding: "8px 16px" },
 		".MuiAutocomplete-endAdornment": {
 			minHeight: "36px",
-			right: "23px",
+			right: "16px",
 			display: "flex",
 			alignItems: "center",
 			justifyContent: "center",
@@ -34,14 +35,16 @@ var i = n(t)(({ theme: e }) => ({
 		},
 		".MuiAutocomplete-popupIndicator": {
 			marginTop: 0,
+			marginRight: 0,
+			color: e(t).neutral.grey5,
 			".MuiSvgIcon-root": {
 				width: "18px",
 				height: "18px"
 			}
 		}
 	}
-})), a = (t) => /* @__PURE__ */ r(i, {
-	...t,
-	popupIcon: t.popupIcon ?? /* @__PURE__ */ r(e, {})
+})), o = (e) => /* @__PURE__ */ i(a, {
+	...e,
+	popupIcon: e.popupIcon ?? /* @__PURE__ */ i(t, {})
 });
-export { a as Autocomplete };
+export { o as Autocomplete };

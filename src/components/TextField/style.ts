@@ -1,16 +1,18 @@
 import { styled, TextField as MuiTextField, TextFieldProps } from '@mui/material';
 
 import { CurrentTheme } from '../../styles/constants';
+import { disabledField, fieldLabel, labelRoom } from '../../styles/field';
 import { chirpPalette } from '../../theme/palette';
 
-export const TextField = styled(MuiTextField)<TextFieldProps>(({ theme }) => {
+export const TextField = styled(MuiTextField)<TextFieldProps>(({ theme, label }) => {
     const palette = chirpPalette(theme);
+    const room = labelRoom(Boolean(label));
 
     return {
         borderRadius: '8px',
         border: 'none',
         fontFamily: theme?.typography.fontFamily,
-        marginTop: '16px',
+        marginTop: room,
 
         // Background must sit on the input box only — applying it to the root paints the
         // label/helper-text area too, which shows as a light patch over the card in light theme.
@@ -39,11 +41,14 @@ export const TextField = styled(MuiTextField)<TextFieldProps>(({ theme }) => {
                 border: `1px solid ${palette.alerts.alert}`,
                 borderRadius: '8px',
             },
+
+            '&.Mui-disabled': disabledField(theme),
         },
 
         '& .MuiInputBase-root.MuiInputBase-multiline': {
             height: 'auto',
             minHeight: 'unset',
+            paddingInline: '16px',
         },
 
         '.MuiFormControl-root.MuiTextField-root': {
@@ -86,7 +91,7 @@ export const TextField = styled(MuiTextField)<TextFieldProps>(({ theme }) => {
 
         input: {
             padding: '8px 16px',
-            fontSize: '13px',
+            fontSize: '14px',
             lineHeight: '20px',
             fontFamily: theme?.typography.fontFamily,
             color: palette.neutral.primary,
@@ -105,25 +110,8 @@ export const TextField = styled(MuiTextField)<TextFieldProps>(({ theme }) => {
             },
         },
         label: {
-            padding: 0,
-            left: '-12px',
-            backgroundColor: 'transparent',
-            color: palette.neutral.primary,
-
-            '&.MuiInputLabel-shrink': {
-                fontSize: '14px',
-                lineHeight: '20px',
-                top: '-8px',
-                left: '-12px',
-            },
-
-            '&.Mui-focused': {
-                color: palette.primaryColors.accent,
-            },
-
-            '&.Mui-error': {
-                color: palette.alerts.alert,
-            },
+            ...fieldLabel(theme),
+            top: `-${room}`,
         },
 
         '& input::-webkit-outer-spin-button, & input::-webkit-inner-spin-button': {

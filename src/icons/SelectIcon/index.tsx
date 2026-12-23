@@ -11,7 +11,7 @@ export const SelectIcon = (props: SVGProps<SVGSVGElement>) => (
         {...props}
     >
         <path
-            d="M12.7087 8.95801L10.0003 11.8747L7.29199 8.95801"
+            d="M6 8 10 12 14 8"
             stroke="currentColor"
             strokeLinecap="round"
             strokeLinejoin="round"

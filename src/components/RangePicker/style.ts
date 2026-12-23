@@ -21,6 +21,7 @@ export const RangePickerMenu = styled(Menu)(({ theme }) => {
             '.MuiMenu-list': {
                 borderRadius: '12px',
                 backdropFilter: 'blur(10px)',
+                display: 'block',
                 padding: 0,
             },
 

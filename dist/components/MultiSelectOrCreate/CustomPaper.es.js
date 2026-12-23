@@ -124,10 +124,11 @@ var y = m(c)(({ theme: e }) => ({
 						justifyContent: "center",
 						pointerEvents: "none"
 					},
-					children: /* @__PURE__ */ _(r, { style: {
-						fontSize: 20,
-						color: J.neutral.primary
-					} })
+					children: /* @__PURE__ */ _(r, {
+						width: 20,
+						height: 20,
+						color: J.neutral.grey5
+					})
 				}), /* @__PURE__ */ _("input", {
 					ref: j,
 					type: "text",

@@ -1,42 +1,45 @@
 import { CurrentTheme as e } from "../../styles/constants.es.js";
 import { chirpPalette as t } from "../../theme/palette.es.js";
-import { TextField as n, styled as r } from "@mui/material";
+import { disabledField as n, fieldLabel as r, labelRoom as i } from "../../styles/field.es.js";
+import { TextField as a, styled as o } from "@mui/material";
 // src/components/TextField/style.ts
-var i = r(n)(({ theme: n }) => {
-	let r = t(n);
+var s = o(a)(({ theme: a, label: o }) => {
+	let s = t(a), c = i(!!o);
 	return {
 		borderRadius: "8px",
 		border: "none",
-		fontFamily: n?.typography.fontFamily,
-		marginTop: "16px",
+		fontFamily: a?.typography.fontFamily,
+		marginTop: c,
 		"& .MuiInputBase-root": {
-			backgroundColor: n.palette.mode === e.Dark ? r.neutral.grey1 : r.neutral.white,
+			backgroundColor: a.palette.mode === e.Dark ? s.neutral.grey1 : s.neutral.white,
 			height: "36px",
 			minHeight: "36px",
 			boxSizing: "border-box",
-			border: `1px solid ${r.borders.primary}`,
+			border: `1px solid ${s.borders.primary}`,
 			borderRadius: "8px",
 			"&.MuiInputBase-sizeSmall": {
 				height: "32px",
 				minHeight: "32px"
 			},
-			"&:hover": { borderColor: r.primaryColors.accent },
-			"&.Mui-focused": { borderColor: r.primaryColors.accent },
+			"&:hover": { borderColor: s.primaryColors.accent },
+			"&.Mui-focused": { borderColor: s.primaryColors.accent },
 			"&.Mui-error": {
-				border: `1px solid ${r.alerts.alert}`,
+				border: `1px solid ${s.alerts.alert}`,
 				borderRadius: "8px"
-			}
+			},
+			"&.Mui-disabled": n(a)
 		},
 		"& .MuiInputBase-root.MuiInputBase-multiline": {
 			height: "auto",
-			minHeight: "unset"
+			minHeight: "unset",
+			paddingInline: "16px"
 		},
 		".MuiFormControl-root.MuiTextField-root": { borderRadius: "8px" },
 		".MuiSelect-select": {
 			paddingTop: "12px",
 			paddingLeft: "16px",
 			paddingBottom: "10px",
-			fontFamily: n?.typography.fontFamily,
+			fontFamily: a?.typography.fontFamily,
 			"&.MuiInputBase-input": {
 				paddingTop: "12px",
 				paddingLeft: "16px",
@@ -51,16 +54,16 @@ var i = r(n)(({ theme: n }) => {
 			borderBottomLeftRadius: "8px",
 			border: "none",
 			borderRadius: "8px",
-			boxShadow: `0 0 0 100px ${n.palette.mode === e.Dark ? r.neutral.grey1 : r.neutral.white} inset!important`,
+			boxShadow: `0 0 0 100px ${a.palette.mode === e.Dark ? s.neutral.grey1 : s.neutral.white} inset!important`,
 			transitionDelay: "9999s",
 			transitionProperty: "background-color, color"
 		},
 		input: {
 			padding: "8px 16px",
-			fontSize: "13px",
+			fontSize: "14px",
 			lineHeight: "20px",
-			fontFamily: n?.typography.fontFamily,
-			color: r.neutral.primary,
+			fontFamily: a?.typography.fontFamily,
+			color: s.neutral.primary,
 			backgroundColor: "transparent"
 		},
 		fieldset: {
@@ -68,26 +71,16 @@ var i = r(n)(({ theme: n }) => {
 			top: 0
 		},
 		legend: {
-			fontFamily: n?.typography.fontFamily,
+			fontFamily: a?.typography.fontFamily,
 			backgroundColor: "transparent",
 			span: { padding: 0 }
 		},
 		label: {
-			padding: 0,
-			left: "-12px",
-			backgroundColor: "transparent",
-			color: r.neutral.primary,
-			"&.MuiInputLabel-shrink": {
-				fontSize: "14px",
-				lineHeight: "20px",
-				top: "-8px",
-				left: "-12px"
-			},
-			"&.Mui-focused": { color: r.primaryColors.accent },
-			"&.Mui-error": { color: r.alerts.alert }
+			...r(a),
+			top: `-${c}`
 		},
 		"& input::-webkit-outer-spin-button, & input::-webkit-inner-spin-button": { display: "none" },
 		"& input[type=number]": { MozAppearance: "textfield" }
 	};
 });
-export { i as TextField };
+export { s as TextField };

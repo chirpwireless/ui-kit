@@ -1,7 +1,8 @@
-import { InputLabel as MuiInputLabel, SxProps, Theme, useTheme } from '@mui/material';
+import { InputLabel as MuiInputLabel, SxProps, Theme } from '@mui/material';
 import { ReactNode } from 'react';
 
-import { chirpPalette } from '../../../../theme/palette';
+import { mergeSx } from '../../../../helpers/merge-sx';
+import { fieldLabel } from '../../../../styles/field';
 
 type Props = {
     label: ReactNode;
@@ -11,19 +12,12 @@ type Props = {
 };
 
 export const InputLabel: React.FC<Props> = ({ labelId, label, className, sx }) => {
-    const theme = useTheme();
-
     return (
         <MuiInputLabel
             id={labelId}
             shrink
             className={className}
-            sx={{
-                padding: 0,
-                backgroundColor: 'transparent',
-                color: chirpPalette(theme).neutral.primary,
-                ...sx,
-            }}
+            sx={mergeSx((theme) => ({ ...fieldLabel(theme), top: 0 }), sx)}
         >
             {label}
         </MuiInputLabel>

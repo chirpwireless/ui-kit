@@ -6,6 +6,48 @@ import './augmentation';
 
 type ComponentCreator = (palette: ChirpPaletteOptions | undefined) => Components<Theme>;
 
+// The open list of a menu, a select and an autocomplete
+const LIST = { padding: '8px', display: 'flex', flexDirection: 'column', gap: '4px' } as const;
+
+const listPaper = (palette: ChirpPaletteOptions | undefined) => ({
+    backgroundColor: palette?.mode === CurrentTheme.Dark ? palette?.neutral?.grey1 : palette?.neutral?.white,
+    backgroundImage: 'none',
+    border: `1px solid ${palette?.borders?.primary ?? 'transparent'}`,
+    borderRadius: '12px',
+    boxShadow: palette?.elevation?.selector,
+});
+
+const listRow = (palette: ChirpPaletteOptions | undefined) => {
+    const active = {
+        backgroundColor: palette?.primaryColors?.accentLight,
+        color: palette?.neutral?.primary,
+    };
+
+    return {
+        minHeight: '36px',
+        padding: '8px',
+        gap: '8px',
+        borderRadius: '8px',
+        fontSize: '14px',
+        lineHeight: '20px',
+        letterSpacing: '0.2px',
+        color: palette?.neutral?.grey5,
+
+        '&:hover, &.Mui-focusVisible, &.Mui-focused': active,
+        '&.Mui-selected, &.Mui-selected:hover, &.Mui-selected.Mui-focusVisible': active,
+        '&[aria-selected="true"], &[aria-selected="true"].Mui-focused': active,
+    };
+};
+
+const listGroupLabel = (palette: ChirpPaletteOptions | undefined) => ({
+    padding: '8px',
+    fontSize: '12px',
+    lineHeight: '16px',
+    letterSpacing: '0.4px',
+    color: palette?.neutral?.grey5,
+    backgroundColor: 'transparent',
+});
+
 export const createComponents: ComponentCreator = (palette) => ({
     MuiCssBaseline: {
         styleOverrides: {
@@ -194,16 +236,41 @@ export const createComponents: ComponentCreator = (palette) => ({
             },
         },
     },
+    MuiFormHelperText: {
+        styleOverrides: {
+            root: {
+                '&.Mui-error': {
+                    color: palette?.alerts?.alertText,
+                },
+            },
+        },
+    },
+    MuiMenu: {
+        styleOverrides: {
+            paper: listPaper(palette),
+            list: LIST,
+        },
+    },
+    MuiMenuItem: {
+        styleOverrides: {
+            root: listRow(palette),
+        },
+    },
+    MuiListSubheader: {
+        styleOverrides: {
+            root: listGroupLabel(palette),
+        },
+    },
     MuiAutocomplete: {
-        defaultProps: {
-            slotProps: {
-                paper: {
-                    sx: {
-                        backgroundColor:
-                            palette?.mode === CurrentTheme.Dark ? palette?.neutral?.grey1 : palette?.neutral?.white,
-                        border: `1px solid ${palette?.borders?.primary ?? 'transparent'}`,
-                        boxShadow: `0 8px 32px ${palette?.shadow ?? 'rgba(0,0,0,0.2)'}`,
-                    },
+        styleOverrides: {
+            paper: listPaper(palette),
+            listbox: {
+                ...LIST,
+                '& .MuiAutocomplete-option': listRow(palette),
+                '& .MuiAutocomplete-groupUl': {
+                    ...LIST,
+                    padding: 0,
+                    '& .MuiAutocomplete-option': { paddingLeft: '8px' },
                 },
             },
         },

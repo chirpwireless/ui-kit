@@ -36,8 +36,8 @@ var c = 340, l = s(a)({
 }), f = s(r)(({ theme: n }) => ({
 	padding: 0,
 	".MuiList-root": {
-		paddingTop: 0,
-		paddingBottom: 0,
+		display: "block",
+		padding: 0,
 		backgroundColor: n.palette.mode === e.Dark ? t(n).neutral.grey1 : t(n).neutral.white,
 		".MuiDivider-root": {
 			marginTop: 0,
@@ -67,8 +67,10 @@ var c = 340, l = s(a)({
 		}
 	}
 })), p = s(i)(({ theme: n }) => ({
+	gap: 0,
 	padding: 12,
 	border: "none",
+	borderRadius: 0,
 	fontSize: 12,
 	lineHeight: "18px",
 	color: t(n).neutral.primary,
