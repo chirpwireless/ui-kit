@@ -42,7 +42,7 @@ export const ConfirmationDialog: React.FC<Props> = ({
     const { t } = useTranslation('uiKit');
 
     return (
-        <S.Dialog open={isOpen} onClose={closeOnEscape(onCancel)} sx={sx}>
+        <S.Dialog open={isOpen} onClose={closeOnEscape(isLoading ? undefined : onCancel)} sx={sx}>
             <S.CloseIconButton onClick={onCancel}>
                 <CloseIcon />
             </S.CloseIconButton>

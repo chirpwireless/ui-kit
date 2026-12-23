@@ -11,7 +11,7 @@ var h = ({ isOpen: h, title: g, subTitle: _, icon: v, disabled: y = !1, confirmB
 	let { t: O } = m("uiKit");
 	return /* @__PURE__ */ p(o, {
 		open: h,
-		onClose: r(w),
+		onClose: r(T ? void 0 : w),
 		sx: D,
 		children: [
 			/* @__PURE__ */ f(i, {

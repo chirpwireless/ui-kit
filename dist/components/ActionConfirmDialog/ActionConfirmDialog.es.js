@@ -10,7 +10,7 @@ var m = ({ isOpen: m, title: h, subTitle: g, icon: _, confirmButtonText: v, canc
 	let { t: M } = p("uiKit");
 	return /* @__PURE__ */ d(a, {
 		open: m,
-		onClose: n(S ?? (y ? b : void 0)),
+		onClose: n(E ? void 0 : S ?? (y ? b : void 0)),
 		...k ? { "data-automationid": k } : {},
 		slotProps: { backdrop: { sx: {
 			backdropFilter: "blur(5px)",

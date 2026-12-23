@@ -57,7 +57,7 @@ export const ActionConfirmDialog: FC<Props> = ({
     return (
         <S.Dialog
             open={isOpen}
-            onClose={closeOnEscape(dismiss)}
+            onClose={closeOnEscape(isLoading ? undefined : dismiss)}
             {...(automationId ? { 'data-automationid': automationId } : {})}
             slotProps={{
                 backdrop: {

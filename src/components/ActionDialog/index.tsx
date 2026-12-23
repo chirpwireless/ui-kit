@@ -36,7 +36,7 @@ export const ActionDialog: React.FC<Props> = ({
     const { palette } = useTheme();
 
     return (
-        <S.Dialog open={isOpen} onClose={closeOnEscape(onClose)} sx={sx}>
+        <S.Dialog open={isOpen} onClose={closeOnEscape(isLoading ? undefined : onClose)} sx={sx}>
             {onClose && (
                 <S.CloseIconButton onClick={onClose}>
                     <CloseIcon />

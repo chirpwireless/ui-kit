@@ -11,7 +11,7 @@ var p = ({ isOpen: p, title: m, description: h, nodeDescription: g, buttonText: 
 	let { palette: C } = u();
 	return /* @__PURE__ */ f(s, {
 		open: p,
-		onClose: r(x),
+		onClose: r(S ? void 0 : x),
 		sx: v,
 		children: [x && /* @__PURE__ */ d(o, {
 			onClick: x,

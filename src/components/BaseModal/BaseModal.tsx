@@ -53,7 +53,7 @@ export const BaseModal: React.FC<BaseModalProps> = ({
                 },
             }}
             {...dialogProps}
-            onClose={closeOnEscape(dismiss && requestDismiss)}
+            onClose={closeOnEscape(dismiss && !isLoading ? requestDismiss : undefined)}
         >
             {onBack && steps?.length && activeStep !== steps[0] && (
                 <S.BackIconButton onClick={onBack}>

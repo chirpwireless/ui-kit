@@ -22,7 +22,7 @@ var x = ({ title: x, subtitle: S, primaryButtonText: C, secondaryButtonText: w, 
 			background: `${z.borders.primary}`
 		} } },
 		...I,
-		onClose: i(H && U),
+		onClose: i(H && !A ? U : void 0),
 		children: [
 			F && N?.length && M !== N[0] && /* @__PURE__ */ v(c, {
 				onClick: F,
