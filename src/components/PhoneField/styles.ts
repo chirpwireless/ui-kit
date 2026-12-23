@@ -2,19 +2,18 @@ import { styled } from '@mui/material';
 import { MuiTelInput } from 'mui-tel-input';
 
 import { CurrentTheme } from '../../styles/constants';
-import { fieldLabel, labelRoom } from '../../styles/field';
+import { FIELD_LABEL_ROOM, fieldLabel } from '../../styles/field';
 import { chirpPalette } from '../../theme/palette';
 
-export const PhoneField = styled(MuiTelInput)(({ theme, label }) => {
+export const PhoneField = styled(MuiTelInput)(({ theme }) => {
     const palette = chirpPalette(theme);
-    const room = labelRoom(Boolean(label));
 
     return {
         backgroundColor: theme.palette.mode === CurrentTheme.Dark ? palette.neutral.grey1 : palette.neutral.white,
         borderRadius: '8px',
         border: 'none',
         fontFamily: theme?.typography.fontFamily,
-        marginTop: room,
+        marginTop: FIELD_LABEL_ROOM,
 
         '& svg': { height: '20px' },
 
@@ -94,7 +93,7 @@ export const PhoneField = styled(MuiTelInput)(({ theme, label }) => {
         },
         label: {
             ...fieldLabel(theme),
-            top: `-${room}`,
+            top: `-${FIELD_LABEL_ROOM}`,
         },
     };
 });

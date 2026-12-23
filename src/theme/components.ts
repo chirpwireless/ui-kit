@@ -7,10 +7,21 @@ import './augmentation';
 type ComponentCreator = (palette: ChirpPaletteOptions | undefined) => Components<Theme>;
 
 // The open list of a menu, a select and an autocomplete
-const LIST = { padding: '8px', display: 'flex', flexDirection: 'column', gap: '4px' } as const;
+const LIST = {
+    padding: '8px',
+    display: 'flex',
+    flexDirection: 'column',
+    gap: '4px',
+
+    // An autocomplete limits the height of the list itself: long rows would shrink before it scrolls
+    '& > *': { flexShrink: 0 },
+} as const;
+
+const listSurface = (palette: ChirpPaletteOptions | undefined) =>
+    palette?.mode === CurrentTheme.Dark ? palette?.neutral?.grey1 : palette?.neutral?.white;
 
 const listPaper = (palette: ChirpPaletteOptions | undefined) => ({
-    backgroundColor: palette?.mode === CurrentTheme.Dark ? palette?.neutral?.grey1 : palette?.neutral?.white,
+    backgroundColor: listSurface(palette),
     backgroundImage: 'none',
     border: `1px solid ${palette?.borders?.primary ?? 'transparent'}`,
     borderRadius: '12px',
@@ -45,7 +56,8 @@ const listGroupLabel = (palette: ChirpPaletteOptions | undefined) => ({
     lineHeight: '16px',
     letterSpacing: '0.4px',
     color: palette?.neutral?.grey5,
-    backgroundColor: 'transparent',
+    // The label of a group sticks to the top while its rows scroll under it
+    backgroundColor: listSurface(palette),
 });
 
 export const createComponents: ComponentCreator = (palette) => ({
@@ -264,6 +276,7 @@ export const createComponents: ComponentCreator = (palette) => ({
     MuiAutocomplete: {
         styleOverrides: {
             paper: listPaper(palette),
+            groupLabel: listGroupLabel(palette),
             listbox: {
                 ...LIST,
                 '& .MuiAutocomplete-option': listRow(palette),

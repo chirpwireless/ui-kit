@@ -1,12 +1,13 @@
 import { CurrentTheme as e } from "../../styles/constants.es.js";
 import { chirpPalette as t } from "../../theme/palette.es.js";
-import { InputLabel as n } from "../Select/components/InputLabel/index.es.js";
-import { StackRow as r } from "../Stacks/index.es.js";
-import { useState as i } from "react";
-import { Box as a, FormControl as o, Popover as s, Stack as c, useTheme as l } from "@mui/material";
-import { jsx as u, jsxs as d } from "react/jsx-runtime";
+import { FIELD_LABEL_ROOM as n } from "../../styles/field.es.js";
+import { InputLabel as r } from "../Select/components/InputLabel/index.es.js";
+import { StackRow as i } from "../Stacks/index.es.js";
+import { useState as a } from "react";
+import { Box as o, FormControl as s, Popover as c, Stack as l, useTheme as u } from "@mui/material";
+import { jsx as d, jsxs as f } from "react/jsx-runtime";
 // src/components/ColorPicker/ColorPicker.tsx
-var f = (e) => !!e, p = {
+var p = (e) => !!e, m = {
 	top: {
 		vertical: "top",
 		horizontal: "center"
@@ -23,7 +24,7 @@ var f = (e) => !!e, p = {
 		vertical: "center",
 		horizontal: "right"
 	}
-}, m = {
+}, h = {
 	top: {
 		vertical: "bottom",
 		horizontal: "center"
@@ -40,7 +41,7 @@ var f = (e) => !!e, p = {
 		vertical: "center",
 		horizontal: "left"
 	}
-}, h = (n) => {
+}, g = (n) => {
 	let r = t(n);
 	return [
 		n.palette.mode === e.Dark ? r.neutral.grey1 : r.neutral.white,
@@ -54,67 +55,59 @@ var f = (e) => !!e, p = {
 		r.additionalColors.lightBlue,
 		r.additionalColors.purple,
 		r.additionalColors.pink
-	].filter(f);
-}, g = ({ value: f, onChange: g, title: _ = "Color", placement: v = "top", hideTitle: y = !1, sx: b }) => {
-	let x = l(), S = t(x), C = h(x), [w, T] = i(null), E = (e) => {
-		T(e.currentTarget);
-	}, D = () => {
-		T(null);
-	}, O = (e) => {
-		g(e), D();
-	}, k = !!w, A = x.palette.mode === e.Dark ? S.neutral.grey1 : S.neutral.white;
-	return /* @__PURE__ */ d(o, {
+	].filter(p);
+}, _ = ({ value: p, onChange: _, title: v = "Color", placement: y = "top", hideTitle: b = !1, sx: x }) => {
+	let S = u(), C = t(S), w = g(S), [T, E] = a(null), D = (e) => {
+		E(e.currentTarget);
+	}, O = () => {
+		E(null);
+	}, k = (e) => {
+		_(e), O();
+	}, A = !!T, j = S.palette.mode === e.Dark ? C.neutral.grey1 : C.neutral.white;
+	return /* @__PURE__ */ f(s, {
 		fullWidth: !0,
 		children: [
-			/* @__PURE__ */ u(n, {
-				label: y ? "" : _,
-				sx: { "&.MuiInputLabel-shrink": {
-					fontSize: "14px",
-					lineHeight: "20px",
-					top: "8px",
-					left: "-12px"
-				} }
-			}),
-			/* @__PURE__ */ u(c, {
+			b ? null : /* @__PURE__ */ d(r, { label: v }),
+			/* @__PURE__ */ d(l, {
 				direction: "row",
-				onClick: E,
+				onClick: D,
 				sx: {
 					justifyContent: "center",
 					alignItems: "center",
 					width: "100%",
 					minWidth: "40px",
 					height: "36px",
-					backgroundColor: A,
-					border: `1px solid ${S.borders.primary}`,
+					backgroundColor: j,
+					border: `1px solid ${C.borders.primary}`,
 					borderRadius: "8px",
 					cursor: "pointer",
-					marginTop: y ? 0 : "16px",
+					marginTop: b ? 0 : n,
 					boxSizing: "border-box",
-					"&:hover": { borderColor: S.primaryColors.accent },
-					...b
+					"&:hover": { borderColor: C.primaryColors.accent },
+					...x
 				},
-				children: /* @__PURE__ */ u(a, { sx: {
+				children: /* @__PURE__ */ d(o, { sx: {
 					width: "20px",
 					height: "20px",
 					borderRadius: "50%",
-					backgroundColor: f
+					backgroundColor: p
 				} })
 			}),
-			/* @__PURE__ */ u(s, {
-				open: k,
-				anchorEl: w,
-				onClose: D,
-				anchorOrigin: p[v],
-				transformOrigin: m[v],
+			/* @__PURE__ */ d(c, {
+				open: A,
+				anchorEl: T,
+				onClose: O,
+				anchorOrigin: m[y],
+				transformOrigin: h[y],
 				slotProps: { paper: { sx: {
-					backgroundColor: A,
+					backgroundColor: j,
 					borderRadius: "8px",
 					padding: "8px",
-					boxShadow: x.shadows[8]
+					boxShadow: S.shadows[8]
 				} } },
-				children: /* @__PURE__ */ u(r, {
+				children: /* @__PURE__ */ d(i, {
 					gap: 2,
-					children: C.map((e) => /* @__PURE__ */ u(a, {
+					children: w.map((e) => /* @__PURE__ */ d(o, {
 						sx: {
 							width: "24px",
 							height: "24px",
@@ -124,11 +117,11 @@ var f = (e) => !!e, p = {
 							transition: "transform 0.15s ease",
 							"&:hover": { transform: "scale(1.15)" }
 						},
-						onClick: () => O(e)
+						onClick: () => k(e)
 					}, e))
 				})
 			})
 		]
 	});
 };
-export { g as ColorPicker };
+export { _ as ColorPicker };

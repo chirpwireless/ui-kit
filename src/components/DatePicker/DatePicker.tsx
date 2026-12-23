@@ -65,7 +65,7 @@ export const DatePicker = ({ label, value, onChange, minDate }: Props) => {
         <FormControl fullWidth>
             {label ? <InputLabel label={label} /> : null}
 
-            <S.Trigger hasLabel={Boolean(label)} onClick={handleOpen}>
+            <S.Trigger onClick={handleOpen}>
                 <Typography
                     sx={{
                         fontSize: '14px',

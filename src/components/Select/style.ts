@@ -1,12 +1,10 @@
 import { styled, Select as MuiSelect } from '@mui/material';
 
 import { CurrentTheme } from '../../styles/constants';
-import { disabledField, labelRoom } from '../../styles/field';
+import { disabledField, FIELD_LABEL_ROOM } from '../../styles/field';
 import { chirpPalette } from '../../theme/palette';
 
-export const Select = styled(MuiSelect, {
-    shouldForwardProp: (prop) => prop !== 'hasLabel',
-})<{ size?: 'small' | 'medium'; hasLabel?: boolean }>(({ theme, size, hasLabel = false }) => {
+export const Select = styled(MuiSelect)<{ size?: 'small' | 'medium' }>(({ theme, size }) => {
     const palette = chirpPalette(theme);
 
     return {
@@ -14,7 +12,7 @@ export const Select = styled(MuiSelect, {
         borderRadius: '8px',
         border: 'none',
         fontFamily: theme.typography.fontFamily,
-        marginTop: labelRoom(hasLabel),
+        marginTop: FIELD_LABEL_ROOM,
         boxSizing: 'border-box',
 
         '&.MuiInputBase-root': {

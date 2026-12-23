@@ -1,18 +1,17 @@
 import { styled, TextField as MuiTextField, TextFieldProps } from '@mui/material';
 
 import { CurrentTheme } from '../../styles/constants';
-import { disabledField, fieldLabel, labelRoom } from '../../styles/field';
+import { disabledField, FIELD_LABEL_ROOM, fieldLabel } from '../../styles/field';
 import { chirpPalette } from '../../theme/palette';
 
-export const TextField = styled(MuiTextField)<TextFieldProps>(({ theme, label }) => {
+export const TextField = styled(MuiTextField)<TextFieldProps>(({ theme }) => {
     const palette = chirpPalette(theme);
-    const room = labelRoom(Boolean(label));
 
     return {
         borderRadius: '8px',
         border: 'none',
         fontFamily: theme?.typography.fontFamily,
-        marginTop: room,
+        marginTop: FIELD_LABEL_ROOM,
 
         // Background must sit on the input box only — applying it to the root paints the
         // label/helper-text area too, which shows as a light patch over the card in light theme.
@@ -111,7 +110,7 @@ export const TextField = styled(MuiTextField)<TextFieldProps>(({ theme, label })
         },
         label: {
             ...fieldLabel(theme),
-            top: `-${room}`,
+            top: `-${FIELD_LABEL_ROOM}`,
         },
 
         '& input::-webkit-outer-spin-button, & input::-webkit-inner-spin-button': {

@@ -27,7 +27,6 @@ var y = v, b = {
 		children: [
 			m ? /* @__PURE__ */ u(n, { label: m }) : null,
 			/* @__PURE__ */ d(i, {
-				hasLabel: !!m,
 				onClick: O,
 				children: [/* @__PURE__ */ u(c, {
 					sx: {

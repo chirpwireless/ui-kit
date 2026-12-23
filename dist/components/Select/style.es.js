@@ -1,31 +1,31 @@
 import { CurrentTheme as e } from "../../styles/constants.es.js";
 import { chirpPalette as t } from "../../theme/palette.es.js";
-import { disabledField as n, labelRoom as r } from "../../styles/field.es.js";
+import { FIELD_LABEL_ROOM as n, disabledField as r } from "../../styles/field.es.js";
 import { Select as i, styled as a } from "@mui/material";
 // src/components/Select/style.ts
-var o = a(i, { shouldForwardProp: (e) => e !== "hasLabel" })(({ theme: i, size: a, hasLabel: o = !1 }) => {
-	let s = t(i);
+var o = a(i)(({ theme: i, size: a }) => {
+	let o = t(i);
 	return {
-		backgroundColor: i.palette.mode === e.Dark ? s.neutral.grey1 : s.neutral.white,
+		backgroundColor: i.palette.mode === e.Dark ? o.neutral.grey1 : o.neutral.white,
 		borderRadius: "8px",
 		border: "none",
 		fontFamily: i.typography.fontFamily,
-		marginTop: r(o),
+		marginTop: n,
 		boxSizing: "border-box",
 		"&.MuiInputBase-root": {
 			height: "36px",
 			minHeight: "36px",
 			boxSizing: "border-box",
-			border: `1px solid ${s.borders.primary}`,
+			border: `1px solid ${o.borders.primary}`,
 			gap: "8px",
 			...a === "small" && {
 				height: "32px",
 				minHeight: "32px"
 			},
-			"&:hover": { borderColor: s.primaryColors.accent },
-			"&.Mui-focused": { borderColor: s.primaryColors.accent },
-			"&.Mui-error": { borderColor: s.alerts.alert },
-			"&.Mui-disabled": n(i)
+			"&:hover": { borderColor: o.primaryColors.accent },
+			"&.Mui-focused": { borderColor: o.primaryColors.accent },
+			"&.Mui-error": { borderColor: o.alerts.alert },
+			"&.Mui-disabled": r(i)
 		},
 		".MuiSelect-select": {
 			padding: "8px 44px 8px 16px",
@@ -54,7 +54,7 @@ var o = a(i, { shouldForwardProp: (e) => e !== "hasLabel" })(({ theme: i, size: 
 			}
 		},
 		".MuiSelect-icon": {
-			color: s.neutral.grey5,
+			color: o.neutral.grey5,
 			right: "16px",
 			top: "calc(50% - 10px)",
 			width: "20px",

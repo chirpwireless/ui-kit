@@ -1,6 +1,6 @@
 import { chirpPalette as e } from "../theme/palette.es.js";
 // src/styles/field.ts
-var t = 16, n = (e) => `${e ? 20 : t}px`, r = (t) => {
+var t = "20px", n = (t) => {
 	let { neutral: n, alerts: r } = e(t);
 	return {
 		...t.typography.caption,
@@ -13,7 +13,7 @@ var t = 16, n = (e) => `${e ? 20 : t}px`, r = (t) => {
 		"&.Mui-focused, &.Mui-disabled": { color: n.grey5 },
 		"&.Mui-error": { color: r.alertText }
 	};
-}, i = (t) => {
+}, r = (t) => {
 	let { neutral: n, borders: r } = e(t);
 	return {
 		backgroundColor: n.grey2,
@@ -25,4 +25,4 @@ var t = 16, n = (e) => `${e ? 20 : t}px`, r = (t) => {
 		"& .MuiSelect-icon, & .MuiAutocomplete-popupIndicator": { color: n.grey4 }
 	};
 };
-export { i as disabledField, r as fieldLabel, n as labelRoom };
+export { t as FIELD_LABEL_ROOM, r as disabledField, n as fieldLabel };

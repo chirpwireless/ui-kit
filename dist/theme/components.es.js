@@ -4,14 +4,15 @@ var t = {
 	padding: "8px",
 	display: "flex",
 	flexDirection: "column",
-	gap: "4px"
-}, n = (t) => ({
-	backgroundColor: t?.mode === e.Dark ? t?.neutral?.grey1 : t?.neutral?.white,
+	gap: "4px",
+	"& > *": { flexShrink: 0 }
+}, n = (t) => t?.mode === e.Dark ? t?.neutral?.grey1 : t?.neutral?.white, r = (e) => ({
+	backgroundColor: n(e),
 	backgroundImage: "none",
-	border: `1px solid ${t?.borders?.primary ?? "transparent"}`,
+	border: `1px solid ${e?.borders?.primary ?? "transparent"}`,
 	borderRadius: "12px",
-	boxShadow: t?.elevation?.selector
-}), r = (e) => {
+	boxShadow: e?.elevation?.selector
+}), i = (e) => {
 	let t = {
 		backgroundColor: e?.primaryColors?.accentLight,
 		color: e?.neutral?.primary
@@ -29,27 +30,27 @@ var t = {
 		"&.Mui-selected, &.Mui-selected:hover, &.Mui-selected.Mui-focusVisible": t,
 		"&[aria-selected=\"true\"], &[aria-selected=\"true\"].Mui-focused": t
 	};
-}, i = (e) => ({
+}, a = (e) => ({
 	padding: "8px",
 	fontSize: "12px",
 	lineHeight: "16px",
 	letterSpacing: "0.4px",
 	color: e?.neutral?.grey5,
-	backgroundColor: "transparent"
-}), a = (a) => ({
+	backgroundColor: n(e)
+}), o = (n) => ({
 	MuiCssBaseline: { styleOverrides: {
 		"html, body, #root": {
 			height: "100%",
-			backgroundColor: a?.mode === e.Dark ? a?.neutral?.black : a?.neutral?.grey1,
-			color: a?.text?.primary,
+			backgroundColor: n?.mode === e.Dark ? n?.neutral?.black : n?.neutral?.grey1,
+			color: n?.text?.primary,
 			"& ::-webkit-scrollbar": { width: "4px" },
-			"& ::-webkit-scrollbar-track": { backgroundColor: a?.mode === e.Dark ? a?.neutral?.grey1 : a?.neutral?.grey2 },
-			"& ::-webkit-scrollbar-thumb": { backgroundColor: a?.text?.secondary },
-			"& ::-webkit-scrollbar-thumb:hover": { backgroundColor: a?.text?.secondary }
+			"& ::-webkit-scrollbar-track": { backgroundColor: n?.mode === e.Dark ? n?.neutral?.grey1 : n?.neutral?.grey2 },
+			"& ::-webkit-scrollbar-thumb": { backgroundColor: n?.text?.secondary },
+			"& ::-webkit-scrollbar-thumb:hover": { backgroundColor: n?.text?.secondary }
 		},
 		body: {
-			backgroundColor: a?.mode === e.Dark ? a?.neutral?.black : a?.neutral?.grey1,
-			color: a?.text?.primary
+			backgroundColor: n?.mode === e.Dark ? n?.neutral?.black : n?.neutral?.grey1,
+			color: n?.text?.primary
 		},
 		a: { color: "inherit" }
 	} },
@@ -68,40 +69,40 @@ var t = {
 			"&:hover": { boxShadow: "none" }
 		},
 		containedPrimary: {
-			color: a?.neutral?.white,
-			backgroundColor: a?.primaryColors?.accent,
-			"&:hover": { backgroundColor: a?.primaryColors?.accentHover },
+			color: n?.neutral?.white,
+			backgroundColor: n?.primaryColors?.accent,
+			"&:hover": { backgroundColor: n?.primaryColors?.accentHover },
 			"&.Mui-disabled": {
-				color: a?.text?.secondary,
-				backgroundColor: a?.primaryColors?.accentLight
+				color: n?.text?.secondary,
+				backgroundColor: n?.primaryColors?.accentLight
 			}
 		},
 		outlined: {
-			borderColor: a?.borders?.primary,
-			color: a?.text?.primary,
+			borderColor: n?.borders?.primary,
+			color: n?.text?.primary,
 			"&:hover": {
-				borderColor: a?.primaryColors?.accent,
-				backgroundColor: a?.primaryColors?.accentLight
+				borderColor: n?.primaryColors?.accent,
+				backgroundColor: n?.primaryColors?.accentLight
 			}
 		},
 		text: {
-			color: a?.primaryColors?.accent,
-			"&:hover": { backgroundColor: a?.primaryColors?.accentLight }
+			color: n?.primaryColors?.accent,
+			"&:hover": { backgroundColor: n?.primaryColors?.accentLight }
 		}
 	} },
 	MuiSelect: { styleOverrides: { icon: {
 		top: "calc(50% - 12px)",
 		transition: "transform 200ms",
-		color: a?.text?.secondary
+		color: n?.text?.secondary
 	} } },
 	MuiDialog: { styleOverrides: { paper: {
 		borderRadius: "12px",
 		backgroundImage: "none",
 		minWidth: "544px",
 		padding: "32px",
-		backgroundColor: a?.mode === e.Dark ? a?.neutral?.grey1 : a?.neutral?.white,
-		border: `1px solid ${a?.borders?.primary ?? "transparent"}`,
-		boxShadow: `0 8px 32px ${a?.shadow ?? "rgba(0,0,0,0.2)"}`
+		backgroundColor: n?.mode === e.Dark ? n?.neutral?.grey1 : n?.neutral?.white,
+		border: `1px solid ${n?.borders?.primary ?? "transparent"}`,
+		boxShadow: `0 8px 32px ${n?.shadow ?? "rgba(0,0,0,0.2)"}`
 	} } },
 	MuiDialogTitle: { styleOverrides: { root: {
 		fontSize: "24px",
@@ -135,21 +136,21 @@ var t = {
 	MuiTooltip: { styleOverrides: {
 		tooltip: {
 			borderRadius: "8px",
-			background: a?.mode === e.Dark ? a?.neutral?.grey1 : a?.neutral?.white,
-			border: `1px solid ${a?.borders?.primary ?? "transparent"}`,
+			background: n?.mode === e.Dark ? n?.neutral?.grey1 : n?.neutral?.white,
+			border: `1px solid ${n?.borders?.primary ?? "transparent"}`,
 			padding: "8px 16px",
 			fontSize: "14px",
 			lineHeight: "20px",
-			color: a?.text?.primary
+			color: n?.text?.primary
 		},
-		arrow: { color: a?.mode === e.Dark ? a?.neutral?.grey1 : a?.neutral?.white }
+		arrow: { color: n?.mode === e.Dark ? n?.neutral?.grey1 : n?.neutral?.white }
 	} },
-	MuiDivider: { styleOverrides: { root: { borderColor: a?.borders?.primary } } },
+	MuiDivider: { styleOverrides: { root: { borderColor: n?.borders?.primary } } },
 	MuiSnackbarContent: { styleOverrides: {
 		root: {
-			background: a?.primaryColors?.accent,
+			background: n?.primaryColors?.accent,
 			borderRadius: "12px",
-			color: a?.neutral?.white,
+			color: n?.neutral?.white,
 			fontFamily: "\"Alliance No.2\", Arial, sans-serif",
 			fontSize: "13px",
 			lineHeight: "20px",
@@ -160,18 +161,19 @@ var t = {
 		message: { padding: 0 },
 		action: { marginRight: 0 }
 	} },
-	MuiFormHelperText: { styleOverrides: { root: { "&.Mui-error": { color: a?.alerts?.alertText } } } },
+	MuiFormHelperText: { styleOverrides: { root: { "&.Mui-error": { color: n?.alerts?.alertText } } } },
 	MuiMenu: { styleOverrides: {
-		paper: n(a),
+		paper: r(n),
 		list: t
 	} },
-	MuiMenuItem: { styleOverrides: { root: r(a) } },
-	MuiListSubheader: { styleOverrides: { root: i(a) } },
+	MuiMenuItem: { styleOverrides: { root: i(n) } },
+	MuiListSubheader: { styleOverrides: { root: a(n) } },
 	MuiAutocomplete: { styleOverrides: {
-		paper: n(a),
+		paper: r(n),
+		groupLabel: a(n),
 		listbox: {
 			...t,
-			"& .MuiAutocomplete-option": r(a),
+			"& .MuiAutocomplete-option": i(n),
 			"& .MuiAutocomplete-groupUl": {
 				...t,
 				padding: 0,
@@ -180,43 +182,43 @@ var t = {
 		}
 	} },
 	MuiCard: { styleOverrides: { root: {
-		backgroundColor: a?.mode === e.Dark ? a?.neutral?.grey1 : a?.neutral?.white,
+		backgroundColor: n?.mode === e.Dark ? n?.neutral?.grey1 : n?.neutral?.white,
 		borderRadius: "12px",
-		border: `1px solid ${a?.borders?.primary ?? "transparent"}`,
+		border: `1px solid ${n?.borders?.primary ?? "transparent"}`,
 		boxShadow: "none",
 		backgroundImage: "none"
 	} } },
 	MuiTableCell: { styleOverrides: {
 		root: {
-			borderColor: a?.borders?.primary,
-			color: a?.text?.primary,
+			borderColor: n?.borders?.primary,
+			color: n?.text?.primary,
 			fontSize: "14px",
 			lineHeight: "20px",
 			letterSpacing: "0.2px"
 		},
 		head: {
-			color: a?.text?.secondary,
+			color: n?.text?.secondary,
 			fontSize: "12px",
 			lineHeight: "16px",
 			letterSpacing: "0.4px",
 			fontWeight: 400,
-			backgroundColor: a?.mode === e.Dark ? a?.neutral?.grey1 : a?.neutral?.white
+			backgroundColor: n?.mode === e.Dark ? n?.neutral?.grey1 : n?.neutral?.white
 		}
 	} },
-	MuiTableRow: { styleOverrides: { root: { "&:hover": { backgroundColor: a?.primaryColors?.accentLight } } } },
+	MuiTableRow: { styleOverrides: { root: { "&:hover": { backgroundColor: n?.primaryColors?.accentLight } } } },
 	MuiOutlinedInput: { styleOverrides: {
 		root: {
 			borderRadius: "8px",
-			backgroundColor: a?.mode === e.Dark ? a?.neutral?.grey1 : a?.neutral?.white,
-			"& .MuiOutlinedInput-notchedOutline": { borderColor: a?.borders?.primary },
-			"&:hover .MuiOutlinedInput-notchedOutline": { borderColor: a?.primaryColors?.accent },
-			"&.Mui-focused .MuiOutlinedInput-notchedOutline": { borderColor: a?.primaryColors?.accent }
+			backgroundColor: n?.mode === e.Dark ? n?.neutral?.grey1 : n?.neutral?.white,
+			"& .MuiOutlinedInput-notchedOutline": { borderColor: n?.borders?.primary },
+			"&:hover .MuiOutlinedInput-notchedOutline": { borderColor: n?.primaryColors?.accent },
+			"&.Mui-focused .MuiOutlinedInput-notchedOutline": { borderColor: n?.primaryColors?.accent }
 		},
-		input: { color: a?.text?.primary }
+		input: { color: n?.text?.primary }
 	} },
 	MuiPaper: { styleOverrides: { root: {
-		backgroundColor: a?.mode === e.Dark ? a?.neutral?.grey1 : a?.neutral?.white,
+		backgroundColor: n?.mode === e.Dark ? n?.neutral?.grey1 : n?.neutral?.white,
 		backgroundImage: "none"
 	} } }
 });
-export { a as createComponents };
+export { o as createComponents };

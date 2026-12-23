@@ -14,7 +14,7 @@ export const Select: FC<SelectProps> = ({ label, labelId, ...props }) => {
             {hasLabel ? (
                 <InputLabel labelId={labelId} label={label} className={props.error ? 'Mui-error' : undefined} />
             ) : null}
-            <S.Select IconComponent={SelectIcon} hasLabel={hasLabel} {...props} />
+            <S.Select IconComponent={SelectIcon} {...props} />
         </FormControl>
     );
 };

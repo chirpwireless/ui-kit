@@ -1,84 +1,84 @@
 import { EditIcon as e } from "../../icons/EditIcon/index.es.js";
 import { SelectIcon as t } from "../../icons/SelectIcon/index.es.js";
 import { TrashIcon as n } from "../../icons/TrashIcon/index.es.js";
-import { labelRoom as r } from "../../styles/field.es.js";
-import { InputLabel as i } from "../Select/components/InputLabel/index.es.js";
+import { FIELD_LABEL_ROOM as r, disabledField as i } from "../../styles/field.es.js";
+import { InputLabel as a } from "../Select/components/InputLabel/index.es.js";
 import { Checkbox as ee } from "../Checkbox/Checkbox.es.js";
-import { CustomPaper as a } from "./CustomPaper.es.js";
-import { CustomPopper as te } from "./CustomPopper.es.js";
-import { createElement as ne, useCallback as o, useMemo as s, useRef as c, useState as l } from "react";
-import { Autocomplete as re, Box as u, ClickAwayListener as ie, FormControl as ae, IconButton as d, InputAdornment as oe, TextField as f, Typography as se } from "@mui/material";
-import { jsx as p, jsxs as m } from "react/jsx-runtime";
+import { CustomPaper as te } from "./CustomPaper.es.js";
+import { CustomPopper as ne } from "./CustomPopper.es.js";
+import { createElement as re, useCallback as o, useMemo as s, useRef as c, useState as l } from "react";
+import { Autocomplete as ie, Box as u, ClickAwayListener as d, FormControl as ae, IconButton as f, InputAdornment as oe, TextField as p, Typography as se } from "@mui/material";
+import { jsx as m, jsxs as h } from "react/jsx-runtime";
 import { useTranslation as ce } from "react-i18next";
 import { Check as le, Close as ue } from "@mui/icons-material";
 // src/components/MultiSelectOrCreate/MultiSelectOrCreate.tsx
-var h = ({ tags: h, onTagsChange: g, onCreateTag: _, onUpdateTag: v, onDeleteTag: y, placeholder: de, label: b, disabled: fe = !1, addNewTagPlaceholder: x, enterTagNamePlaceholder: pe, multiple: S = !0 }) => {
-	let { t: C } = ce("uiKit"), [me, he] = l(""), [w, T] = l(""), [E, D] = l(null), [O, k] = l(null), [A, j] = l(""), [M, N] = l(null), [P, F] = l(null), [I, L] = l(!1), [R, z] = l(!1), [B, V] = l(""), H = c(null), U = c(null), W = c(null), G = s(() => h.filter((e) => e.selected), [h]), K = o((e) => {
-		S ? g(h.map((t) => t.id === e ? {
+var g = ({ tags: g, onTagsChange: _, onCreateTag: v, onUpdateTag: y, onDeleteTag: b, placeholder: de, label: x, disabled: fe = !1, addNewTagPlaceholder: pe, enterTagNamePlaceholder: me, multiple: S = !0 }) => {
+	let { t: C } = ce("uiKit"), [he, ge] = l(""), [w, T] = l(""), [E, D] = l(null), [O, k] = l(null), [A, j] = l(""), [M, N] = l(null), [P, F] = l(null), [I, L] = l(!1), [R, z] = l(!1), [B, V] = l(""), H = c(null), U = c(null), W = c(null), G = s(() => g.filter((e) => e.selected), [g]), K = o((e) => {
+		S ? _(g.map((t) => t.id === e ? {
 			...t,
 			selected: !t.selected
-		} : t)) : (g(h.map((t) => ({
+		} : t)) : (_(g.map((t) => ({
 			...t,
 			selected: t.id === e
 		}))), L(!1));
 	}, [
-		h,
 		g,
+		_,
 		S
 	]), q = o((e) => {
 		let t = e.trim();
-		t && !h.some((e) => e.name.toLowerCase() === t.toLowerCase()) && (_(t), V(""), z(!1));
-	}, [h, _]), J = o(() => {
+		t && !g.some((e) => e.name.toLowerCase() === t.toLowerCase()) && (v(t), V(""), z(!1));
+	}, [g, v]), J = o(() => {
 		z(!0), V(""), setTimeout(() => H.current?.focus(), 0);
 	}, []), Y = o(() => {
 		z(!1), V("");
-	}, []), X = o((e, t) => {
+	}, []), _e = o((e, t) => {
 		t.stopPropagation(), F(e);
-	}, []), ge = o(() => {
+	}, []), ve = o(() => {
 		P && (k(P.id), j(P.name), F(null));
-	}, [P]), _e = o(() => {
+	}, [P]), ye = o(() => {
 		F(null);
-	}, []), Z = o(() => {
-		O && A.trim() && v(O, A.trim()), k(null), j("");
+	}, []), X = o(() => {
+		O && A.trim() && y(O, A.trim()), k(null), j("");
 	}, [
 		O,
 		A,
-		v
-	]), Q = o(() => {
+		y
+	]), Z = o(() => {
 		k(null), j("");
-	}, []), ve = o((e, t) => {
+	}, []), be = o((e, t) => {
 		t.stopPropagation(), N(e);
-	}, []), ye = o(() => {
-		M && (y(M.id), N(null));
-	}, [M, y]), be = o(() => {
+	}, []), xe = o(() => {
+		M && (b(M.id), N(null));
+	}, [M, b]), Q = o(() => {
 		N(null);
-	}, []), xe = o(() => L(!0), []), Se = o((e, t, n) => {
-		n !== "reset" && he(t);
-	}, []), Ce = o((e, t, n) => {
-		if (n === "clear") g(h.map((e) => ({
+	}, []), Se = o(() => L(!0), []), Ce = o((e, t, n) => {
+		n !== "reset" && ge(t);
+	}, []), we = o((e, t, n) => {
+		if (n === "clear") _(g.map((e) => ({
 			...e,
 			selected: !1
 		})));
 		else if (n === "selectOption" || n === "removeOption") {
 			if (S) {
 				let e = new Set(t.map((e) => e.id));
-				g(h.map((t) => ({
+				_(g.map((t) => ({
 					...t,
 					selected: e.has(t.id)
 				})));
 			} else {
 				let e = t;
-				g(h.map((t) => ({
+				_(g.map((t) => ({
 					...t,
 					selected: e ? t.id === e.id : !1
 				}))), n === "selectOption" && L(!1);
 			}
 		}
 	}, [
-		h,
 		g,
+		_,
 		S
-	]), we = o((e) => e, []), Te = o((e) => e.name, []), Ee = o((e, t) => e.id === t.id, []), $ = c({
+	]), Te = o((e) => e, []), Ee = o((e) => e.name, []), De = o((e, t) => e.id === t.id, []), $ = c({
 		searchValue: w,
 		setSearchValue: T,
 		isAddingNewTag: R,
@@ -88,21 +88,21 @@ var h = ({ tags: h, onTagsChange: g, onCreateTag: _, onUpdateTag: v, onDeleteTag
 		handleCreateTag: q,
 		handleCancelAddNewTag: Y,
 		searchPlaceholder: C("Search"),
-		addNewTagPlaceholder: x || C("Enter tag name here to add new tag..."),
-		enterTagNamePlaceholder: pe || C("Enter tag name"),
+		addNewTagPlaceholder: pe || C("Enter tag name here to add new tag..."),
+		enterTagNamePlaceholder: me || C("Enter tag name"),
 		newTagInputRef: H,
 		searchInputRef: U,
 		dropdownRef: W,
 		deleteConfirmTag: M,
-		handleConfirmDelete: ye,
-		handleCancelDelete: be,
+		handleConfirmDelete: xe,
+		handleCancelDelete: Q,
 		deleteTitle: C("Are you sure you want to delete \"{{name}}\" tag?"),
 		deleteSubtitle: C("After you delete this tag, the devices it's assigned to will no longer use it."),
 		cancelText: C("Cancel"),
 		confirmDeleteText: C("Yes, delete"),
 		editConfirmTag: P,
-		handleConfirmStartEdit: ge,
-		handleCancelStartEdit: _e,
+		handleConfirmStartEdit: ve,
+		handleCancelStartEdit: ye,
 		editTitle: C("Are you sure you want to edit \"{{name}}\" tag?", { defaultValue: "Are you sure you want to edit \"{{name}}\" tag?" }),
 		editSubtitle: C("After you edit this tag, the devices it is assigned to will use the updated name.", { defaultValue: "After you edit this tag, the devices it is assigned to will use the updated name." }),
 		confirmEditText: C("Yes, edit", { defaultValue: "Yes, edit" })
@@ -117,28 +117,28 @@ var h = ({ tags: h, onTagsChange: g, onCreateTag: _, onUpdateTag: v, onDeleteTag
 		handleCreateTag: q,
 		handleCancelAddNewTag: Y,
 		searchPlaceholder: C("Search"),
-		addNewTagPlaceholder: x || C("Enter tag name here to add new tag..."),
-		enterTagNamePlaceholder: pe || C("Enter tag name"),
+		addNewTagPlaceholder: pe || C("Enter tag name here to add new tag..."),
+		enterTagNamePlaceholder: me || C("Enter tag name"),
 		newTagInputRef: H,
 		searchInputRef: U,
 		dropdownRef: W,
 		deleteConfirmTag: M,
-		handleConfirmDelete: ye,
-		handleCancelDelete: be,
+		handleConfirmDelete: xe,
+		handleCancelDelete: Q,
 		deleteTitle: C("Are you sure you want to delete \"{{name}}\" tag?"),
 		deleteSubtitle: C("After you delete this tag, the devices it's assigned to will no longer use it."),
 		cancelText: C("Cancel"),
 		confirmDeleteText: C("Yes, delete"),
 		editConfirmTag: P,
-		handleConfirmStartEdit: ge,
-		handleCancelStartEdit: _e,
+		handleConfirmStartEdit: ve,
+		handleCancelStartEdit: ye,
 		editTitle: C("Are you sure you want to edit \"{{name}}\" tag?", { defaultValue: "Are you sure you want to edit \"{{name}}\" tag?" }),
 		editSubtitle: C("After you edit this tag, the devices it is assigned to will use the updated name.", { defaultValue: "After you edit this tag, the devices it is assigned to will use the updated name." }),
 		confirmEditText: C("Yes, edit", { defaultValue: "Yes, edit" })
 	};
-	let De = s(() => (e) => {
+	let Oe = s(() => (e) => {
 		let t = $.current;
-		return /* @__PURE__ */ p(a, {
+		return /* @__PURE__ */ m(te, {
 			...e,
 			searchValue: t.searchValue,
 			onSearchChange: t.setSearchValue,
@@ -168,16 +168,16 @@ var h = ({ tags: h, onTagsChange: g, onCreateTag: _, onUpdateTag: v, onDeleteTag
 			editSubtitle: t.editSubtitle,
 			confirmEditText: t.confirmEditText
 		});
-	}, []), Oe = o((e, t) => {
+	}, []), ke = o((e, t) => {
 		if (t === "blur") {
 			let t = e.relatedTarget;
 			if (W.current && W.current.contains(t)) return;
 		}
 		t !== "toggleInput" && (L(!1), T(""));
-	}, []), ke = o((t, r) => {
+	}, []), Ae = o((t, r) => {
 		if (w.trim() && !r.name.toLowerCase().includes(w.toLowerCase())) return null;
 		let i = O === r.id, a = E === r.id;
-		return i ? /* @__PURE__ */ p(u, {
+		return i ? /* @__PURE__ */ m(u, {
 			component: "li",
 			sx: {
 				display: "flex",
@@ -186,40 +186,40 @@ var h = ({ tags: h, onTagsChange: g, onCreateTag: _, onUpdateTag: v, onDeleteTag
 				p: 1,
 				width: "100%"
 			},
-			children: /* @__PURE__ */ p(ie, {
-				onClickAway: Z,
-				children: /* @__PURE__ */ p(u, {
+			children: /* @__PURE__ */ m(d, {
+				onClickAway: X,
+				children: /* @__PURE__ */ m(u, {
 					sx: { flex: 1 },
-					children: /* @__PURE__ */ p(f, {
+					children: /* @__PURE__ */ m(p, {
 						size: "small",
 						value: A,
 						onChange: (e) => j(e.target.value),
 						onKeyDown: (e) => {
-							e.key === "Enter" ? (e.preventDefault(), Z()) : e.key === "Escape" && Q();
+							e.key === "Enter" ? (e.preventDefault(), X()) : e.key === "Escape" && Z();
 						},
 						autoFocus: !0,
 						fullWidth: !0,
 						onClick: (e) => e.stopPropagation(),
-						slotProps: { input: { endAdornment: /* @__PURE__ */ m(oe, {
+						slotProps: { input: { endAdornment: /* @__PURE__ */ h(oe, {
 							position: "end",
-							children: [/* @__PURE__ */ p(d, {
+							children: [/* @__PURE__ */ m(f, {
+								size: "small",
+								onClick: (e) => {
+									e.stopPropagation(), X();
+								},
+								children: /* @__PURE__ */ m(le, { fontSize: "small" })
+							}), /* @__PURE__ */ m(f, {
 								size: "small",
 								onClick: (e) => {
 									e.stopPropagation(), Z();
 								},
-								children: /* @__PURE__ */ p(le, { fontSize: "small" })
-							}), /* @__PURE__ */ p(d, {
-								size: "small",
-								onClick: (e) => {
-									e.stopPropagation(), Q();
-								},
-								children: /* @__PURE__ */ p(ue, { fontSize: "small" })
+								children: /* @__PURE__ */ m(ue, { fontSize: "small" })
 							})]
 						}) } }
 					})
 				})
 			})
-		}, r.id) : /* @__PURE__ */ ne(u, {
+		}, r.id) : /* @__PURE__ */ re(u, {
 			component: "li",
 			...t,
 			key: r.id,
@@ -233,7 +233,7 @@ var h = ({ tags: h, onTagsChange: g, onCreateTag: _, onUpdateTag: v, onDeleteTag
 				width: "100%",
 				"&.MuiAutocomplete-option": { paddingBlock: 0 }
 			}
-		}, /* @__PURE__ */ m(u, {
+		}, /* @__PURE__ */ h(u, {
 			sx: {
 				display: "flex",
 				alignItems: "center",
@@ -243,68 +243,68 @@ var h = ({ tags: h, onTagsChange: g, onCreateTag: _, onUpdateTag: v, onDeleteTag
 			onClick: (e) => {
 				e.stopPropagation(), K(r.id);
 			},
-			children: [/* @__PURE__ */ p(ee, { checked: r.selected }), /* @__PURE__ */ p(se, {
+			children: [/* @__PURE__ */ m(ee, { checked: r.selected }), /* @__PURE__ */ m(se, {
 				variant: "body2",
 				children: r.name
 			})]
-		}), a && /* @__PURE__ */ m(u, {
+		}), a && /* @__PURE__ */ h(u, {
 			sx: {
 				display: "flex",
 				gap: .5,
 				flexShrink: 0
 			},
-			children: [/* @__PURE__ */ p(d, {
+			children: [/* @__PURE__ */ m(f, {
 				size: "small",
 				onClick: (e) => {
-					e.stopPropagation(), e.preventDefault(), X(r, e);
+					e.stopPropagation(), e.preventDefault(), _e(r, e);
 				},
-				children: /* @__PURE__ */ p(e, {})
-			}), /* @__PURE__ */ p(d, {
+				children: /* @__PURE__ */ m(e, {})
+			}), /* @__PURE__ */ m(f, {
 				size: "small",
 				onClick: (e) => {
-					e.stopPropagation(), e.preventDefault(), ve(r, e);
+					e.stopPropagation(), e.preventDefault(), be(r, e);
 				},
-				children: /* @__PURE__ */ p(n, {})
+				children: /* @__PURE__ */ m(n, {})
 			})]
 		}));
 	}, [
 		w,
 		O,
 		E,
-		Z,
+		X,
 		A,
-		Q,
+		Z,
 		D,
 		K,
-		X,
-		ve
-	]), Ae = o(() => {
+		_e,
+		be
+	]), je = o(() => {
 		I && (L(!1), T(""), z(!1), V(""));
 	}, [I]);
-	return /* @__PURE__ */ p(ie, {
-		onClickAway: Ae,
-		children: /* @__PURE__ */ m(ae, {
+	return /* @__PURE__ */ m(d, {
+		onClickAway: je,
+		children: /* @__PURE__ */ h(ae, {
 			fullWidth: !0,
-			children: [b ? /* @__PURE__ */ p(i, { label: b }) : null, /* @__PURE__ */ p(re, {
+			children: [x ? /* @__PURE__ */ m(a, { label: x }) : null, /* @__PURE__ */ m(ie, {
 				multiple: S,
 				open: I,
-				onOpen: xe,
-				onClose: Oe,
+				onOpen: Se,
+				onClose: ke,
 				disabled: fe,
-				options: h,
+				options: g,
 				value: S ? G : G[0] || null,
-				inputValue: me,
-				onInputChange: Se,
-				onChange: Ce,
-				getOptionLabel: Te,
-				isOptionEqualToValue: Ee,
+				inputValue: he,
+				onInputChange: Ce,
+				onChange: we,
+				getOptionLabel: Ee,
+				isOptionEqualToValue: De,
 				disableCloseOnSelect: S,
-				filterOptions: we,
+				filterOptions: Te,
 				autoHighlight: !1,
 				disableListWrap: !0,
 				renderInput: (e) => {
 					let t = G.map((e) => e.name).join(", ");
-					return /* @__PURE__ */ p(f, {
+					return /* @__PURE__ */ m(p, {
 						...e,
 						placeholder: t || de || C("Select tags"),
 						slotProps: {
@@ -322,10 +322,10 @@ var h = ({ tags: h, onTagsChange: g, onCreateTag: _, onUpdateTag: v, onDeleteTag
 					});
 				},
 				renderValue: () => null,
-				renderOption: ke,
-				popupIcon: /* @__PURE__ */ p(t, {}),
+				renderOption: Ae,
+				popupIcon: /* @__PURE__ */ m(t, {}),
 				sx: {
-					marginTop: b ? r(!0) : 0,
+					marginTop: x ? r : 0,
 					"& .MuiOutlinedInput-root": {
 						bgcolor: "neutral.grey1",
 						borderRadius: "8px",
@@ -334,16 +334,12 @@ var h = ({ tags: h, onTagsChange: g, onCreateTag: _, onUpdateTag: v, onDeleteTag
 						border: "1px solid",
 						borderColor: "borders.primary",
 						"&:hover": { borderColor: "primaryColors.accent" },
-						"&.Mui-focused": { borderColor: "primaryColors.accent" }
+						"&.Mui-focused": { borderColor: "primaryColors.accent" },
+						"&.Mui-disabled": (e) => i(e)
 					},
 					"& .MuiInputBase-root": {
 						padding: "0 !important",
 						paddingRight: "40px !important"
-					},
-					"& .MuiAutocomplete-option": {
-						padding: "0 !important",
-						"&[aria-selected=\"true\"]": { bgcolor: "transparent !important" },
-						"&.Mui-focused": { bgcolor: "transparent !important" }
 					},
 					"& .MuiAutocomplete-input": {
 						padding: "8px 16px !important",
@@ -361,8 +357,8 @@ var h = ({ tags: h, onTagsChange: g, onCreateTag: _, onUpdateTag: v, onDeleteTag
 					"& .MuiAutocomplete-popupIndicator:hover": { backgroundColor: "transparent" }
 				},
 				slots: {
-					paper: De,
-					popper: te
+					paper: Oe,
+					popper: ne
 				},
 				slotProps: { listbox: { style: {
 					scrollBehavior: "auto",
@@ -373,4 +369,4 @@ var h = ({ tags: h, onTagsChange: g, onCreateTag: _, onUpdateTag: v, onDeleteTag
 		})
 	});
 };
-export { h as MultiSelectOrCreate };
+export { g as MultiSelectOrCreate };

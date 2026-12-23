@@ -2,11 +2,8 @@ import type { CSSObject, Theme } from '@mui/material';
 
 import { chirpPalette } from '../theme/palette';
 
-const LABEL_LINE = 16;
-const LABEL_GAP = 4;
-
-/** The room over a field: its label and the gap under it. A field without a label keeps the older 16 px. */
-export const labelRoom = (hasLabel: boolean) => `${hasLabel ? LABEL_LINE + LABEL_GAP : LABEL_LINE}px`;
+/** The room over a field: a 16 px label and 4 px under it. Fields without a label keep it to stand level with the others. */
+export const FIELD_LABEL_ROOM = '20px';
 
 /** The label over a field. Forms write the error message in it, so it turns red with the frame. */
 export const fieldLabel = (theme: Theme): CSSObject => {

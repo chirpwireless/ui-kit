@@ -18,7 +18,7 @@ import React, { useCallback, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { EditIcon, SelectIcon, TrashIcon } from '../../icons';
-import { labelRoom } from '../../styles/field';
+import { disabledField, FIELD_LABEL_ROOM } from '../../styles/field';
 import { Checkbox } from '../Checkbox';
 import { InputLabel } from '../Select/components/InputLabel';
 
@@ -519,7 +519,7 @@ export const MultiSelectOrCreate: React.FC<MultiSelectOrCreateProps> = ({
                     renderOption={renderOptionMemo}
                     popupIcon={<SelectIcon />}
                     sx={{
-                        marginTop: label ? labelRoom(true) : 0,
+                        marginTop: label ? FIELD_LABEL_ROOM : 0,
                         '& .MuiOutlinedInput-root': {
                             bgcolor: 'neutral.grey1',
                             borderRadius: '8px',
@@ -533,19 +533,11 @@ export const MultiSelectOrCreate: React.FC<MultiSelectOrCreateProps> = ({
                             '&.Mui-focused': {
                                 borderColor: 'primaryColors.accent',
                             },
+                            '&.Mui-disabled': (theme) => disabledField(theme),
                         },
                         '& .MuiInputBase-root': {
                             padding: '0 !important',
                             paddingRight: '40px !important',
-                        },
-                        '& .MuiAutocomplete-option': {
-                            padding: '0 !important',
-                            '&[aria-selected="true"]': {
-                                bgcolor: 'transparent !important',
-                            },
-                            '&.Mui-focused': {
-                                bgcolor: 'transparent !important',
-                            },
                         },
                         '& .MuiAutocomplete-input': {
                             padding: '8px 16px !important',

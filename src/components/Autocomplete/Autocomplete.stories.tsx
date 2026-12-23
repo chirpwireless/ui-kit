@@ -1,3 +1,4 @@
+import { Box } from '@mui/material';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
 
@@ -47,4 +48,19 @@ export const Default: Story = {
             />
         );
     },
+};
+
+export const GroupedLongOptions: Story = {
+    render: () => (
+        <Box sx={{ width: '320px' }}>
+            <Autocomplete
+                options={Array.from(
+                    { length: 12 },
+                    (_, index) => `${index + 1} Long street name of the northern district, building ${index + 1}`,
+                )}
+                groupBy={(option) => (parseInt(option, 10) > 6 ? 'Yard' : 'Main building')}
+                renderInput={(params) => <TextField {...params} label="Address" />}
+            />
+        </Box>
+    ),
 };
