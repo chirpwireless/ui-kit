@@ -23,7 +23,7 @@ var r = n(t)(() => ({
 		lineHeight: "20px",
 		letterSpacing: "0.2px",
 		fontFamily: t.typography.fontFamily,
-		color: n.neutral.grey3,
+		color: n.neutral.grey5,
 		flexShrink: 0
 	};
 }), s = n("div")(({ theme: t }) => {

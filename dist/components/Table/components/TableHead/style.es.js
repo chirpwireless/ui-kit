@@ -20,7 +20,7 @@ var a = i(r)`
 		fontSize: "14px",
 		lineHeight: "20px",
 		fontFamily: n.typography.fontFamily,
-		color: r.neutral.grey3,
+		color: r.neutral.grey5,
 		whiteSpace: "nowrap",
 		cursor: "auto",
 		letterSpacing: "0.2px",

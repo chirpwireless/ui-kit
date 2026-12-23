@@ -33,6 +33,8 @@ export function Tabs<T extends string>({
             onChange={(_, tabName: T) => setActiveTab(tabName)}
             sx={sx}
             variant={variant}
+            // With `auto` MUI returns to the selected tab whenever a hidden arrow appears and narrows the row
+            scrollButtons
         >
             {items.map((tab) => {
                 const count = counts?.[tab];
