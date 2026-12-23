@@ -2,75 +2,89 @@ import { chirpPalette as e } from "../../theme/palette.es.js";
 import { BackIcon as t } from "../../icons/BackIcon/index.es.js";
 import { CloseIcon as n } from "../../icons/CloseIcon/index.es.js";
 import { Button as r } from "../Button/Button.es.js";
-import { Stepper as i } from "../Stepper/Stepper.es.js";
-import { Action as a, BackIconButton as o, CloseIconButton as s, StyledDialog as c, Title as l, Wrapper as u } from "./style.es.js";
-import "react";
-import { Box as d, CircularProgress as f, Typography as p, useTheme as m } from "@mui/material";
-import { jsx as h, jsxs as g } from "react/jsx-runtime";
-import { useTranslation as _ } from "react-i18next";
+import { closeOnEscape as i } from "../../helpers/close-on-escape.es.js";
+import { ConfirmationDialog as a } from "../ConfirmationDialog/ConfirmationDialog.es.js";
+import { Stepper as o } from "../Stepper/Stepper.es.js";
+import { Action as s, BackIconButton as c, CloseIconButton as l, StyledDialog as u, Title as d, Wrapper as f } from "./style.es.js";
+import { useState as p } from "react";
+import { Box as m, CircularProgress as h, Typography as g, useTheme as _ } from "@mui/material";
+import { jsx as v, jsxs as y } from "react/jsx-runtime";
+import { useTranslation as b } from "react-i18next";
 // src/components/BaseModal/BaseModal.tsx
-var v = ({ title: v, subtitle: y, primaryButtonText: b, secondaryButtonText: x, onPrimaryAction: S, onSecondaryAction: C, children: w, customMaxWidth: T = "650px", disabledPrimaryButton: E = !1, isLoading: D, activeStep: O, steps: k, onClose: A, onBack: j, ...M }) => {
-	let { t: N } = _("uiKit"), P = m(), F = e(P);
-	return /* @__PURE__ */ g(c, {
-		customWidth: T,
+var x = ({ title: x, subtitle: S, primaryButtonText: C, secondaryButtonText: w, onPrimaryAction: T, onSecondaryAction: E, children: D, customMaxWidth: O = "650px", disabledPrimaryButton: k = !1, isLoading: A, hasUnsavedInput: j = !1, activeStep: M, steps: N, onClose: P, onBack: F, ...I }) => {
+	let { t: L } = b("uiKit"), R = _(), z = e(R), [B, V] = p(!1), H = P ?? E, U = () => j ? V(!0) : H?.(), W = () => {
+		V(!1), H?.();
+	};
+	return /* @__PURE__ */ y(u, {
+		customWidth: O,
 		slotProps: { backdrop: { sx: {
 			backdropFilter: "blur(8px)",
-			background: `${F.borders.primary}`
+			background: `${z.borders.primary}`
 		} } },
-		...M,
+		...I,
+		onClose: i(H && !A ? U : void 0),
 		children: [
-			j && k?.length && O !== k[0] && /* @__PURE__ */ h(o, {
-				onClick: j,
-				children: /* @__PURE__ */ h(t, {})
+			F && N?.length && M !== N[0] && /* @__PURE__ */ v(c, {
+				onClick: F,
+				children: /* @__PURE__ */ v(t, {})
 			}),
-			A && /* @__PURE__ */ h(s, {
-				onClick: A,
-				children: /* @__PURE__ */ h(n, {})
+			P && /* @__PURE__ */ v(l, {
+				onClick: U,
+				children: /* @__PURE__ */ v(n, {})
 			}),
-			/* @__PURE__ */ g(u, { children: [
-				/* @__PURE__ */ g(l, { children: [
-					O && k && /* @__PURE__ */ h(i, {
-						activeStep: O,
-						steps: k,
+			/* @__PURE__ */ y(f, { children: [
+				/* @__PURE__ */ y(d, { children: [
+					M && N && /* @__PURE__ */ v(o, {
+						activeStep: M,
+						steps: N,
 						sx: { marginBottom: 2 }
 					}),
-					/* @__PURE__ */ h(p, {
+					/* @__PURE__ */ v(g, {
 						variant: "subtitle1",
 						color: "neutral.primary",
-						children: v
+						children: x
 					}),
-					y && /* @__PURE__ */ h(p, {
+					S && /* @__PURE__ */ v(g, {
 						variant: "caption",
 						color: "neutral.grey4",
-						children: y
+						children: S
 					})
 				] }),
-				w,
-				/* @__PURE__ */ g(a, { children: [C && /* @__PURE__ */ h(r, {
+				D,
+				/* @__PURE__ */ y(s, { children: [E && /* @__PURE__ */ v(r, {
 					size: "medium",
 					variant: "secondary",
-					onClick: C,
-					children: x || N("Cancel")
-				}), /* @__PURE__ */ g(r, {
+					onClick: E,
+					children: w || L("Cancel")
+				}), /* @__PURE__ */ y(r, {
 					size: "medium",
 					variant: "primary",
 					fullWidth: !0,
-					onClick: S,
-					disabled: E || D,
-					children: [/* @__PURE__ */ h(d, {
+					onClick: T,
+					disabled: k || A,
+					children: [/* @__PURE__ */ v(m, {
 						sx: {
 							width: "12px",
 							marginLeft: "-12px",
 							marginRight: "6px"
 						},
-						children: D && /* @__PURE__ */ h(f, {
+						children: A && /* @__PURE__ */ v(h, {
 							size: 12,
 							sx: { color: "neutral.white" }
 						})
-					}), b || N("Confirm")]
+					}), C || L("Confirm")]
 				})] })
-			] })
+			] }),
+			B ? /* @__PURE__ */ v(a, {
+				isOpen: !0,
+				title: L("Leave without saving changes?"),
+				subTitle: L("What you entered here will be lost."),
+				confirmButtonText: L("Leave"),
+				cancelButtonText: L("Back"),
+				onConfirm: W,
+				onCancel: () => V(!1)
+			}) : null
 		]
 	});
 };
-export { v as BaseModal };
+export { x as BaseModal };

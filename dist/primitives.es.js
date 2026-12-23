@@ -30,7 +30,6 @@ import { DeviceDialog as j, DialogIconButton as M } from "./components/Dialog/st
 import "./components/Dialog/index.es.js";
 import { Modal as N } from "./components/Modal/index.es.js";
 import { ConfirmationDialog as P } from "./components/ConfirmationDialog/ConfirmationDialog.es.js";
-import "./components/ConfirmationDialog/index.es.js";
 import { DialogForm as F } from "./components/DialogForm/DialogForm.es.js";
 import "./components/DialogForm/index.es.js";
 import { Loader as I } from "./components/Loader/index.es.js";

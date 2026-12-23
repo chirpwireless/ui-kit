@@ -1,71 +1,73 @@
 import { CloseIcon as e } from "../../icons/CloseIcon/index.es.js";
 import { Button as t } from "../Button/Button.es.js";
-import { ButtonGroup as n, CloseButton as r, Dialog as i, Wrapper as a } from "./style.es.js";
-import { Box as o, CircularProgress as s, Stack as c, Typography as l } from "@mui/material";
-import { jsx as u, jsxs as d } from "react/jsx-runtime";
-import { useTranslation as f } from "react-i18next";
+import { closeOnEscape as n } from "../../helpers/close-on-escape.es.js";
+import { ButtonGroup as r, CloseButton as i, Dialog as a, Wrapper as o } from "./style.es.js";
+import { Box as s, CircularProgress as c, Stack as l, Typography as u } from "@mui/material";
+import { jsx as d, jsxs as f } from "react/jsx-runtime";
+import { useTranslation as p } from "react-i18next";
 // src/components/ActionConfirmDialog/ActionConfirmDialog.tsx
-var p = ({ isOpen: p, title: m, subTitle: h, icon: g, confirmButtonText: _, cancelButtonText: v, onCancel: y, onConfirm: b, onClose: x, buttonDirection: S = "row", cancelButtonVariant: C = "secondary", confirmButtonVariant: w = "primary", isLoading: T, sx: E, children: D, "data-automationid": O, confirmAutomationId: k, cancelAutomationId: A }) => {
-	let { t: j } = f("uiKit");
-	return /* @__PURE__ */ u(i, {
-		open: p,
-		...O ? { "data-automationid": O } : {},
+var m = ({ isOpen: m, title: h, subTitle: g, icon: _, confirmButtonText: v, cancelButtonText: y, onCancel: b, onConfirm: x, onClose: S, buttonDirection: C = "row", cancelButtonVariant: w = "secondary", confirmButtonVariant: T = "primary", isLoading: E, sx: D, children: O, "data-automationid": k, confirmAutomationId: A, cancelAutomationId: j }) => {
+	let { t: M } = p("uiKit");
+	return /* @__PURE__ */ d(a, {
+		open: m,
+		onClose: n(E ? void 0 : S ?? (y ? b : void 0)),
+		...k ? { "data-automationid": k } : {},
 		slotProps: { backdrop: { sx: {
 			backdropFilter: "blur(5px)",
 			background: "rgba(0, 0, 0, 0.12)"
 		} } },
-		sx: E ? { "& .MuiDialog-paper": E } : void 0,
-		children: /* @__PURE__ */ d(a, { children: [
-			x ? /* @__PURE__ */ u(r, {
+		sx: D ? { "& .MuiDialog-paper": D } : void 0,
+		children: /* @__PURE__ */ f(o, { children: [
+			S ? /* @__PURE__ */ d(i, {
 				type: "button",
-				onClick: x,
-				"aria-label": j("Close"),
-				children: /* @__PURE__ */ u(e, {})
+				onClick: S,
+				"aria-label": M("Close"),
+				children: /* @__PURE__ */ d(e, {})
 			}) : null,
-			g,
-			/* @__PURE__ */ d(c, {
+			_,
+			/* @__PURE__ */ f(l, {
 				sx: { gap: 2 },
-				children: [/* @__PURE__ */ u(l, {
+				children: [/* @__PURE__ */ d(u, {
 					variant: "subtitle1",
-					children: m
-				}), /* @__PURE__ */ u(l, {
+					children: h
+				}), /* @__PURE__ */ d(u, {
 					variant: "body1",
 					color: "neutral.grey4",
 					sx: { padding: "0px 26px" },
-					children: h
+					children: g
 				})]
 			}),
-			D,
-			/* @__PURE__ */ d(n, {
-				direction: S,
-				children: [v ? /* @__PURE__ */ u(t, {
-					variant: C,
-					size: "medium",
-					fullWidth: !0,
-					onClick: y,
-					"data-automationid": A,
-					children: v
-				}) : null, _ ? /* @__PURE__ */ d(t, {
+			O,
+			/* @__PURE__ */ f(r, {
+				direction: C,
+				children: [y ? /* @__PURE__ */ d(t, {
 					variant: w,
 					size: "medium",
 					fullWidth: !0,
 					onClick: b,
-					disabled: T,
-					"data-automationid": k,
-					children: [T && /* @__PURE__ */ u(o, {
+					"data-automationid": j,
+					children: y
+				}) : null, v ? /* @__PURE__ */ f(t, {
+					variant: T,
+					size: "medium",
+					fullWidth: !0,
+					onClick: x,
+					disabled: E,
+					"data-automationid": A,
+					children: [E && /* @__PURE__ */ d(s, {
 						sx: {
 							width: "12px",
 							marginLeft: "-12px",
 							marginRight: "6px"
 						},
-						children: /* @__PURE__ */ u(s, {
+						children: /* @__PURE__ */ d(c, {
 							size: 12,
 							sx: { color: "neutral.white" }
 						})
-					}), _ || j("I agree")]
+					}), v || M("I agree")]
 				}) : null]
 			})
 		] })
 	});
 };
-export { p as ActionConfirmDialog };
+export { m as ActionConfirmDialog };

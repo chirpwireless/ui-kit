@@ -2,6 +2,7 @@ import { CircularProgress, Typography, Box, SxProps } from '@mui/material';
 import { PropsWithChildren, ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import { closeOnEscape } from '../../helpers/close-on-escape';
 import { CloseIcon } from '../../icons';
 import { Button } from '../Button';
 import { StackRowJB } from '../Stacks';
@@ -41,7 +42,7 @@ export const ConfirmationDialog: React.FC<Props> = ({
     const { t } = useTranslation('uiKit');
 
     return (
-        <S.Dialog open={isOpen} sx={sx}>
+        <S.Dialog open={isOpen} onClose={closeOnEscape(isLoading ? undefined : onCancel)} sx={sx}>
             <S.CloseIconButton onClick={onCancel}>
                 <CloseIcon />
             </S.CloseIconButton>

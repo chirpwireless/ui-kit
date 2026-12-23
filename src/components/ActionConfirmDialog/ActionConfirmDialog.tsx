@@ -3,6 +3,7 @@ import type { SystemStyleObject } from '@mui/system';
 import { FC, PropsWithChildren, ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import { closeOnEscape } from '../../helpers/close-on-escape';
 import { CloseIcon } from '../../icons';
 import { Button } from '../Button';
 
@@ -50,10 +51,13 @@ export const ActionConfirmDialog: FC<Props> = ({
     cancelAutomationId,
 }) => {
     const { t } = useTranslation('uiKit');
+    // Without a visible way to cancel the window demands its one answer, so Escape does nothing.
+    const dismiss = onClose ?? (cancelButtonText ? onCancel : undefined);
 
     return (
         <S.Dialog
             open={isOpen}
+            onClose={closeOnEscape(isLoading ? undefined : dismiss)}
             {...(automationId ? { 'data-automationid': automationId } : {})}
             slotProps={{
                 backdrop: {
