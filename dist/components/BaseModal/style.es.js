@@ -1,11 +1,12 @@
 import { chirpPalette as e } from "../../theme/palette.es.js";
-import { IconButton as t, styled as n } from "@mui/material";
+import { Box as t, IconButton as n, styled as r } from "@mui/material";
 // src/components/BaseModal/style.ts
-var r = n(t)(({ theme: t }) => ({
+var i = r(t)(() => ({ position: "relative" })), a = r(n)(({ theme: t }) => ({
 	position: "absolute",
-	top: "12px",
-	left: "12px",
+	top: "50%",
+	left: "-10px",
+	transform: "translateY(-50%)",
 	color: e(t).neutral.primary,
 	"&:hover": { backgroundColor: "transparent" }
 }));
-export { r as BackIconButton };
+export { a as BackIconButton, i as Steps };

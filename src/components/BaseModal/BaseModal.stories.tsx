@@ -60,3 +60,18 @@ export const MainButtonDisabled: Story = {
         disabledPrimaryButton: true,
     },
 };
+
+export const Steps: Story = {
+    args: {
+        open: true,
+        size: 'content',
+        title: 'Add new client',
+        subtitle: 'General info',
+        steps: [1, 2, 3],
+        activeStep: 2,
+        primaryButtonText: 'Next',
+        onPrimaryAction: fn(),
+        onSecondaryAction: fn(),
+        onBack: fn(),
+    },
+};

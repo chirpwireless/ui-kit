@@ -48,7 +48,14 @@ export const BaseModal: React.FC<BaseModalProps> = ({
             icon={status ? <StatusIcon type={status} /> : icon}
             header={
                 activeStep && steps ? (
-                    <Stepper activeStep={activeStep} steps={steps} sx={{ marginBottom: '8px' }} />
+                    <S.Steps>
+                        {onBack && activeStep !== steps[0] ? (
+                            <S.BackIconButton onClick={onBack} aria-label={t('Back')}>
+                                <BackIcon />
+                            </S.BackIconButton>
+                        ) : null}
+                        <Stepper activeStep={activeStep} steps={steps} sx={{ height: '20px', marginBottom: 0 }} />
+                    </S.Steps>
                 ) : null
             }
             actions={
@@ -69,11 +76,6 @@ export const BaseModal: React.FC<BaseModalProps> = ({
                 </>
             }
         >
-            {onBack && steps?.length && activeStep !== steps[0] ? (
-                <S.BackIconButton onClick={onBack} aria-label={t('Back')}>
-                    <BackIcon />
-                </S.BackIconButton>
-            ) : null}
             {children}
         </ModalWindow>
     );
