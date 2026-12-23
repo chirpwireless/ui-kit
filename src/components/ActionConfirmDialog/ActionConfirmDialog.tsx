@@ -1,25 +1,22 @@
-import { Box, CircularProgress, SxProps, Theme, Typography, Stack } from '@mui/material';
+import { Box, dialogClasses, SxProps, Theme } from '@mui/material';
 import type { SystemStyleObject } from '@mui/system';
 import { FC, PropsWithChildren, ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { CloseIcon } from '../../icons';
-import { Button } from '../Button';
-
-import * as S from './style';
+import { type ButtonDirection, ModalButton, ModalWindow } from '../ModalWindow';
 
 interface Props extends PropsWithChildren {
     isOpen: boolean;
     subTitle: string;
     onCancel(): void;
     onConfirm(): void;
-    // When provided, renders a close (X) button in the top-right corner
+    /** Leaves the window; without `cancelButtonText` it gets a button of its own */
     onClose?(): void;
     icon?: ReactNode;
     title: string | ReactNode;
     confirmButtonText?: string;
     cancelButtonText?: string;
-    buttonDirection?: 'row' | 'column' | 'row-reverse' | 'column-reverse';
+    buttonDirection?: ButtonDirection;
     cancelButtonVariant?: 'primary' | 'secondary';
     confirmButtonVariant?: 'primary' | 'secondary';
     isLoading?: boolean;
@@ -53,78 +50,45 @@ export const ActionConfirmDialog: FC<Props> = ({
     cancelAutomationId,
 }) => {
     const { t } = useTranslation('uiKit');
+    const dismissText = cancelButtonText || (onClose ? t('Close') : undefined);
+    const dismissVariant = confirmButtonText ? cancelButtonVariant : 'primary';
 
     return (
-        <S.Dialog
+        <ModalWindow
             open={isOpen}
             {...(automationId ? { 'data-automationid': automationId } : {})}
-            slotProps={{
-                backdrop: {
-                    sx: { backdropFilter: 'blur(5px)', background: 'rgba(0, 0, 0, 0.12)' },
-                },
-            }}
-            sx={sx ? { '& .MuiDialog-paper': sx as SystemStyleObject<Theme> } : undefined}
-        >
-            <S.Wrapper>
-                {onClose ? (
-                    <S.CloseButton type="button" onClick={onClose} aria-label={t('Close')}>
-                        <CloseIcon />
-                    </S.CloseButton>
-                ) : null}
-                {icon}
-                <Stack
-                    sx={{
-                        gap: 2,
-                    }}
-                >
-                    <Typography variant="subtitle1">{title}</Typography>
-                    <Typography
-                        variant="body1"
-                        color="neutral.grey4"
-                        sx={{
-                            padding: '0px 26px',
-                        }}
-                    >
-                        {subTitle}
-                    </Typography>
-                </Stack>
-                {children}
-                <S.ButtonGroup direction={buttonDirection}>
-                    {cancelButtonText ? (
-                        <Button
-                            variant={isDestructive ? 'tertiary' : cancelButtonVariant}
-                            size="medium"
-                            fullWidth
-                            onClick={onCancel}
+            sx={sx ? { [`& .${dialogClasses.paper}`]: sx as SystemStyleObject<Theme> } : undefined}
+            width="320px"
+            title={title}
+            text={subTitle}
+            icon={icon}
+            buttonDirection={buttonDirection}
+            actions={
+                <>
+                    {dismissText ? (
+                        <ModalButton
+                            variant={isDestructive ? 'tertiary' : dismissVariant}
+                            onClick={cancelButtonText ? onCancel : onClose}
                             data-automationid={cancelAutomationId}
                         >
-                            {cancelButtonText}
-                        </Button>
+                            {dismissText}
+                        </ModalButton>
                     ) : null}
                     {confirmButtonText ? (
-                        <Button
+                        <ModalButton
                             variant={isDestructive ? 'dangerFilled' : confirmButtonVariant}
-                            size="medium"
-                            fullWidth
                             onClick={onConfirm}
                             disabled={isLoading}
+                            isLoading={isLoading}
                             data-automationid={confirmAutomationId}
                         >
-                            {isLoading && (
-                                <Box sx={{ width: '12px', marginLeft: '-12px', marginRight: '6px' }}>
-                                    <CircularProgress
-                                        size={12}
-                                        sx={{
-                                            color: 'neutral.white',
-                                        }}
-                                    />
-                                </Box>
-                            )}
-                            {confirmButtonText || t('I agree')}
-                        </Button>
+                            {confirmButtonText}
+                        </ModalButton>
                     ) : null}
-                </S.ButtonGroup>
-            </S.Wrapper>
-        </S.Dialog>
+                </>
+            }
+        >
+            {children ? <Box sx={{ textAlign: 'center', overflowWrap: 'anywhere' }}>{children}</Box> : null}
+        </ModalWindow>
     );
 };

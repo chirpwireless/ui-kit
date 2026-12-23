@@ -1,71 +1,40 @@
-import { CloseIcon as e } from "../../icons/CloseIcon/index.es.js";
-import { Button as t } from "../Button/Button.es.js";
-import { ButtonGroup as n, CloseButton as r, Dialog as i, Wrapper as a } from "./style.es.js";
-import { Box as o, CircularProgress as s, Stack as c, Typography as l } from "@mui/material";
-import { jsx as u, jsxs as d } from "react/jsx-runtime";
-import { useTranslation as f } from "react-i18next";
+import { ModalWindow as e } from "../ModalWindow/ModalWindow.es.js";
+import { ModalButton as t } from "../ModalWindow/ModalButton.es.js";
+import { Box as n, dialogClasses as r } from "@mui/material";
+import { Fragment as i, jsx as a, jsxs as o } from "react/jsx-runtime";
+import { useTranslation as s } from "react-i18next";
 // src/components/ActionConfirmDialog/ActionConfirmDialog.tsx
-var p = ({ isOpen: p, title: m, subTitle: h, icon: g, confirmButtonText: _, cancelButtonText: v, onCancel: y, onConfirm: b, onClose: x, buttonDirection: S = "row", cancelButtonVariant: C = "secondary", confirmButtonVariant: w = "primary", isLoading: T, isDestructive: E = !1, sx: D, children: O, "data-automationid": k, confirmAutomationId: A, cancelAutomationId: j }) => {
-	let { t: M } = f("uiKit");
-	return /* @__PURE__ */ u(i, {
-		open: p,
-		...k ? { "data-automationid": k } : {},
-		slotProps: { backdrop: { sx: {
-			backdropFilter: "blur(5px)",
-			background: "rgba(0, 0, 0, 0.12)"
-		} } },
-		sx: D ? { "& .MuiDialog-paper": D } : void 0,
-		children: /* @__PURE__ */ d(a, { children: [
-			x ? /* @__PURE__ */ u(r, {
-				type: "button",
-				onClick: x,
-				"aria-label": M("Close"),
-				children: /* @__PURE__ */ u(e, {})
-			}) : null,
-			g,
-			/* @__PURE__ */ d(c, {
-				sx: { gap: 2 },
-				children: [/* @__PURE__ */ u(l, {
-					variant: "subtitle1",
-					children: m
-				}), /* @__PURE__ */ u(l, {
-					variant: "body1",
-					color: "neutral.grey4",
-					sx: { padding: "0px 26px" },
-					children: h
-				})]
-			}),
-			O,
-			/* @__PURE__ */ d(n, {
-				direction: S,
-				children: [v ? /* @__PURE__ */ u(t, {
-					variant: E ? "tertiary" : C,
-					size: "medium",
-					fullWidth: !0,
-					onClick: y,
-					"data-automationid": j,
-					children: v
-				}) : null, _ ? /* @__PURE__ */ d(t, {
-					variant: E ? "dangerFilled" : w,
-					size: "medium",
-					fullWidth: !0,
-					onClick: b,
-					disabled: T,
-					"data-automationid": A,
-					children: [T && /* @__PURE__ */ u(o, {
-						sx: {
-							width: "12px",
-							marginLeft: "-12px",
-							marginRight: "6px"
-						},
-						children: /* @__PURE__ */ u(s, {
-							size: 12,
-							sx: { color: "neutral.white" }
-						})
-					}), _ || M("I agree")]
-				}) : null]
-			})
-		] })
+var c = ({ isOpen: c, title: l, subTitle: u, icon: d, confirmButtonText: f, cancelButtonText: p, onCancel: m, onConfirm: h, onClose: g, buttonDirection: _ = "row", cancelButtonVariant: v = "secondary", confirmButtonVariant: y = "primary", isLoading: b, isDestructive: x = !1, sx: S, children: C, "data-automationid": w, confirmAutomationId: T, cancelAutomationId: E }) => {
+	let { t: D } = s("uiKit"), O = p || (g ? D("Close") : void 0), k = f ? v : "primary";
+	return /* @__PURE__ */ a(e, {
+		open: c,
+		...w ? { "data-automationid": w } : {},
+		sx: S ? { [`& .${r.paper}`]: S } : void 0,
+		width: "320px",
+		title: l,
+		text: u,
+		icon: d,
+		buttonDirection: _,
+		actions: /* @__PURE__ */ o(i, { children: [O ? /* @__PURE__ */ a(t, {
+			variant: x ? "tertiary" : k,
+			onClick: p ? m : g,
+			"data-automationid": E,
+			children: O
+		}) : null, f ? /* @__PURE__ */ a(t, {
+			variant: x ? "dangerFilled" : y,
+			onClick: h,
+			disabled: b,
+			isLoading: b,
+			"data-automationid": T,
+			children: f
+		}) : null] }),
+		children: C ? /* @__PURE__ */ a(n, {
+			sx: {
+				textAlign: "center",
+				overflowWrap: "anywhere"
+			},
+			children: C
+		}) : null
 	});
 };
-export { p as ActionConfirmDialog };
+export { c as ActionConfirmDialog };

@@ -1,13 +1,24 @@
 import { DialogProps } from '@mui/material';
 import { ReactNode } from 'react';
+import { StatusIconType } from '../StatusIcon';
+/** `status` 320 px, `list` 400 px (a list or a keypad), `content` 520 px (fields or a summary), `editor` 650 px */
+export type ModalSize = 'status' | 'list' | 'content' | 'editor';
 export interface BaseModalProps extends Omit<DialogProps, 'title'> {
     title: string;
     subtitle?: string;
+    size?: ModalSize;
+    /** The status icon over the title */
+    status?: StatusIconType;
+    /** Any other icon over the title; `status` wins */
+    icon?: ReactNode;
+    /** The text of the window, under the title */
+    text?: ReactNode;
     primaryButtonText?: string;
     secondaryButtonText?: string;
     onPrimaryAction?: () => void;
     onSecondaryAction?: () => void;
     children?: ReactNode;
+    /** Overrides the width of `size` */
     customMaxWidth?: string | number;
     disabledPrimaryButton?: boolean;
     isLoading?: boolean;
@@ -15,6 +26,7 @@ export interface BaseModalProps extends Omit<DialogProps, 'title'> {
     isDestructive?: boolean;
     activeStep?: number;
     steps?: number[];
+    /** Leaves the window. The window has no cross: unless a button already closes it, a Cancel button does */
     onClose?: () => void;
     onBack?: () => void;
 }

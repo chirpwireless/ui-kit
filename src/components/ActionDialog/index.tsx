@@ -1,21 +1,22 @@
-import { SxProps, Typography, useTheme } from '@mui/material';
+import { SxProps, Theme } from '@mui/material';
 import { ReactNode } from 'react';
+import { useTranslation } from 'react-i18next';
 
-import { CheckCircleIcon, CloseIcon } from '../../icons';
-import { Button } from '../Button';
-import { Loader } from '../Loader';
-
-import * as S from './style';
+import { ModalButton, ModalWindow } from '../ModalWindow';
+import { StatusIcon } from '../StatusIcon';
 
 type Props = {
     isOpen: boolean;
     title: string;
     description?: string;
+    /** Content between the title and `description` */
     nodeDescription?: ReactNode | ReactNode[];
     buttonText: string;
-    sx?: SxProps;
+    sx?: SxProps<Theme>;
+    /** Replaces the success status over the title */
     icon?: ReactNode;
     onApply(): void;
+    /** Adds a Close button beside the main one */
     onClose?(): void;
     isLoading?: boolean;
 };
@@ -32,54 +33,35 @@ export const ActionDialog: React.FC<Props> = ({
     onClose,
     isLoading,
 }) => {
-    const { palette } = useTheme();
+    const { t } = useTranslation('uiKit');
 
     return (
-        <S.Dialog open={isOpen} sx={sx}>
-            {onClose && (
-                <S.CloseIconButton onClick={onClose}>
-                    <CloseIcon />
-                </S.CloseIconButton>
-            )}
-            <S.Card>
-                <S.IconWrapper>{icon ?? <CheckCircleIcon color={palette.primary.main} />}</S.IconWrapper>
-                <Typography
-                    color="neutral.primary"
-                    sx={{
-                        mt: '24px',
-                        fontSize: '16px',
-                        lineHeight: '20px',
-                        fontWeight: 500,
-                        textAlign: 'center',
-                    }}
-                >
-                    {title}
-                </Typography>
-                {nodeDescription ? nodeDescription : null}
-                {description ? (
-                    <Typography
-                        color="neutral.grey4"
-                        sx={{
-                            mt: 3,
-                            fontSize: '13px',
-                            lineHeight: '20px',
-                            textAlign: 'center',
-                        }}
-                    >
+        <ModalWindow
+            open={isOpen}
+            sx={sx}
+            width="320px"
+            title={title}
+            text={
+                nodeDescription || description ? (
+                    <>
+                        {nodeDescription}
                         {description}
-                    </Typography>
-                ) : null}
-                <Button
-                    size="medium"
-                    sx={{ marginTop: 6 }}
-                    variant="primary"
-                    fullWidth
-                    onClick={onApply}
-                    disabled={isLoading}
-                >
-                    {isLoading ? <Loader color="inherit" size={18} /> : buttonText}
-                </Button>
-            </S.Card>
-        </S.Dialog>
+                    </>
+                ) : null
+            }
+            icon={icon ?? <StatusIcon type="success" />}
+            actions={
+                <>
+                    {onClose ? (
+                        <ModalButton variant="secondary" onClick={onClose}>
+                            {t('Close')}
+                        </ModalButton>
+                    ) : null}
+                    <ModalButton variant="primary" onClick={onApply} disabled={isLoading} isLoading={isLoading}>
+                        {buttonText}
+                    </ModalButton>
+                </>
+            }
+        />
     );
 };

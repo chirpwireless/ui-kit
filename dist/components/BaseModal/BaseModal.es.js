@@ -1,76 +1,46 @@
-import { chirpPalette as e } from "../../theme/palette.es.js";
-import { BackIcon as t } from "../../icons/BackIcon/index.es.js";
-import { CloseIcon as n } from "../../icons/CloseIcon/index.es.js";
-import { Button as r } from "../Button/Button.es.js";
+import { BackIcon as e } from "../../icons/BackIcon/index.es.js";
+import { ModalWindow as t } from "../ModalWindow/ModalWindow.es.js";
+import { ModalButton as n } from "../ModalWindow/ModalButton.es.js";
+import { StatusIcon as r } from "../StatusIcon/StatusIcon.es.js";
 import { Stepper as i } from "../Stepper/Stepper.es.js";
-import { Action as a, BackIconButton as o, CloseIconButton as s, StyledDialog as c, Title as l, Wrapper as u } from "./style.es.js";
+import { BackIconButton as a } from "./style.es.js";
 import "react";
-import { Box as d, CircularProgress as f, Typography as p, useTheme as m } from "@mui/material";
-import { jsx as h, jsxs as g } from "react/jsx-runtime";
-import { useTranslation as _ } from "react-i18next";
+import { Fragment as o, jsx as s, jsxs as c } from "react/jsx-runtime";
+import { useTranslation as l } from "react-i18next";
 // src/components/BaseModal/BaseModal.tsx
-var v = ({ title: v, subtitle: y, primaryButtonText: b, secondaryButtonText: x, onPrimaryAction: S, onSecondaryAction: C, children: w, customMaxWidth: T = "650px", disabledPrimaryButton: E = !1, isLoading: D, isDestructive: O = !1, activeStep: k, steps: A, onClose: j, onBack: M, ...N }) => {
-	let { t: P } = _("uiKit"), F = m(), I = e(F);
-	return /* @__PURE__ */ g(c, {
-		customWidth: T,
-		slotProps: { backdrop: { sx: {
-			backdropFilter: "blur(8px)",
-			background: `${I.borders.primary}`
-		} } },
-		...N,
-		children: [
-			M && A?.length && k !== A[0] && /* @__PURE__ */ h(o, {
-				onClick: M,
-				children: /* @__PURE__ */ h(t, {})
-			}),
-			j && /* @__PURE__ */ h(s, {
-				onClick: j,
-				children: /* @__PURE__ */ h(n, {})
-			}),
-			/* @__PURE__ */ g(u, { children: [
-				/* @__PURE__ */ g(l, { children: [
-					k && A && /* @__PURE__ */ h(i, {
-						activeStep: k,
-						steps: A,
-						sx: { marginBottom: 2 }
-					}),
-					/* @__PURE__ */ h(p, {
-						variant: "subtitle1",
-						color: "neutral.primary",
-						children: v
-					}),
-					y && /* @__PURE__ */ h(p, {
-						variant: "caption",
-						color: "neutral.grey4",
-						children: y
-					})
-				] }),
-				w,
-				/* @__PURE__ */ g(a, { children: [C && /* @__PURE__ */ h(r, {
-					size: "medium",
-					variant: O ? "tertiary" : "secondary",
-					onClick: C,
-					children: x || P("Cancel")
-				}), /* @__PURE__ */ g(r, {
-					size: "medium",
-					variant: O ? "dangerFilled" : "primary",
-					fullWidth: !0,
-					onClick: S,
-					disabled: E || D,
-					children: [/* @__PURE__ */ h(d, {
-						sx: {
-							width: "12px",
-							marginLeft: "-12px",
-							marginRight: "6px"
-						},
-						children: D && /* @__PURE__ */ h(f, {
-							size: 12,
-							sx: { color: "neutral.white" }
-						})
-					}), b || P("Confirm")]
-				})] })
-			] })
-		]
+var u = {
+	status: "320px",
+	list: "400px",
+	content: "520px",
+	editor: "650px"
+}, d = ({ title: d, size: f = "editor", status: p, icon: m, primaryButtonText: h, secondaryButtonText: g, onPrimaryAction: _, onSecondaryAction: v, children: y, customMaxWidth: b = u[f], disabledPrimaryButton: x = !1, isLoading: S, isDestructive: C = !1, activeStep: w, steps: T, onClose: E, onBack: D, ...O }) => {
+	let { t: k } = l("uiKit"), A = v ?? (E === _ ? void 0 : E);
+	return /* @__PURE__ */ c(t, {
+		...O,
+		title: d,
+		width: b,
+		icon: p ? /* @__PURE__ */ s(r, { type: p }) : m,
+		header: w && T ? /* @__PURE__ */ s(i, {
+			activeStep: w,
+			steps: T,
+			sx: { marginBottom: "8px" }
+		}) : null,
+		actions: /* @__PURE__ */ c(o, { children: [A ? /* @__PURE__ */ s(n, {
+			variant: C ? "tertiary" : "secondary",
+			onClick: A,
+			children: g || k("Cancel")
+		}) : null, /* @__PURE__ */ s(n, {
+			variant: C ? "dangerFilled" : "primary",
+			onClick: _,
+			disabled: x || S,
+			isLoading: S,
+			children: h || k("Confirm")
+		})] }),
+		children: [D && T?.length && w !== T[0] ? /* @__PURE__ */ s(a, {
+			onClick: D,
+			"aria-label": k("Back"),
+			children: /* @__PURE__ */ s(e, {})
+		}) : null, y]
 	});
 };
-export { v as BaseModal };
+export { d as BaseModal };

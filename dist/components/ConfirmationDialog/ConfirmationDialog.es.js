@@ -1,73 +1,42 @@
-import { CloseIcon as e } from "../../icons/CloseIcon/index.es.js";
-import { Button as t } from "../Button/Button.es.js";
-import { StackRowJB as n } from "../Stacks/index.es.js";
-import { CloseIconButton as r, Content as i, Dialog as a, IconWrapper as o, LoaderWrapper as s } from "./style.es.js";
-import { Box as c, CircularProgress as l, Typography as u } from "@mui/material";
-import { jsx as d, jsxs as f } from "react/jsx-runtime";
-import { useTranslation as p } from "react-i18next";
+import { ModalWindow as e } from "../ModalWindow/ModalWindow.es.js";
+import { ModalButton as t } from "../ModalWindow/ModalButton.es.js";
+import { StatusIcon as n } from "../StatusIcon/StatusIcon.es.js";
+import { Box as r } from "@mui/material";
+import { Fragment as i, jsx as a, jsxs as o } from "react/jsx-runtime";
+import { useTranslation as s } from "react-i18next";
 // src/components/ConfirmationDialog/ConfirmationDialog.tsx
-var m = ({ isOpen: m, title: h, subTitle: g, icon: _, disabled: v = !1, confirmButtonText: y, cancelButtonText: b, children: x, onConfirm: S, onCancel: C, isLoading: w, isDestructive: T = !1, hideCancelButton: E, sx: D }) => {
-	let { t: O } = p("uiKit");
-	return /* @__PURE__ */ f(a, {
-		open: m,
-		sx: D,
-		children: [
-			/* @__PURE__ */ d(r, {
-				onClick: C,
-				children: /* @__PURE__ */ d(e, {})
-			}),
-			_ && /* @__PURE__ */ d(o, { children: _ }),
-			/* @__PURE__ */ f(i, { children: [
-				h ? /* @__PURE__ */ d(u, {
-					sx: {
-						fontSize: "16px",
-						lineHeight: "20px"
-					},
-					children: h
-				}) : null,
-				g ? /* @__PURE__ */ d(u, {
-					color: "neutral.grey4",
-					sx: {
-						fontSize: "12px",
-						lineHeight: "16px"
-					},
-					children: g
-				}) : null,
-				x
-			] }),
-			E ? /* @__PURE__ */ d(t, {
-				className: "confirmation-button",
-				variant: T ? "dangerFilled" : "primary",
-				size: "medium",
-				disabled: v || w,
-				onClick: S,
-				sx: { width: "50%" },
-				children: /* @__PURE__ */ f(s, { children: [w ? /* @__PURE__ */ d(l, {
-					size: 12,
-					sx: { color: "neutral.white" }
-				}) : /* @__PURE__ */ d(c, { sx: { width: "12px" } }), y || O("Confirm")] })
-			}) : /* @__PURE__ */ f(n, {
-				sx: { width: "100%" },
-				children: [/* @__PURE__ */ d(t, {
-					variant: T ? "tertiary" : "secondary",
-					size: "medium",
-					disabled: v,
-					onClick: C,
-					sx: { width: "50%" },
-					children: b || O("Cancel")
-				}), /* @__PURE__ */ d(t, {
-					variant: T ? "dangerFilled" : "primary",
-					size: "medium",
-					disabled: v || w,
-					onClick: S,
-					sx: { width: "50%" },
-					children: /* @__PURE__ */ f(s, { children: [w ? /* @__PURE__ */ d(l, {
-						size: 12,
-						sx: { color: "neutral.white" }
-					}) : /* @__PURE__ */ d(c, { sx: { width: "12px" } }), y || O("Confirm")] })
-				})]
-			})
-		]
+var c = ({ isOpen: c, title: l, subTitle: u, status: d, icon: f, disabled: p = !1, confirmButtonText: m, cancelButtonText: h, children: g, onConfirm: _, onCancel: v, isLoading: y, isDestructive: b = !1, hideCancelButton: x, sx: S }) => {
+	let { t: C } = s("uiKit");
+	return /* @__PURE__ */ a(e, {
+		open: c,
+		sx: S,
+		width: "320px",
+		title: l,
+		text: u,
+		icon: d || f ? /* @__PURE__ */ a(n, {
+			type: d ?? (b ? "delete" : "accent"),
+			children: d ? null : f
+		}) : null,
+		actions: /* @__PURE__ */ o(i, { children: [x ? null : /* @__PURE__ */ a(t, {
+			variant: b ? "tertiary" : "secondary",
+			disabled: p,
+			onClick: v,
+			children: h || C("Cancel")
+		}), /* @__PURE__ */ a(t, {
+			className: x ? "confirmation-button" : void 0,
+			variant: b ? "dangerFilled" : "primary",
+			disabled: p || y,
+			isLoading: y,
+			onClick: _,
+			children: m || C("Confirm")
+		})] }),
+		children: g ? /* @__PURE__ */ a(r, {
+			sx: {
+				textAlign: "center",
+				overflowWrap: "anywhere"
+			},
+			children: g
+		}) : null
 	});
 };
-export { m as ConfirmationDialog };
+export { c as ConfirmationDialog };

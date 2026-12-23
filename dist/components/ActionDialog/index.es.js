@@ -1,56 +1,29 @@
-import { CheckCircleIcon as e } from "../../icons/CheckCircleIcon/index.es.js";
-import { CloseIcon as t } from "../../icons/CloseIcon/index.es.js";
-import { Button as n } from "../Button/Button.es.js";
-import { Loader as r } from "../Loader/index.es.js";
-import { Card as i, CloseIconButton as a, Dialog as o, IconWrapper as s } from "./style.es.js";
-import { Typography as c, useTheme as l } from "@mui/material";
-import { jsx as u, jsxs as d } from "react/jsx-runtime";
+import { ModalWindow as e } from "../ModalWindow/ModalWindow.es.js";
+import { ModalButton as t } from "../ModalWindow/ModalButton.es.js";
+import { StatusIcon as n } from "../StatusIcon/StatusIcon.es.js";
+import { Fragment as r, jsx as i, jsxs as a } from "react/jsx-runtime";
+import { useTranslation as o } from "react-i18next";
 // src/components/ActionDialog/index.tsx
-var f = ({ isOpen: f, title: p, description: m, nodeDescription: h, buttonText: g, sx: _, icon: v, onApply: y, onClose: b, isLoading: x }) => {
-	let { palette: S } = l();
-	return /* @__PURE__ */ d(o, {
-		open: f,
-		sx: _,
-		children: [b && /* @__PURE__ */ u(a, {
-			onClick: b,
-			children: /* @__PURE__ */ u(t, {})
-		}), /* @__PURE__ */ d(i, { children: [
-			/* @__PURE__ */ u(s, { children: v ?? /* @__PURE__ */ u(e, { color: S.primary.main }) }),
-			/* @__PURE__ */ u(c, {
-				color: "neutral.primary",
-				sx: {
-					mt: "24px",
-					fontSize: "16px",
-					lineHeight: "20px",
-					fontWeight: 500,
-					textAlign: "center"
-				},
-				children: p
-			}),
-			h || null,
-			m ? /* @__PURE__ */ u(c, {
-				color: "neutral.grey4",
-				sx: {
-					mt: 3,
-					fontSize: "13px",
-					lineHeight: "20px",
-					textAlign: "center"
-				},
-				children: m
-			}) : null,
-			/* @__PURE__ */ u(n, {
-				size: "medium",
-				sx: { marginTop: 6 },
-				variant: "primary",
-				fullWidth: !0,
-				onClick: y,
-				disabled: x,
-				children: x ? /* @__PURE__ */ u(r, {
-					color: "inherit",
-					size: 18
-				}) : g
-			})
-		] })]
+var s = ({ isOpen: s, title: c, description: l, nodeDescription: u, buttonText: d, sx: f, icon: p, onApply: m, onClose: h, isLoading: g }) => {
+	let { t: _ } = o("uiKit");
+	return /* @__PURE__ */ i(e, {
+		open: s,
+		sx: f,
+		width: "320px",
+		title: c,
+		text: u || l ? /* @__PURE__ */ a(r, { children: [u, l] }) : null,
+		icon: p ?? /* @__PURE__ */ i(n, { type: "success" }),
+		actions: /* @__PURE__ */ a(r, { children: [h ? /* @__PURE__ */ i(t, {
+			variant: "secondary",
+			onClick: h,
+			children: _("Close")
+		}) : null, /* @__PURE__ */ i(t, {
+			variant: "primary",
+			onClick: m,
+			disabled: g,
+			isLoading: g,
+			children: d
+		})] })
 	});
 };
-export { f as ActionDialog };
+export { s as ActionDialog };
