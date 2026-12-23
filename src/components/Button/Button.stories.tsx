@@ -92,13 +92,13 @@ const SIZES = ['small', 'medium', 'big'] as const;
 
 export const DangerVariant: Story = {
     render: () => (
-        <Stack gap={3}>
+        <Stack sx={{ gap: '12px' }}>
             {SIZES.map((size) => {
                 const iconSize = size === 'small' ? 16 : 20;
                 const icon = <TrashIcon width={iconSize} height={iconSize} aria-hidden />;
 
                 return (
-                    <Stack key={size} direction="row" gap={2}>
+                    <Stack key={size} direction="row" sx={{ gap: '8px' }}>
                         <Button size={size} variant="danger" hasIcon>
                             {icon}
                             Delete

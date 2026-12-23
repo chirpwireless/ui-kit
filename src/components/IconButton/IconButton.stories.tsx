@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { DcIcon } from '@chirp/ui/assets/new-icons';
 import Stack from '@mui/material/Stack';
 
+import { TrashIcon } from '../../icons';
 import { IconButton } from './index';
 
 const meta: Meta<typeof IconButton> = {
@@ -44,5 +45,13 @@ export const Large: Story = {
                 <DcIcon />
             </IconButton>
         </Stack>
+    ),
+};
+
+export const Destructive: Story = {
+    render: () => (
+        <IconButton color="error" aria-label="Delete">
+            <TrashIcon aria-hidden />
+        </IconButton>
     ),
 };

@@ -6,10 +6,7 @@ import * as S from './style';
 
 export type ButtonProps = {
     size: 'small' | 'medium' | 'big';
-    /**
-     * `danger` — a destructive action on a page or in a row; `dangerFilled` — only the confirm button of the window
-     * that confirms such an action
-     */
+    /** `dangerFilled` is only for the confirm button of a destructive window; elsewhere use `danger` */
     variant:
         | 'primary'
         | 'secondary'

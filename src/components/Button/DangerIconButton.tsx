@@ -6,11 +6,12 @@ import { Tooltip } from '../Tooltip';
 import { Button, type ButtonProps } from './Button';
 
 const SIDE: Record<ButtonProps['size'], string> = { small: '28px', medium: '36px', big: '48px' };
+const ICON: Record<ButtonProps['size'], string> = { small: '16px', medium: '20px', big: '20px' };
 
 export interface DangerIconButtonProps extends Omit<ButtonProps, 'variant' | 'hasIcon' | 'fullWidth' | 'children'> {
     /** The name of the action: the tooltip and the accessible name of the icon */
     label: string;
-    /** The icon: 16 px in a small button, 20 px in the others */
+    /** The icon; the button sets its size */
     children: ReactNode;
 }
 
@@ -22,7 +23,15 @@ export const DangerIconButton = ({ label, size, sx, children, ...props }: Danger
             aria-label={label}
             size={size}
             variant="danger"
-            sx={mergeSx({ width: SIDE[size], minWidth: SIDE[size], padding: 0 }, sx)}
+            sx={mergeSx(
+                {
+                    width: SIDE[size],
+                    minWidth: SIDE[size],
+                    padding: 0,
+                    '& svg': { width: ICON[size], height: ICON[size] },
+                },
+                sx,
+            )}
         >
             {children}
         </Button>

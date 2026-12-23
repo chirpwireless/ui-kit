@@ -55,7 +55,7 @@ export interface PaletteAlerts {
     warningLight: string;
     alertLight: string;
     alertLightHover: string;
-    /** Label or icon in the alert tone: `alert` itself is too pale for small text */
+    /** Label or icon in the alert tone: `alert` itself is below AA for small text */
     alertText: string;
     /** Fill under a white label */
     alertFill: string;

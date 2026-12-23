@@ -7,19 +7,27 @@ var i = {
 	small: "28px",
 	medium: "36px",
 	big: "48px"
-}, a = ({ label: a, size: o, sx: s, children: c, ...l }) => /* @__PURE__ */ r(n, {
-	title: a,
+}, a = {
+	small: "16px",
+	medium: "20px",
+	big: "20px"
+}, o = ({ label: o, size: s, sx: c, children: l, ...u }) => /* @__PURE__ */ r(n, {
+	title: o,
 	children: /* @__PURE__ */ r(e, {
-		...l,
-		"aria-label": a,
-		size: o,
+		...u,
+		"aria-label": o,
+		size: s,
 		variant: "danger",
 		sx: t({
-			width: i[o],
-			minWidth: i[o],
-			padding: 0
-		}, s),
-		children: c
+			width: i[s],
+			minWidth: i[s],
+			padding: 0,
+			"& svg": {
+				width: a[s],
+				height: a[s]
+			}
+		}, c),
+		children: l
 	})
 });
-export { a as DangerIconButton };
+export { o as DangerIconButton };
