@@ -1,13 +1,17 @@
 import { CurrentTheme as e } from "../../styles/constants.es.js";
 import { chirpPalette as t } from "../../theme/palette.es.js";
-import { ButtonBase as n, styled as r } from "@mui/material";
+import { capitalsLift as n } from "../../styles/capitals.es.js";
+import { ButtonBase as r, styled as i } from "@mui/material";
 // src/components/Button/style.ts
-var i = [
+var a = i("span")(({ theme: e }) => ({
+	position: "relative",
+	top: `${n(e)}px`
+})), o = [
 	"fullWidth",
 	"size",
 	"variant",
 	"hasIcon"
-], a = r(n, { shouldForwardProp: (e) => !i.includes(String(e)) })(({ fullWidth: n, theme: r, size: i, variant: a, hasIcon: o }) => ({
+], s = i(r, { shouldForwardProp: (e) => !o.includes(String(e)) })(({ fullWidth: n, theme: r, size: i, variant: a, hasIcon: o }) => ({
 	boxSizing: "border-box",
 	borderRadius: "8px",
 	display: "flex",
@@ -28,7 +32,7 @@ var i = [
 	"&:disabled": { opacity: .3 },
 	"&:focus-visible": {
 		outline: `2px solid ${t(r).primaryColors.accentHover}`,
-		outlineOffset: "2px"
+		outlineOffset: a === "sidebar" ? "-2px" : "2px"
 	},
 	...i === "big" && {
 		padding: o ? "14px 24px 14px 20px" : "14px 24px",
@@ -138,9 +142,9 @@ var i = [
 	},
 	...a === "grouped" && {
 		background: t(r).primaryColors.accent,
-		color: t(r).neutral.primary,
+		color: r.palette.secondary.main,
 		border: `1px solid ${t(r).primaryColors.accent}`,
 		"&:hover, &:active": { background: t(r).primaryColors.accentHover }
 	}
 }));
-export { a as Button };
+export { s as Button, a as Label };

@@ -1,6 +1,7 @@
 import { CircularProgress } from '@mui/material';
 
 import { Button, type ButtonProps } from '../Button';
+import { Label } from '../Button/style';
 
 import * as S from './style';
 
@@ -14,7 +15,7 @@ export const ModalButton = ({ children, isLoading = false, ...props }: Props) =>
                     <CircularProgress size={12} color="inherit" />
                 </S.LoaderSlot>
             ) : null}
-            {children}
+            <Label>{children}</Label>
         </S.Label>
     </Button>
 );

@@ -18,7 +18,8 @@ var a = "@media (pointer: coarse)", o = i(n)(({ theme: n }) => {
 			width: "16px",
 			height: "16px",
 			"&::before": { boxShadow: "none" },
-			[`&:hover, &.${r.active}`]: { boxShadow: `0 0 0 4px ${i.accentLightHover}` },
+			[`&.${r.active}`]: { boxShadow: `0 0 0 4px ${i.accentLightHover}` },
+			"@media (hover: hover)": { "&:hover": { boxShadow: `0 0 0 4px ${i.accentLightHover}` } },
 			[`&.${r.focusVisible}`]: {
 				boxShadow: "none",
 				outline: `2px solid ${i.accentHover}`,
@@ -42,10 +43,9 @@ var a = "@media (pointer: coarse)", o = i(n)(({ theme: n }) => {
 			...n.typography.overline,
 			top: "22px",
 			color: o.grey5,
-			textTransform: "none",
 			[a]: { top: "30px" },
 			"&[data-index=\"0\"]": { transform: "none" },
-			"&[data-index=\"1\"]": { transform: n.direction === "rtl" ? "translateX(100%)" : "translateX(-100%)" }
+			"&[data-index=\"1\"]": { transform: "translateX(-100%)" }
 		},
 		[`&.${r.disabled}`]: {
 			opacity: .5,

@@ -35,8 +35,15 @@ export const Slider = styled(MuiSlider)(({ theme }) => {
                 boxShadow: 'none',
             },
 
-            [`&:hover, &.${sliderClasses.active}`]: {
+            [`&.${sliderClasses.active}`]: {
                 boxShadow: `0 0 0 4px ${primaryColors.accentLightHover}`,
+            },
+
+            // After a touch the dot stays hovered until the next tap elsewhere
+            '@media (hover: hover)': {
+                '&:hover': {
+                    boxShadow: `0 0 0 4px ${primaryColors.accentLightHover}`,
+                },
             },
 
             [`&.${sliderClasses.focusVisible}`]: {
@@ -74,7 +81,6 @@ export const Slider = styled(MuiSlider)(({ theme }) => {
             ...theme.typography.overline,
             top: '22px',
             color: neutral.grey5,
-            textTransform: 'none',
 
             [COARSE_POINTER]: {
                 top: '30px',
@@ -85,7 +91,7 @@ export const Slider = styled(MuiSlider)(({ theme }) => {
             },
 
             '&[data-index="1"]': {
-                transform: theme.direction === 'rtl' ? 'translateX(100%)' : 'translateX(-100%)',
+                transform: 'translateX(-100%)',
             },
         },
 
