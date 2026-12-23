@@ -54,6 +54,12 @@ export interface PaletteAlerts {
     successLight: string;
     warningLight: string;
     alertLight: string;
+    alertLightHover: string;
+    /** Label or icon in the alert tone: `alert` itself is too pale for small text */
+    alertText: string;
+    /** Fill under a white label */
+    alertFill: string;
+    alertFillHover: string;
 }
 export interface PaletteFraming {
     grayGradient: string;

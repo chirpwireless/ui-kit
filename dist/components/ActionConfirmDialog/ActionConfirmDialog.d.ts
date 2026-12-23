@@ -14,6 +14,9 @@ interface Props extends PropsWithChildren {
     cancelButtonVariant?: 'primary' | 'secondary';
     confirmButtonVariant?: 'primary' | 'secondary';
     isLoading?: boolean;
+    /** The action destroys something: the confirm button gets the alert fill, the cancel button is tertiary,
+     * whatever the button variants say */
+    isDestructive?: boolean;
     sx?: SxProps;
     'data-automationid'?: string;
     confirmAutomationId?: string;

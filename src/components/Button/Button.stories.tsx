@@ -1,7 +1,9 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Box, Stack } from '@mui/material';
 
+import { TrashIcon } from '../../icons';
 import { Button } from './Button';
+import { DangerIconButton } from './DangerIconButton';
 
 const meta: Meta<typeof Button> = {
     title: 'UI/Button',
@@ -83,6 +85,45 @@ export const TextVariant: Story = {
                 test
             </Button>
         </Stack>
+    ),
+};
+
+const SIZES = ['small', 'medium', 'big'] as const;
+
+export const DangerVariant: Story = {
+    render: () => (
+        <Stack gap={3}>
+            {SIZES.map((size) => {
+                const iconSize = size === 'small' ? 16 : 20;
+                const icon = <TrashIcon width={iconSize} height={iconSize} aria-hidden />;
+
+                return (
+                    <Stack key={size} direction="row" gap={2}>
+                        <Button size={size} variant="danger" hasIcon>
+                            {icon}
+                            Delete
+                        </Button>
+                        <Button size={size} variant="danger">
+                            Delete
+                        </Button>
+                        <DangerIconButton size={size} label="Delete">
+                            {icon}
+                        </DangerIconButton>
+                        <Button size={size} variant="danger" disabled>
+                            Delete
+                        </Button>
+                    </Stack>
+                );
+            })}
+        </Stack>
+    ),
+};
+
+export const DangerFilledVariant: Story = {
+    render: () => (
+        <Button size="medium" variant="dangerFilled">
+            Delete
+        </Button>
     ),
 };
 

@@ -11,6 +11,8 @@ type Props = {
     onConfirm(): void;
     onCancel(): void;
     isLoading?: boolean;
+    /** The action destroys something: the confirm button gets the alert fill, the cancel button is tertiary */
+    isDestructive?: boolean;
     hideCancelButton?: boolean;
     sx?: SxProps;
 } & PropsWithChildren;

@@ -23,6 +23,9 @@ interface Props extends PropsWithChildren {
     cancelButtonVariant?: 'primary' | 'secondary';
     confirmButtonVariant?: 'primary' | 'secondary';
     isLoading?: boolean;
+    /** The action destroys something: the confirm button gets the alert fill, the cancel button is tertiary,
+     * whatever the button variants say */
+    isDestructive?: boolean;
     sx?: SxProps;
     'data-automationid'?: string;
     confirmAutomationId?: string;
@@ -43,6 +46,7 @@ export const ActionConfirmDialog: FC<Props> = ({
     cancelButtonVariant = 'secondary',
     confirmButtonVariant = 'primary',
     isLoading,
+    isDestructive = false,
     sx,
     children,
     'data-automationid': automationId,
@@ -89,7 +93,7 @@ export const ActionConfirmDialog: FC<Props> = ({
                 <S.ButtonGroup direction={buttonDirection}>
                     {cancelButtonText ? (
                         <Button
-                            variant={cancelButtonVariant}
+                            variant={isDestructive ? 'tertiary' : cancelButtonVariant}
                             size="medium"
                             fullWidth
                             onClick={onCancel}
@@ -100,7 +104,7 @@ export const ActionConfirmDialog: FC<Props> = ({
                     ) : null}
                     {confirmButtonText ? (
                         <Button
-                            variant={confirmButtonVariant}
+                            variant={isDestructive ? 'dangerFilled' : confirmButtonVariant}
                             size="medium"
                             fullWidth
                             onClick={onConfirm}

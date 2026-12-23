@@ -47,6 +47,10 @@ export const darkTheme = {
             successLight: 'rgba(1, 190, 17, 0.1)',
             warningLight: 'rgba(255, 168, 36, 0.1)',
             alertLight: 'rgba(219, 55, 55, 0.1)',
+            alertLightHover: 'rgba(219, 55, 55, 0.15)',
+            alertText: 'rgba(229, 114, 114, 1)',
+            alertFill: 'rgba(199, 51, 51, 1)',
+            alertFillHover: 'rgba(178, 47, 47, 1)',
         },
         shadow: 'rgba(0, 0, 0, 0.14)',
         framing: {

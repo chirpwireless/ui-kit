@@ -5,21 +5,21 @@ import { Box as o, CircularProgress as s, Stack as c, Typography as l } from "@m
 import { jsx as u, jsxs as d } from "react/jsx-runtime";
 import { useTranslation as f } from "react-i18next";
 // src/components/ActionConfirmDialog/ActionConfirmDialog.tsx
-var p = ({ isOpen: p, title: m, subTitle: h, icon: g, confirmButtonText: _, cancelButtonText: v, onCancel: y, onConfirm: b, onClose: x, buttonDirection: S = "row", cancelButtonVariant: C = "secondary", confirmButtonVariant: w = "primary", isLoading: T, sx: E, children: D, "data-automationid": O, confirmAutomationId: k, cancelAutomationId: A }) => {
-	let { t: j } = f("uiKit");
+var p = ({ isOpen: p, title: m, subTitle: h, icon: g, confirmButtonText: _, cancelButtonText: v, onCancel: y, onConfirm: b, onClose: x, buttonDirection: S = "row", cancelButtonVariant: C = "secondary", confirmButtonVariant: w = "primary", isLoading: T, isDestructive: E = !1, sx: D, children: O, "data-automationid": k, confirmAutomationId: A, cancelAutomationId: j }) => {
+	let { t: M } = f("uiKit");
 	return /* @__PURE__ */ u(i, {
 		open: p,
-		...O ? { "data-automationid": O } : {},
+		...k ? { "data-automationid": k } : {},
 		slotProps: { backdrop: { sx: {
 			backdropFilter: "blur(5px)",
 			background: "rgba(0, 0, 0, 0.12)"
 		} } },
-		sx: E ? { "& .MuiDialog-paper": E } : void 0,
+		sx: D ? { "& .MuiDialog-paper": D } : void 0,
 		children: /* @__PURE__ */ d(a, { children: [
 			x ? /* @__PURE__ */ u(r, {
 				type: "button",
 				onClick: x,
-				"aria-label": j("Close"),
+				"aria-label": M("Close"),
 				children: /* @__PURE__ */ u(e, {})
 			}) : null,
 			g,
@@ -35,23 +35,23 @@ var p = ({ isOpen: p, title: m, subTitle: h, icon: g, confirmButtonText: _, canc
 					children: h
 				})]
 			}),
-			D,
+			O,
 			/* @__PURE__ */ d(n, {
 				direction: S,
 				children: [v ? /* @__PURE__ */ u(t, {
-					variant: C,
+					variant: E ? "tertiary" : C,
 					size: "medium",
 					fullWidth: !0,
 					onClick: y,
-					"data-automationid": A,
+					"data-automationid": j,
 					children: v
 				}) : null, _ ? /* @__PURE__ */ d(t, {
-					variant: w,
+					variant: E ? "dangerFilled" : w,
 					size: "medium",
 					fullWidth: !0,
 					onClick: b,
 					disabled: T,
-					"data-automationid": k,
+					"data-automationid": A,
 					children: [T && /* @__PURE__ */ u(o, {
 						sx: {
 							width: "12px",
@@ -62,7 +62,7 @@ var p = ({ isOpen: p, title: m, subTitle: h, icon: g, confirmButtonText: _, canc
 							size: 12,
 							sx: { color: "neutral.white" }
 						})
-					}), _ || j("I agree")]
+					}), _ || M("I agree")]
 				}) : null]
 			})
 		] })

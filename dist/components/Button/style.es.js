@@ -107,6 +107,23 @@ var i = [
 		},
 		"&:focus-visible": { borderColor: "none" }
 	},
+	...a === "danger" && {
+		background: t(r).alerts.alertLight,
+		color: t(r).alerts.alertText,
+		"&:hover, &:active": { background: t(r).alerts.alertLightHover }
+	},
+	...a === "dangerFilled" && {
+		background: t(r).alerts.alertFill,
+		color: r.palette.secondary.main,
+		"&:hover, &:active": { background: t(r).alerts.alertFillHover }
+	},
+	...(a === "danger" || a === "dangerFilled") && {
+		"&:disabled": { opacity: "0.3" },
+		"&:focus-visible": {
+			outline: `2px solid ${t(r).primaryColors.accentHover}`,
+			outlineOffset: "2px"
+		}
+	},
 	...a === "text" && {
 		padding: 0,
 		minHeight: "20px",

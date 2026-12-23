@@ -19,6 +19,8 @@ type Props = {
     onConfirm(): void;
     onCancel(): void;
     isLoading?: boolean;
+    /** The action destroys something: the confirm button gets the alert fill, the cancel button is tertiary */
+    isDestructive?: boolean;
     hideCancelButton?: boolean;
     sx?: SxProps;
 } & PropsWithChildren;
@@ -35,6 +37,7 @@ export const ConfirmationDialog: React.FC<Props> = ({
     onConfirm,
     onCancel,
     isLoading,
+    isDestructive = false,
     hideCancelButton,
     sx,
 }) => {
@@ -77,7 +80,7 @@ export const ConfirmationDialog: React.FC<Props> = ({
                     }}
                 >
                     <Button
-                        variant="secondary"
+                        variant={isDestructive ? 'tertiary' : 'secondary'}
                         size="medium"
                         disabled={disabled}
                         onClick={onCancel}
@@ -86,7 +89,7 @@ export const ConfirmationDialog: React.FC<Props> = ({
                         {cancelButtonText || t('Cancel')}
                     </Button>
                     <Button
-                        variant="primary"
+                        variant={isDestructive ? 'dangerFilled' : 'primary'}
                         size="medium"
                         disabled={disabled || isLoading}
                         onClick={onConfirm}
@@ -112,7 +115,7 @@ export const ConfirmationDialog: React.FC<Props> = ({
             ) : (
                 <Button
                     className="confirmation-button"
-                    variant="primary"
+                    variant={isDestructive ? 'dangerFilled' : 'primary'}
                     size="medium"
                     disabled={disabled || isLoading}
                     onClick={onConfirm}

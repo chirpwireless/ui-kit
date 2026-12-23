@@ -42,6 +42,10 @@ export declare const lightTheme: {
             successLight: string;
             warningLight: string;
             alertLight: string;
+            alertLightHover: string;
+            alertText: string;
+            alertFill: string;
+            alertFillHover: string;
         };
         shadow: string;
         framing: {

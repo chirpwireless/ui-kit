@@ -6,11 +6,11 @@ import { Box as c, CircularProgress as l, Typography as u } from "@mui/material"
 import { jsx as d, jsxs as f } from "react/jsx-runtime";
 import { useTranslation as p } from "react-i18next";
 // src/components/ConfirmationDialog/ConfirmationDialog.tsx
-var m = ({ isOpen: m, title: h, subTitle: g, icon: _, disabled: v = !1, confirmButtonText: y, cancelButtonText: b, children: x, onConfirm: S, onCancel: C, isLoading: w, hideCancelButton: T, sx: E }) => {
-	let { t: D } = p("uiKit");
+var m = ({ isOpen: m, title: h, subTitle: g, icon: _, disabled: v = !1, confirmButtonText: y, cancelButtonText: b, children: x, onConfirm: S, onCancel: C, isLoading: w, isDestructive: T = !1, hideCancelButton: E, sx: D }) => {
+	let { t: O } = p("uiKit");
 	return /* @__PURE__ */ f(a, {
 		open: m,
-		sx: E,
+		sx: D,
 		children: [
 			/* @__PURE__ */ d(r, {
 				onClick: C,
@@ -35,9 +35,9 @@ var m = ({ isOpen: m, title: h, subTitle: g, icon: _, disabled: v = !1, confirmB
 				}) : null,
 				x
 			] }),
-			T ? /* @__PURE__ */ d(t, {
+			E ? /* @__PURE__ */ d(t, {
 				className: "confirmation-button",
-				variant: "primary",
+				variant: T ? "dangerFilled" : "primary",
 				size: "medium",
 				disabled: v || w,
 				onClick: S,
@@ -45,18 +45,18 @@ var m = ({ isOpen: m, title: h, subTitle: g, icon: _, disabled: v = !1, confirmB
 				children: /* @__PURE__ */ f(s, { children: [w ? /* @__PURE__ */ d(l, {
 					size: 12,
 					sx: { color: "neutral.white" }
-				}) : /* @__PURE__ */ d(c, { sx: { width: "12px" } }), y || D("Confirm")] })
+				}) : /* @__PURE__ */ d(c, { sx: { width: "12px" } }), y || O("Confirm")] })
 			}) : /* @__PURE__ */ f(n, {
 				sx: { width: "100%" },
 				children: [/* @__PURE__ */ d(t, {
-					variant: "secondary",
+					variant: T ? "tertiary" : "secondary",
 					size: "medium",
 					disabled: v,
 					onClick: C,
 					sx: { width: "50%" },
-					children: b || D("Cancel")
+					children: b || O("Cancel")
 				}), /* @__PURE__ */ d(t, {
-					variant: "primary",
+					variant: T ? "dangerFilled" : "primary",
 					size: "medium",
 					disabled: v || w,
 					onClick: S,
@@ -64,7 +64,7 @@ var m = ({ isOpen: m, title: h, subTitle: g, icon: _, disabled: v = !1, confirmB
 					children: /* @__PURE__ */ f(s, { children: [w ? /* @__PURE__ */ d(l, {
 						size: 12,
 						sx: { color: "neutral.white" }
-					}) : /* @__PURE__ */ d(c, { sx: { width: "12px" } }), y || D("Confirm")] })
+					}) : /* @__PURE__ */ d(c, { sx: { width: "12px" } }), y || O("Confirm")] })
 				})]
 			})
 		]
