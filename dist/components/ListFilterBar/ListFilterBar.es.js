@@ -58,10 +58,10 @@ var S = [], C = [], w = ({ search: w, searchPlaceholder: T, searchMaxLength: E, 
 					onChange: M,
 					placeholder: T,
 					errorText: K,
-					sx: { width: {
+					sx: (e) => ({ width: {
 						xs: "100%",
-						md: (e) => e.spacing(70)
-					} }
+						md: e.spacing(70)
+					} })
 				}), D.length > 0 && /* @__PURE__ */ v(g, {
 					role: "group",
 					"aria-label": I("Quick filters"),
