@@ -1,6 +1,7 @@
 import { CircularProgress, type SxProps, type Theme } from '@mui/material';
 
 import { CloseIcon, TrashIcon } from '../../icons';
+import { Spoken } from '../../styles/spoken';
 import { MediaImage } from '../MediaImage';
 
 import * as S from './style';
@@ -16,7 +17,7 @@ interface PhotoTileBaseProps {
 
 /** Without `onRemove` the photo is only shown. */
 export type PhotoTileProps = PhotoTileBaseProps &
-    ({ onRemove: () => void; removeLabel: string } | { onRemove?: undefined; removeLabel?: undefined });
+    ({ onRemove: () => void; removeLabel: string } | { onRemove?: undefined; removeLabel?: string });
 
 /** A photo in the place of `AddPhoto`. */
 export const PhotoTile = ({ src, alt, uploadingLabel, onRemove, removeLabel, sx }: PhotoTileProps) => {
@@ -24,9 +25,12 @@ export const PhotoTile = ({ src, alt, uploadingLabel, onRemove, removeLabel, sx 
 
     return (
         <S.Tile sx={sx}>
-            <MediaImage src={src} alt={alt} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+            <S.Picture>
+                <MediaImage src={src} alt={alt} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+            </S.Picture>
             {isUploading ? (
-                <S.Veil role="status" aria-label={uploadingLabel}>
+                <S.Veil role="status">
+                    <Spoken>{uploadingLabel}</Spoken>
                     <CircularProgress size={24} color="inherit" aria-hidden />
                 </S.Veil>
             ) : null}

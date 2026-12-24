@@ -1,15 +1,14 @@
 import { type SxProps, type Theme, Typography } from '@mui/material';
-import { type DragEvent, useId } from 'react';
+import { useId } from 'react';
 import { useDropzone } from 'react-dropzone';
 
 import { PhotoPlusIcon, WarningTriangleIcon } from '../../icons';
+import { Spoken } from '../../styles/spoken';
 import { Tooltip } from '../Tooltip';
 
 import * as S from './style';
 
 const PHOTOS = { 'image/png': ['.png'], 'image/jpeg': ['.jpg', '.jpeg'] };
-
-const keepPage = (event: DragEvent) => event.preventDefault();
 
 export interface AddPhotoProps {
     /** What is added: `Add device photo`. In the compact form it is the tooltip and the accessible name */
@@ -45,28 +44,30 @@ export const AddPhoto = ({
     sx,
 }: AddPhotoProps) => {
     const errorId = useId();
-    const { getRootProps, getInputProps, isDragActive, isDragReject } = useDropzone({
+    const { getRootProps, getInputProps, isDragActive } = useDropzone({
         accept: PHOTOS,
         multiple: isMultiple,
         disabled,
         // The zone is a real button: Enter and Space already press it
         noKeyboard: true,
-        onDropAccepted: onFiles,
-        onDropRejected: (refused) => onRefuse?.(refused.map(({ file }) => file)),
+        onDrop: (taken, refused) => {
+            if (taken.length) onFiles(taken);
+
+            if (refused.length) onRefuse?.(refused.map(({ file }) => file));
+        },
     });
 
     const Icon = isCompact && error ? WarningTriangleIcon : PhotoPlusIcon;
 
     const zone = (
         <S.Zone
-            {...getRootProps({ role: undefined })}
-            {...(disabled && { onDragOver: keepPage, onDrop: keepPage })}
+            {...getRootProps({ role: 'button' })}
             disableRipple
             disabled={disabled}
             aria-label={isCompact ? title : undefined}
             aria-describedby={error ? errorId : undefined}
             isCompact={isCompact}
-            isOver={isDragActive && !isDragReject}
+            isOver={isDragActive}
             hasError={Boolean(error)}
             sx={sx}
         >
@@ -100,9 +101,9 @@ export const AddPhoto = ({
         <>
             <input {...getInputProps({ style: { display: 'none' } })} />
             {error ? (
-                <S.SpokenError id={errorId} role="alert">
+                <Spoken id={errorId} role="alert">
                     {error}
-                </S.SpokenError>
+                </Spoken>
             ) : null}
             {isCompact ? <Tooltip title={error ?? title}>{zone}</Tooltip> : zone}
         </>

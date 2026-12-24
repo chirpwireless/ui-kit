@@ -13,7 +13,7 @@ export type PhotoTileProps = PhotoTileBaseProps & ({
     removeLabel: string;
 } | {
     onRemove?: undefined;
-    removeLabel?: undefined;
+    removeLabel?: string;
 });
 /** A photo in the place of `AddPhoto`. */
 export declare const PhotoTile: ({ src, alt, uploadingLabel, onRemove, removeLabel, sx }: PhotoTileProps) => import('react').JSX.Element;

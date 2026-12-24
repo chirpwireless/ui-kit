@@ -61,7 +61,7 @@ const ChargeMark = ({ isOnline, charge }: { isOnline: boolean; charge: number })
                     r={RADIUS}
                     pathLength={SEGMENTS}
                     stroke={isOnline ? ring : neutral.grey5}
-                    strokeDasharray={`${Array(lit).fill(SEGMENT).join(' ')} 0 ${SEGMENTS}`}
+                    strokeDasharray={`${Array.from({ length: lit }, () => SEGMENT).join(' ')} 0 ${SEGMENTS}`}
                     transform={`rotate(-90 ${CENTER} ${CENTER})`}
                 />
             </S.Glyph>

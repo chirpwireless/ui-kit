@@ -11,6 +11,12 @@ export const Tile = styled(Box)(({ theme }) => ({
     backgroundColor: chirpPalette(theme).neutral.grey2,
 }));
 
+// The picture lays its skeleton above everything around it: here it stays under the veil and the button
+export const Picture = styled(Box)({
+    isolation: 'isolate',
+    height: '100%',
+});
+
 export const Veil = styled(Box)(({ theme }) => {
     const { neutral } = chirpPalette(theme);
 

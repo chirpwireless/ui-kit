@@ -39,7 +39,7 @@ export const Zone = styled(ButtonBase, {
             marginBottom: isCompact ? 0 : '4px',
         },
 
-        [`&:hover:not(.${buttonBaseClasses.disabled})`]: {
+        '&:hover': {
             borderColor: primaryColors.accent,
             ...(!(isCompact && hasError) && { color: neutral.primary }),
         },
@@ -49,11 +49,8 @@ export const Zone = styled(ButtonBase, {
             outlineOffset: '2px',
         },
 
-        // Stays under the pointer, or the browser opens a file dropped here instead of the page
         [`&.${buttonBaseClasses.disabled}`]: {
             opacity: 0.3,
-            pointerEvents: 'auto',
-            cursor: 'default',
         },
 
         ...(isOver && {
@@ -63,14 +60,4 @@ export const Zone = styled(ButtonBase, {
             color: neutral.primary,
         }),
     };
-});
-
-// Outside the button: what stands inside one is not announced when it appears
-export const SpokenError = styled('span')({
-    position: 'absolute',
-    width: '1px',
-    height: '1px',
-    overflow: 'hidden',
-    clipPath: 'inset(50%)',
-    whiteSpace: 'nowrap',
 });

@@ -29,7 +29,7 @@ var o = [
 			height: a ? "24px" : "32px",
 			marginBottom: a ? 0 : "4px"
 		},
-		[`&:hover:not(.${i.disabled})`]: {
+		"&:hover": {
 			borderColor: c.accent,
 			...!(a && s) && { color: l.primary }
 		},
@@ -37,11 +37,7 @@ var o = [
 			outline: `2px solid ${c.accentHover}`,
 			outlineOffset: "2px"
 		},
-		[`&.${i.disabled}`]: {
-			opacity: .3,
-			pointerEvents: "auto",
-			cursor: "default"
-		},
+		[`&.${i.disabled}`]: { opacity: .3 },
 		...o && {
 			borderStyle: "solid",
 			borderColor: c.accent,
@@ -49,12 +45,5 @@ var o = [
 			color: l.primary
 		}
 	};
-}), c = a("span")({
-	position: "absolute",
-	width: "1px",
-	height: "1px",
-	overflow: "hidden",
-	clipPath: "inset(50%)",
-	whiteSpace: "nowrap"
 });
-export { c as SpokenError, s as Zone };
+export { s as Zone };

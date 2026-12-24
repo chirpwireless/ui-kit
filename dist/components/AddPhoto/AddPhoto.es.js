@@ -1,7 +1,8 @@
 import { PhotoPlusIcon as e } from "../../icons/PhotoPlusIcon/index.es.js";
 import { WarningTriangleIcon as t } from "../../icons/WarningTriangleIcon.es.js";
 import { Tooltip as n } from "../Tooltip/Tooltip.es.js";
-import { SpokenError as r, Zone as i } from "./style.es.js";
+import { Spoken as r } from "../../styles/spoken.es.js";
+import { Zone as i } from "./style.es.js";
 import { useId as a } from "react";
 import { Typography as o } from "@mui/material";
 import { Fragment as s, jsx as c, jsxs as l } from "react/jsx-runtime";
@@ -10,65 +11,62 @@ import { useDropzone as u } from "react-dropzone";
 var d = {
 	"image/png": [".png"],
 	"image/jpeg": [".jpg", ".jpeg"]
-}, f = (e) => e.preventDefault(), p = ({ title: p, onFiles: m, onRefuse: h, hint: g, action: _, error: v, isCompact: y = !1, isMultiple: b = !1, disabled: x = !1, sx: S }) => {
-	let C = a(), { getRootProps: w, getInputProps: T, isDragActive: E, isDragReject: D } = u({
+}, f = ({ title: f, onFiles: p, onRefuse: m, hint: h, action: g, error: _, isCompact: v = !1, isMultiple: y = !1, disabled: b = !1, sx: x }) => {
+	let S = a(), { getRootProps: C, getInputProps: w, isDragActive: T } = u({
 		accept: d,
-		multiple: b,
-		disabled: x,
+		multiple: y,
+		disabled: b,
 		noKeyboard: !0,
-		onDropAccepted: m,
-		onDropRejected: (e) => h?.(e.map(({ file: e }) => e))
-	}), O = y && v ? t : e, k = /* @__PURE__ */ l(i, {
-		...w({ role: void 0 }),
-		...x && {
-			onDragOver: f,
-			onDrop: f
-		},
+		onDrop: (e, t) => {
+			e.length && p(e), t.length && m?.(t.map(({ file: e }) => e));
+		}
+	}), E = v && _ ? t : e, D = /* @__PURE__ */ l(i, {
+		...C({ role: "button" }),
 		disableRipple: !0,
-		disabled: x,
-		"aria-label": y ? p : void 0,
-		"aria-describedby": v ? C : void 0,
-		isCompact: y,
-		isOver: E && !D,
-		hasError: !!v,
-		sx: S,
-		children: [/* @__PURE__ */ c(O, { "aria-hidden": !0 }), y ? null : /* @__PURE__ */ l(s, { children: [
+		disabled: b,
+		"aria-label": v ? f : void 0,
+		"aria-describedby": _ ? S : void 0,
+		isCompact: v,
+		isOver: T,
+		hasError: !!_,
+		sx: x,
+		children: [/* @__PURE__ */ c(E, { "aria-hidden": !0 }), v ? null : /* @__PURE__ */ l(s, { children: [
 			/* @__PURE__ */ c(o, {
 				component: "span",
 				variant: "body1",
 				sx: { color: "neutral.primary" },
-				children: p
+				children: f
 			}),
+			h ? /* @__PURE__ */ c(o, {
+				component: "span",
+				variant: "caption",
+				children: h
+			}) : null,
 			g ? /* @__PURE__ */ c(o, {
 				component: "span",
 				variant: "caption",
 				children: g
 			}) : null,
 			_ ? /* @__PURE__ */ c(o, {
-				component: "span",
-				variant: "caption",
-				children: _
-			}) : null,
-			v ? /* @__PURE__ */ c(o, {
 				"aria-hidden": !0,
 				component: "span",
 				variant: "caption",
 				sx: { color: "alerts.alertText" },
-				children: v
+				children: _
 			}) : null
 		] })]
 	});
 	return /* @__PURE__ */ l(s, { children: [
-		/* @__PURE__ */ c("input", { ...T({ style: { display: "none" } }) }),
-		v ? /* @__PURE__ */ c(r, {
-			id: C,
+		/* @__PURE__ */ c("input", { ...w({ style: { display: "none" } }) }),
+		_ ? /* @__PURE__ */ c(r, {
+			id: S,
 			role: "alert",
-			children: v
+			children: _
 		}) : null,
-		y ? /* @__PURE__ */ c(n, {
-			title: v ?? p,
-			children: k
-		}) : k
+		v ? /* @__PURE__ */ c(n, {
+			title: _ ?? f,
+			children: D
+		}) : D
 	] });
 };
-export { p as AddPhoto };
+export { f as AddPhoto };

@@ -8,7 +8,10 @@ var o = a(r)(({ theme: e }) => ({
 	overflow: "hidden",
 	borderRadius: "8px",
 	backgroundColor: t(e).neutral.grey2
-})), s = a(r)(({ theme: n }) => {
+})), s = a(r)({
+	isolation: "isolate",
+	height: "100%"
+}), c = a(r)(({ theme: n }) => {
 	let { neutral: r } = t(n);
 	return {
 		position: "absolute",
@@ -18,11 +21,11 @@ var o = a(r)(({ theme: e }) => ({
 		backgroundColor: i(n.palette.mode === e.Dark ? r.grey1 : r.white, .7),
 		color: r.primary
 	};
-}), c = a(r)({
+}), l = a(r)({
 	position: "absolute",
 	insetInlineEnd: "8px",
 	bottom: "8px"
-}), l = a(n, { shouldForwardProp: (e) => e !== "isCancel" })(({ theme: n, isCancel: r }) => {
+}), u = a(n, { shouldForwardProp: (e) => e !== "isCancel" })(({ theme: n, isCancel: r }) => {
 	let { neutral: i } = t(n);
 	return {
 		"&, &:hover, &:active": {
@@ -36,4 +39,4 @@ var o = a(r)(({ theme: e }) => ({
 		} }
 	};
 });
-export { c as Corner, l as RemoveButton, o as Tile, s as Veil };
+export { l as Corner, s as Picture, u as RemoveButton, o as Tile, c as Veil };

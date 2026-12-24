@@ -44,7 +44,7 @@ var d = 100, f = 50, p = 25, m = 10, h = 9.5, g = 12, _ = "0.8 0.2", v = "M10.82
 				r: h,
 				pathLength: g,
 				stroke: t ? y : s.grey5,
-				strokeDasharray: `${Array(x).fill(_).join(" ")} 0 ${g}`,
+				strokeDasharray: `${Array.from({ length: x }, () => _).join(" ")} 0 ${g}`,
 				transform: `rotate(-90 ${m} ${m})`
 			})]
 		}), /* @__PURE__ */ l(r, {
