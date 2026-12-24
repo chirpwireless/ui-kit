@@ -16,7 +16,7 @@ var m = {
 	content: "520px",
 	editor: "650px"
 }, h = ({ title: h, size: g = "editor", status: _, icon: v, primaryButtonText: y, secondaryButtonText: b, onPrimaryAction: x, onSecondaryAction: S, children: C, customMaxWidth: w = m[g], disabledPrimaryButton: T = !1, isLoading: E, isDestructive: D = !1, hasUnsavedInput: O = !1, activeStep: k, steps: A, onClose: j, onBack: M, ...N }) => {
-	let { t: P } = p("uiKit"), F = j === x && !T, [I, L] = l(!1), R = j ?? S, z = () => O ? L(!0) : R?.(), B = S ?? (j && !F ? z : void 0), V = () => {
+	let { t: P } = p("uiKit"), F = j === x && !T && !E, [I, L] = l(!1), R = j ?? S, z = () => O ? L(!0) : R?.(), B = S ?? (j && !F ? z : void 0), V = () => {
 		L(!1), R?.();
 	};
 	return /* @__PURE__ */ f(n, {

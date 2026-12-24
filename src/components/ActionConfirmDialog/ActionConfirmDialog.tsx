@@ -11,7 +11,7 @@ interface Props extends PropsWithChildren {
     subTitle: string;
     onCancel(): void;
     onConfirm(): void;
-    /** Adds a Close button; not used when there is `cancelButtonText` */
+    /** Closes the window: by Escape, and by a Close button when there is no `cancelButtonText` */
     onClose?(): void;
     icon?: ReactNode;
     title: string | ReactNode;

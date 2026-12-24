@@ -41,7 +41,7 @@ export const BaseModal: React.FC<BaseModalProps> = ({
     ...windowProps
 }) => {
     const { t } = useTranslation('uiKit');
-    const isClosedByPrimary = onClose === onPrimaryAction && !disabledPrimaryButton;
+    const isClosedByPrimary = onClose === onPrimaryAction && !disabledPrimaryButton && !isLoading;
     const [isAskingToLeave, setIsAskingToLeave] = useState(false);
 
     const dismiss = onClose ?? onSecondaryAction;
