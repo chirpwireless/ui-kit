@@ -101,7 +101,7 @@ export const CustomPaper = React.memo<CustomPaperProps & React.ComponentProps<ty
                         <Typography variant="h6" sx={{ mb: 1 }}>
                             {deleteTitle.replace('{{name}}', deleteConfirmTag.name)}
                         </Typography>
-                        <Typography variant="body2" color="neutral.grey4" sx={{ mb: 3 }}>
+                        <Typography variant="body2" sx={{ mb: 3, color: 'neutral.grey5' }}>
                             {deleteSubtitle}
                         </Typography>
                         <Stack direction="row" spacing={2}>
@@ -121,7 +121,7 @@ export const CustomPaper = React.memo<CustomPaperProps & React.ComponentProps<ty
                         <Typography variant="h6" sx={{ mb: 1 }}>
                             {editTitle.replace('{{name}}', editConfirmTag.name)}
                         </Typography>
-                        <Typography variant="body2" color="neutral.grey4" sx={{ mb: 3 }}>
+                        <Typography variant="body2" sx={{ mb: 3, color: 'neutral.grey5' }}>
                             {editSubtitle}
                         </Typography>
                         <Stack direction="row" spacing={2}>
@@ -284,7 +284,7 @@ export const CustomPaper = React.memo<CustomPaperProps & React.ComponentProps<ty
                                     }}
                                 >
                                     <Checkbox checked={false} disabled />
-                                    <Typography variant="body2" color="neutral.grey4">
+                                    <Typography variant="body2" sx={{ color: 'neutral.grey5' }}>
                                         {addNewTagPlaceholder}
                                     </Typography>
                                 </Box>

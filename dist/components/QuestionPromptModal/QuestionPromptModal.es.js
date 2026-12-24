@@ -22,7 +22,7 @@ var g = ({ isOpen: g, title: _, subTitle: v, icon: y, confirmText: b, cancelText
 				sx: { gap: 3 },
 				children: [/* @__PURE__ */ p(f, {
 					variant: "caption",
-					color: "neutral.grey4",
+					sx: { color: "neutral.grey5" },
 					children: v
 				}), /* @__PURE__ */ p(f, {
 					variant: "h4",
@@ -45,7 +45,6 @@ var g = ({ isOpen: g, title: _, subTitle: v, icon: y, confirmText: b, cancelText
 				}),
 				label: /* @__PURE__ */ m(i, { children: [/* @__PURE__ */ m(f, {
 					component: "span",
-					color: "primaryColors.accent",
 					children: [D("Yes"), ", "]
 				}), b] })
 			}) }), /* @__PURE__ */ p(u, { children: /* @__PURE__ */ p(l, {
@@ -60,7 +59,6 @@ var g = ({ isOpen: g, title: _, subTitle: v, icon: y, confirmText: b, cancelText
 				}),
 				label: /* @__PURE__ */ m(i, { children: [/* @__PURE__ */ m(f, {
 					component: "span",
-					color: "primaryColors.accent",
 					children: [D("No"), ", "]
 				}), x] })
 			}) })] }),

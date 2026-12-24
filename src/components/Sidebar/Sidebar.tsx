@@ -89,7 +89,7 @@ export const Sidebar = ({
                         logoCollapsed={logoCollapsed}
                         logoHref={logoHref}
                     />
-                    <Divider sx={{ width: '100%', borderColor: 'borders.primary', mb: 2 }} />
+                    <Divider sx={{ width: '100%', borderColor: 'borders.primary', mb: 4 }} />
                 </>
             ) : (
                 topSlot
@@ -103,7 +103,6 @@ export const Sidebar = ({
                             key={group[0]?.id ?? group[0]?.name ?? `routes-group-${index}`}
                             sx={{
                                 width: '100%',
-                                gap: 1,
                                 mt: isLastGroup ? 'auto' : 0,
                             }}
                         >
@@ -127,7 +126,7 @@ export const Sidebar = ({
                     );
                 })}
             </S.List>
-            {footerSlot ? <S.Footer>{footerSlot}</S.Footer> : null}
+            {footerSlot ? <S.Footer isCollapsed={isCollapsed}>{footerSlot}</S.Footer> : null}
         </S.SidebarDrawer>
     );
 };

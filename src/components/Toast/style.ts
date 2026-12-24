@@ -1,34 +1,88 @@
-import { styled, IconButton, Stack, Typography } from '@mui/material';
+import { styled, IconButton, Stack, Typography, type Theme } from '@mui/material';
 
 import { chirpPalette } from '../../theme/palette';
+import { Button } from '../Button';
 
-export const Root = styled(Stack)(({ theme }) => ({
-    gap: theme.spacing(3),
-    color: chirpPalette(theme).neutral.primary,
-    padding: theme.spacing(3),
-    width: '100%',
-}));
+import type { ToastStatus } from './Toast';
+
+// The same in both modes: white reads at 1.9:1 on amber and 2.4:1 on green
+const tone = (theme: Theme, status: ToastStatus) => {
+    const { alerts, neutral } = chirpPalette(theme);
+
+    return status === 'error'
+        ? { backgroundColor: alerts.alertFill, color: neutral.white }
+        : { backgroundColor: alerts[status], color: neutral.black };
+};
+
+export const Root = styled(Stack, { shouldForwardProp: (prop) => prop !== 'status' })<{ status: ToastStatus }>(
+    ({ theme, status }) => ({
+        ...tone(theme, status),
+        flexDirection: 'row',
+        gap: '8px',
+        padding: '16px',
+        width: '100%',
+        boxSizing: 'border-box',
+    }),
+);
 
 export const IconWrap = styled('span')({
-    minWidth: 32,
     display: 'flex',
+    flexShrink: 0,
 });
 
-export const Title = styled(Typography)(({ theme }) => ({
-    color: chirpPalette(theme).neutral.primary,
-    lineHeight: 1.2,
-    textTransform: 'capitalize',
-}));
+export const Content = styled(Stack)({
+    flex: 1,
+    minWidth: 0,
+    gap: '4px',
+    alignItems: 'flex-start',
+});
 
-export const Text = styled(Typography)(({ theme }) => ({
-    color: chirpPalette(theme).neutral.primary,
-    lineHeight: 1.15,
-}));
+export const Title = styled(Typography)({
+    color: 'inherit',
 
-export const CloseButton = styled(IconButton)(({ theme }) => ({
-    width: 24,
-    height: 24,
-    padding: 2,
-    color: chirpPalette(theme).neutral.primary,
-    marginLeft: 'auto',
-}));
+    '&::first-letter': {
+        textTransform: 'uppercase',
+    },
+});
+
+export const Text = styled(Typography)({
+    color: 'inherit',
+    maxWidth: '100%',
+    overflowWrap: 'anywhere',
+}) as typeof Typography;
+
+export const ActionButton = styled(Button)(({ theme }) => {
+    const { neutral } = chirpPalette(theme);
+    const colors = { color: neutral.black, borderColor: 'transparent' };
+
+    return {
+        '&&': {
+            ...colors,
+            marginTop: '4px',
+            background: neutral.white,
+        },
+        '&&:hover, &&:active': {
+            ...colors,
+            background: `color-mix(in srgb, ${neutral.white} 90%, ${neutral.black})`,
+        },
+        '&&:focus-visible': {
+            outlineColor: 'currentColor',
+        },
+    };
+});
+
+export const CloseButton = styled(IconButton)({
+    width: '24px',
+    height: '24px',
+    padding: 0,
+    flexShrink: 0,
+    borderRadius: '4px',
+    color: 'inherit',
+
+    '&:hover': {
+        backgroundColor: 'transparent',
+    },
+    '&:focus-visible': {
+        outline: '2px solid currentColor',
+    },
+});

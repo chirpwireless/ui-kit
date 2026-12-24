@@ -1,10 +1,8 @@
-import { Box, useTheme } from '@mui/material';
 import { FC, ReactNode, SVGProps } from 'react';
 import { useTranslation } from 'react-i18next';
 import { toast } from 'react-toastify';
 
-import { CloseIcon, ErrorSolidIcon, SuccessSolidIcon, WarningSolidIcon } from '../../icons';
-import { chirpPalette } from '../../theme/palette';
+import { CheckCircleOutlinedIcon, CloseIcon, WarningTriangleIcon } from '../../icons';
 
 import * as S from './style';
 
@@ -14,47 +12,46 @@ type Props = {
     id: string;
     status: ToastStatus;
     message: ReactNode;
+    /** One button under the text. The toast closes after it. */
+    action?: { label: string; onClick: () => void };
 };
 
 const toastStatusToIconMap: Record<ToastStatus, FC<SVGProps<SVGSVGElement>>> = {
-    error: ErrorSolidIcon,
-    warning: WarningSolidIcon,
-    success: SuccessSolidIcon,
+    error: WarningTriangleIcon,
+    warning: WarningTriangleIcon,
+    success: CheckCircleOutlinedIcon,
 };
 
-export const Toast: FC<Props> = ({ id, status, message }) => {
-    const theme = useTheme();
+export const Toast: FC<Props> = ({ id, status, message, action }) => {
     const { t } = useTranslation('uiKit');
 
     const Icon = toastStatusToIconMap[status];
-    const bgColor = status === 'error' ? 'alert' : status;
 
     const handleCloseClick = () => toast.dismiss(id);
 
+    const handleActionClick = () => {
+        action?.onClick();
+        toast.dismiss(id);
+    };
+
     return (
-        <S.Root
-            direction="row"
-            sx={{
-                gap: 2,
-                backgroundColor: chirpPalette(theme).alerts[bgColor],
-            }}
-        >
+        <S.Root status={status}>
             <S.IconWrap>
-                <Icon />
+                <Icon width={32} height={32} aria-hidden />
             </S.IconWrap>
-            <Box>
-                <S.Title
-                    variant="h4"
-                    sx={{
-                        mb: 0.5,
-                    }}
-                >
-                    {t(status)}
-                </S.Title>
-                <S.Text variant="body2">{message}</S.Text>
-            </Box>
-            <S.CloseButton onClick={handleCloseClick} size="small">
-                <CloseIcon />
+            <S.Content>
+                <S.Title variant="subtitle1">{t(status)}</S.Title>
+                <S.Text variant="body1" component="div">
+                    {message}
+                </S.Text>
+                {action ? (
+                    <S.ActionButton size="small" variant="tertiary" onClick={handleActionClick}>
+                        {action.label}
+                    </S.ActionButton>
+                ) : null}
+            </S.Content>
+            <S.CloseButton onClick={handleCloseClick} aria-label={t('Close')} disableRipple>
+                <CloseIcon aria-hidden />
             </S.CloseButton>
         </S.Root>
     );

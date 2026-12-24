@@ -19,8 +19,8 @@ var i = r(n, { shouldForwardProp: (e) => e !== "isOpen" && e !== "isSidebarColla
 		padding: 0
 	},
 	[n.breakpoints.up("lg")]: {
-		marginLeft: i ? 36 : 69,
-		width: `calc(100% - ${i ? 36 : 69}px)`
+		marginLeft: i ? 44 : 69,
+		width: `calc(100% - ${i ? 44 : 69}px)`
 	},
 	[n.breakpoints.down("md")]: {
 		overflow: r ? "hidden" : "auto",
@@ -28,8 +28,8 @@ var i = r(n, { shouldForwardProp: (e) => e !== "isOpen" && e !== "isSidebarColla
 	},
 	[n.breakpoints.down("lg")]: { flexDirection: "column" },
 	...r && { [n.breakpoints.up("md")]: {
-		marginLeft: i ? 36 : 250,
-		width: `calc(100% - ${i ? 36 : 250}px)`,
+		marginLeft: i ? 44 : 250,
+		width: `calc(100% - ${i ? 44 : 250}px)`,
 		transition: n.transitions.create(["width", "margin"], {
 			easing: n.transitions.easing.sharp,
 			duration: n.transitions.duration.enteringScreen

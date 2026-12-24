@@ -1,11 +1,9 @@
 import { useMemo, useState } from 'react';
 import type { MouseEvent } from 'react';
 
-import { Avatar as MuiAvatar, Box, ClickAwayListener, Divider, Stack, Typography, useTheme } from '@mui/material';
+import { Avatar as MuiAvatar, Box, ClickAwayListener, Divider, Stack, Typography } from '@mui/material';
 
 import { Checkmark, DropdownIcon, LogoutIcon } from '../../icons';
-import { CurrentTheme } from '../../styles/constants';
-import { chirpPalette } from '../../theme/palette';
 import { Avatar } from '../../ui/Avatar';
 import * as S from './styles';
 import type { UserMenuProps } from './types';
@@ -28,7 +26,6 @@ export const UserMenu = ({
     onLogout,
     logoutLabel = 'Log out',
 }: UserMenuProps) => {
-    const theme = useTheme();
     const [anchor, setAnchor] = useState<HTMLElement | null>(null);
 
     const visibleMenuItems = useMemo(() => menuItems.filter((item) => !item.hidden), [menuItems]);
@@ -68,7 +65,7 @@ export const UserMenu = ({
         <>
             {bannerSlot}
             <ClickAwayListener onClickAway={handleClickAway}>
-                <Box>
+                <S.Root>
                     {!isMobile ? (
                         <S.AvatarContainer>
                             {isCollapsed ? (
@@ -84,50 +81,33 @@ export const UserMenu = ({
                                         avatar={user.avatar}
                                         userName={user.name}
                                         loader={avatarLoader}
-                                        sx={{ width: 32, height: 32 }}
+                                        sx={S.avatarSx(32)}
                                     />
                                 </Stack>
                             ) : (
                                 <>
                                     <S.UserMenuWrap onClick={handleMenuClick}>
                                         <S.IconButton>
-                                            <Avatar avatar={user.avatar} userName={user.name} loader={avatarLoader} />
+                                            <Avatar
+                                                avatar={user.avatar}
+                                                userName={user.name}
+                                                loader={avatarLoader}
+                                                sx={S.avatarSx(32)}
+                                            />
                                         </S.IconButton>
                                         <Stack
                                             direction="column"
                                             sx={{
                                                 alignItems: 'flex-start',
                                                 justifyContent: 'center',
+                                                gap: '4px',
                                                 width: '44px',
                                                 flexGrow: 1,
                                                 overflow: 'hidden',
                                             }}
                                         >
-                                            <Typography
-                                                color="currentColor"
-                                                sx={{
-                                                    maxWidth: '100%',
-                                                    overflow: 'hidden',
-                                                    textOverflow: 'ellipsis',
-                                                    whiteSpace: 'nowrap',
-                                                }}
-                                            >
-                                                {user.name}
-                                            </Typography>
-                                            {user.subtitle ? (
-                                                <Typography
-                                                    variant="caption"
-                                                    color="neutral.grey4"
-                                                    sx={{
-                                                        overflow: 'hidden',
-                                                        textOverflow: 'ellipsis',
-                                                        whiteSpace: 'nowrap',
-                                                        maxWidth: '100%',
-                                                    }}
-                                                >
-                                                    {user.subtitle}
-                                                </Typography>
-                                            ) : null}
+                                            <S.Name>{user.name}</S.Name>
+                                            {user.subtitle ? <S.Subtitle>{user.subtitle}</S.Subtitle> : null}
                                         </Stack>
                                     </S.UserMenuWrap>
 
@@ -141,18 +121,23 @@ export const UserMenu = ({
                         </S.AvatarContainer>
                     ) : (
                         <S.AvatarContainer>
-                            <S.IconButton onClick={handleMenuClick}>
+                            <S.IconButton className="person" onClick={handleMenuClick}>
                                 <Stack
                                     direction="row"
                                     sx={{
                                         gap: '8px',
                                         alignItems: 'center',
                                         cursor: 'pointer',
+                                        minWidth: 0,
                                     }}
                                 >
-                                    <Avatar avatar={user.avatar} userName={user.name} loader={avatarLoader} />
+                                    <Avatar
+                                        avatar={user.avatar}
+                                        userName={user.name}
+                                        loader={avatarLoader}
+                                        sx={S.avatarSx(40)}
+                                    />
                                     <Typography
-                                        color="neutral.primary"
                                         sx={{
                                             fontSize: '16px',
                                             lineHeight: '16px',
@@ -162,11 +147,7 @@ export const UserMenu = ({
                                     </Typography>
                                 </Stack>
                             </S.IconButton>
-                            {user.subtitle ? (
-                                <Typography variant="caption" color="neutral.grey4">
-                                    {user.subtitle}
-                                </Typography>
-                            ) : null}
+                            {user.subtitle ? <S.Subtitle>{user.subtitle}</S.Subtitle> : null}
                         </S.AvatarContainer>
                     )}
 
@@ -178,7 +159,7 @@ export const UserMenu = ({
                             anchorOrigin={{ vertical: 'bottom', horizontal: 'left' }}
                             transformOrigin={{ vertical: 'top', horizontal: 'left' }}
                         >
-                            <S.MenuItem>
+                            <S.MenuHeader hasAvatar>
                                 <Stack
                                     direction="row"
                                     sx={{
@@ -188,10 +169,7 @@ export const UserMenu = ({
                                     }}
                                 >
                                     {/* The email widens the menu up to its max width, so the header takes the whole row */}
-                                    <S.IconButton
-                                        onClick={handleMenuClick}
-                                        sx={{ maxWidth: 'none', flex: 1, minWidth: 0 }}
-                                    >
+                                    <S.IconButton onClick={handleMenuClick} sx={{ flex: 1, minWidth: 0 }}>
                                         <Stack
                                             direction="row"
                                             sx={{
@@ -202,34 +180,15 @@ export const UserMenu = ({
                                             }}
                                         >
                                             <Avatar
-                                                sx={{ width: 40, height: 40, flexShrink: 0 }}
+                                                sx={S.avatarSx(40)}
                                                 avatar={user.avatar}
                                                 userName={user.name}
                                                 loader={avatarLoader}
                                             />
                                             <Stack direction="column" sx={{ minWidth: 0, gap: '4px' }}>
-                                                <Typography
-                                                    color="neutral.primary"
-                                                    sx={{
-                                                        fontSize: '16px',
-                                                        lineHeight: '16px',
-                                                    }}
-                                                >
-                                                    {user.name}
-                                                </Typography>
+                                                <S.Name>{user.name}</S.Name>
                                                 {user.email ? (
-                                                    <Typography
-                                                        variant="caption"
-                                                        color="neutral.grey4"
-                                                        title={user.email}
-                                                        sx={{
-                                                            overflow: 'hidden',
-                                                            textOverflow: 'ellipsis',
-                                                            whiteSpace: 'nowrap',
-                                                        }}
-                                                    >
-                                                        {user.email}
-                                                    </Typography>
+                                                    <S.Subtitle title={user.email}>{user.email}</S.Subtitle>
                                                 ) : null}
                                             </Stack>
                                         </Stack>
@@ -246,7 +205,7 @@ export const UserMenu = ({
                                         <DropdownIcon />
                                     </Stack>
                                 </Stack>
-                            </S.MenuItem>
+                            </S.MenuHeader>
 
                             {visibleMenuItems.map((item) => (
                                 <S.MenuItem key={item.id} onClick={() => handleMenuItemClick(item.onClick)}>
@@ -269,7 +228,7 @@ export const UserMenu = ({
                                                 {item.icon}
                                             </Stack>
                                         ) : null}
-                                        <Typography variant="body1">{item.label}</Typography>
+                                        <S.ItemText>{item.label}</S.ItemText>
                                     </Stack>
                                 </S.MenuItem>
                             ))}
@@ -278,26 +237,17 @@ export const UserMenu = ({
                             {organizations && organizations.length > 0
                                 ? [
                                       <Divider key="org-divider" />,
-                                      <S.MenuItem
-                                          key="org-label"
-                                          color="neutral.grey4"
-                                          sx={{
-                                              cursor: 'default',
-                                              '&:hover': {
-                                                  backgroundColor:
-                                                      theme.palette.mode === CurrentTheme.Dark
-                                                          ? chirpPalette(theme).neutral.grey1
-                                                          : chirpPalette(theme).neutral.white,
-                                              },
-                                          }}
-                                      >
-                                          {organizationsLabel}
-                                      </S.MenuItem>,
+                                      <S.MenuLabel key="org-label">{organizationsLabel}</S.MenuLabel>,
                                       ...organizations.map((org) => {
                                           const isCurrent = currentOrganizationId === org.id;
 
                                           return (
-                                              <S.MenuItem key={org.id} onClick={() => handleSelectOrganization(org.id)}>
+                                              <S.MenuItem
+                                                  key={org.id}
+                                                  isCurrent={isCurrent}
+                                                  hasAvatar
+                                                  onClick={() => handleSelectOrganization(org.id)}
+                                              >
                                                   <Stack
                                                       direction="row"
                                                       sx={{
@@ -315,11 +265,10 @@ export const UserMenu = ({
                                                               flexGrow: 1,
                                                           }}
                                                       >
-                                                          <MuiAvatar sx={{ width: 24, height: 24, flexShrink: 0 }}>
+                                                          <MuiAvatar sx={S.avatarSx(24)}>
                                                               {org.name?.[0] ?? ''}
                                                           </MuiAvatar>
-                                                          <Typography
-                                                              variant="body1"
+                                                          <S.ItemText
                                                               title={org.name}
                                                               sx={{
                                                                   minWidth: 0,
@@ -330,7 +279,7 @@ export const UserMenu = ({
                                                               }}
                                                           >
                                                               {org.name}
-                                                          </Typography>
+                                                          </S.ItemText>
                                                           {org.badge ? (
                                                               <Box sx={{ flexShrink: 0, display: 'flex' }}>
                                                                   {org.badge}
@@ -339,8 +288,8 @@ export const UserMenu = ({
                                                       </Stack>
                                                       {isCurrent ? (
                                                           <Stack
-                                                              color="primaryColors.accent"
                                                               sx={{
+                                                                  color: 'primaryColors.accent',
                                                                   width: 24,
                                                                   height: 24,
                                                                   alignItems: 'center',
@@ -376,12 +325,12 @@ export const UserMenu = ({
                                     >
                                         <LogoutIcon />
                                     </Stack>
-                                    <Typography variant="body1">{logoutLabel}</Typography>
+                                    <S.ItemText>{logoutLabel}</S.ItemText>
                                 </Stack>
                             </S.MenuItem>
                         </S.Menu>
                     ) : null}
-                </Box>
+                </S.Root>
             </ClickAwayListener>
         </>
     );

@@ -21,6 +21,7 @@ const externalLinkProps = {
 export const DefaultLink = ({
     href,
     isExternal,
+    isActive,
     disabled,
     isSidebarCollapsed,
     onClick,
@@ -36,6 +37,7 @@ export const DefaultLink = ({
         disabled={disabled}
         isSidebarCollapsed={isSidebarCollapsed}
         className={className}
+        aria-current={isActive ? 'page' : undefined}
         {...(isExternal ? externalLinkProps : {})}
     >
         {children}

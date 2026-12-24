@@ -37,7 +37,6 @@ export const MobilePageHeader: FC<MobilePageHeaderProps> = ({ children, text, su
                 }}
             >
                 <Typography
-                    color="neutral.primary"
                     variant="h3"
                     sx={{
                         lineHeight: '28px',
@@ -47,7 +46,7 @@ export const MobilePageHeader: FC<MobilePageHeaderProps> = ({ children, text, su
                     {text}
                 </Typography>
                 {subText ? (
-                    <Typography color="neutral.grey4" variant="body2">
+                    <Typography variant="body2" sx={{ color: 'neutral.grey5' }}>
                         {subText}
                     </Typography>
                 ) : null}

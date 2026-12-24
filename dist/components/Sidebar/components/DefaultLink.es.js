@@ -4,14 +4,15 @@ import { jsx as t } from "react/jsx-runtime";
 var n = {
 	target: "_blank",
 	rel: "noopener noreferrer"
-}, r = ({ href: r, isExternal: i, disabled: a, isSidebarCollapsed: o, onClick: s, children: c, className: l }) => /* @__PURE__ */ t(e, {
+}, r = ({ href: r, isExternal: i, isActive: a, disabled: o, isSidebarCollapsed: s, onClick: c, children: l, className: u }) => /* @__PURE__ */ t(e, {
 	component: "a",
-	href: a ? "#" : r,
-	onClick: s,
-	disabled: a,
-	isSidebarCollapsed: o,
-	className: l,
+	href: o ? "#" : r,
+	onClick: c,
+	disabled: o,
+	isSidebarCollapsed: s,
+	className: u,
+	"aria-current": a ? "page" : void 0,
 	...i ? n : {},
-	children: c
+	children: l
 });
 export { r as DefaultLink };

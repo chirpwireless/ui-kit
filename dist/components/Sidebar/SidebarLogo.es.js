@@ -8,13 +8,17 @@ var c = ({ isSidebarCollapsed: c, isSidebarHovered: l, onToggle: u, logo: d, log
 	sx: {
 		width: "100%",
 		justifyContent: c ? "center" : "space-between",
-		alignItems: "start",
-		gap: 0
+		alignItems: "center",
+		gap: 0,
+		mb: 4
 	},
-	children: [c ? l ? null : /* @__PURE__ */ o(t, { children: f ?? d }) : /* @__PURE__ */ o(e, { children: /* @__PURE__ */ o(n, { children: d }) }), l ? /* @__PURE__ */ o(r, { children: /* @__PURE__ */ o(i, {
-		isSidebarHovered: l,
-		isSidebarCollapsed: c,
-		onToggle: u
-	}) }) : null]
+	children: [c ? l ? null : /* @__PURE__ */ o(t, { children: f ?? d }) : /* @__PURE__ */ o(e, { children: /* @__PURE__ */ o(n, { children: d }) }), l ? /* @__PURE__ */ o(r, {
+		isCollapsed: c,
+		children: /* @__PURE__ */ o(i, {
+			isSidebarHovered: l,
+			isSidebarCollapsed: c,
+			onToggle: u
+		})
+	}) : null]
 });
 export { c as SidebarLogo };

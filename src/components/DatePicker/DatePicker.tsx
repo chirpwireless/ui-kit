@@ -7,10 +7,10 @@ import { Calendar as CalendarBase } from 'react-date-range';
 import 'react-date-range/dist/styles.css';
 import { useTranslation } from 'react-i18next';
 
-import { CurrentTheme } from '../../styles/constants';
 import { chirpPalette } from '../../theme/palette';
 import { InputLabel } from '../Select';
 import { RangePickerWrapper } from '../RangePicker';
+import { calendarPanel } from '../RangePicker/calendar';
 
 import * as S from './style';
 
@@ -76,7 +76,7 @@ export const DatePicker = ({ label, value, onChange, minDate }: Props) => {
                 >
                     {displayValue}
                 </Typography>
-                <CalendarTodayIcon sx={{ fontSize: 16, color: palette.neutral.grey4 }} />
+                <CalendarTodayIcon sx={{ fontSize: 16, color: palette.neutral.grey5 }} />
             </S.Trigger>
 
             <Popover
@@ -87,16 +87,7 @@ export const DatePicker = ({ label, value, onChange, minDate }: Props) => {
                 transformOrigin={{ vertical: 'top', horizontal: 'left' }}
                 slotProps={{
                     paper: {
-                        sx: {
-                            mt: '4px',
-                            backgroundColor:
-                                theme.palette.mode === CurrentTheme.Dark
-                                    ? palette.neutral.grey1
-                                    : palette.neutral.white,
-                            border: `1px solid ${palette.borders.primary}`,
-                            borderRadius: '12px',
-                            boxShadow: `0 8px 32px ${palette.shadow ?? 'rgba(0,0,0,0.14)'}`,
-                        },
+                        sx: { ...calendarPanel(theme), mt: '4px' },
                     },
                 }}
             >

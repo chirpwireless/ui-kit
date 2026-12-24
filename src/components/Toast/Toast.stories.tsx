@@ -32,3 +32,18 @@ export const Default: Story = {
         </Box>
     ),
 };
+
+export const Statuses: Story = {
+    render: () => (
+        <Box sx={{ width: '380px', display: 'grid', gap: '16px', '& > *': { borderRadius: '8px' } }}>
+            <Toast
+                id="success"
+                status="success"
+                message="Alarm acknowledged"
+                action={{ label: 'Undo', onClick: () => {} }}
+            />
+            <Toast id="warning" status="warning" message="You are close to the device limit of your plan" />
+            <Toast id="error" status="error" message="The report wasn't saved. Try again." />
+        </Box>
+    ),
+};
