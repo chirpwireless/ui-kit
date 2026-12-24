@@ -187,9 +187,7 @@ export const RoutesList: FC<RoutesListProps> = ({
                                                     }}
                                                 >
                                                     {child.icon && <Stack sx={ICON_WRAPPER_SX}>{child.icon}</Stack>}
-                                                    {!isSidebarCollapsed && (
-                                                        <S.LinkText variant="body1">{child.name}</S.LinkText>
-                                                    )}
+                                                    <S.LinkText variant="body1">{child.name}</S.LinkText>
                                                 </Stack>
                                             </LinkComponent>
                                         </S.SidebarItemBox>
@@ -220,15 +218,13 @@ export const RoutesList: FC<RoutesListProps> = ({
                                                 <S.DropdownIconWrapper isOpen={Boolean(menuParentIsOpen[child.name])}>
                                                     <DropdownIcon />
                                                 </S.DropdownIconWrapper>
-                                                {!isSidebarCollapsed && (
-                                                    <S.LinkText
-                                                        variant="body1"
-                                                        sx={{ marginLeft: 0 }}
-                                                        title={child.name}
-                                                    >
-                                                        {child.name}
-                                                    </S.LinkText>
-                                                )}
+                                                <S.LinkText
+                                                    variant="body1"
+                                                    sx={{ marginInlineStart: 0 }}
+                                                    title={child.name}
+                                                >
+                                                    {child.name}
+                                                </S.LinkText>
                                             </Stack>
                                         </S.MenuParentItem>
                                     </S.SidebarItemBox>
@@ -260,7 +256,7 @@ export const RoutesList: FC<RoutesListProps> = ({
                                                         direction="row"
                                                         sx={{
                                                             alignItems: 'center',
-                                                            paddingLeft: '22px',
+                                                            paddingInlineStart: '22px',
                                                             overflow: 'hidden',
                                                             minWidth: 0,
                                                         }}
@@ -268,11 +264,9 @@ export const RoutesList: FC<RoutesListProps> = ({
                                                         {grandChild.icon && (
                                                             <Stack sx={ICON_WRAPPER_SX}>{grandChild.icon}</Stack>
                                                         )}
-                                                        {!isSidebarCollapsed && (
-                                                            <S.LinkText variant="body1" title={grandChild.name}>
-                                                                {grandChild.name}
-                                                            </S.LinkText>
-                                                        )}
+                                                        <S.LinkText variant="body1" title={grandChild.name}>
+                                                            {grandChild.name}
+                                                        </S.LinkText>
                                                     </Stack>
                                                 </LinkComponent>
                                             </S.SidebarItemBox>

@@ -111,7 +111,7 @@ var h = 20, g = 36, _ = 5, v = {
 							children: [r.icon && /* @__PURE__ */ p(u, {
 								sx: v,
 								children: r.icon
-							}), !S && /* @__PURE__ */ p(t, {
+							}), /* @__PURE__ */ p(t, {
 								variant: "body1",
 								children: r.name
 							})]
@@ -132,9 +132,9 @@ var h = 20, g = 36, _ = 5, v = {
 						children: [/* @__PURE__ */ p(e, {
 							isOpen: !!C[r.name],
 							children: /* @__PURE__ */ p(o, {})
-						}), !S && /* @__PURE__ */ p(t, {
+						}), /* @__PURE__ */ p(t, {
 							variant: "body1",
-							sx: { marginLeft: 0 },
+							sx: { marginInlineStart: 0 },
 							title: r.name,
 							children: r.name
 						})]
@@ -157,14 +157,14 @@ var h = 20, g = 36, _ = 5, v = {
 								direction: "row",
 								sx: {
 									alignItems: "center",
-									paddingLeft: "22px",
+									paddingInlineStart: "22px",
 									overflow: "hidden",
 									minWidth: 0
 								},
 								children: [e.icon && /* @__PURE__ */ p(u, {
 									sx: v,
 									children: e.icon
-								}), !S && /* @__PURE__ */ p(t, {
+								}), /* @__PURE__ */ p(t, {
 									variant: "body1",
 									title: e.name,
 									children: e.name

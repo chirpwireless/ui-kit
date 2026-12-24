@@ -65,7 +65,7 @@ export const UserMenu = ({
         <>
             {bannerSlot}
             <ClickAwayListener onClickAway={handleClickAway}>
-                <Box>
+                <S.Root>
                     {!isMobile ? (
                         <S.AvatarContainer>
                             {isCollapsed ? (
@@ -121,13 +121,14 @@ export const UserMenu = ({
                         </S.AvatarContainer>
                     ) : (
                         <S.AvatarContainer>
-                            <S.IconButton onClick={handleMenuClick}>
+                            <S.IconButton className="person" onClick={handleMenuClick}>
                                 <Stack
                                     direction="row"
                                     sx={{
                                         gap: '8px',
                                         alignItems: 'center',
                                         cursor: 'pointer',
+                                        minWidth: 0,
                                     }}
                                 >
                                     <Avatar
@@ -168,10 +169,7 @@ export const UserMenu = ({
                                     }}
                                 >
                                     {/* The email widens the menu up to its max width, so the header takes the whole row */}
-                                    <S.IconButton
-                                        onClick={handleMenuClick}
-                                        sx={{ maxWidth: 'none', flex: 1, minWidth: 0 }}
-                                    >
+                                    <S.IconButton onClick={handleMenuClick} sx={{ flex: 1, minWidth: 0 }}>
                                         <Stack
                                             direction="row"
                                             sx={{
@@ -332,7 +330,7 @@ export const UserMenu = ({
                             </S.MenuItem>
                         </S.Menu>
                     ) : null}
-                </Box>
+                </S.Root>
             </ClickAwayListener>
         </>
     );

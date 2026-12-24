@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
 
 import { DashboardIcon, Settings, UserIcon } from '../../icons';
+import { UserMenu } from '../UserMenu';
 import { Sidebar } from './Sidebar';
 import type { SidebarItem } from './types';
 
@@ -17,8 +18,9 @@ const sampleGroups: SidebarItem[][] = [
             icon: <Settings />,
             match: /\/settings/,
             children: [
-                { name: 'Profile', href: '/settings/profile', match: /\/settings\/profile/ },
+                { name: 'Profile', href: '/settings/profile', match: /\/settings\/profile/, hasDivider: true },
                 { name: 'API Keys', href: '/settings/api-keys', match: /\/settings\/api-keys/ },
+                { name: 'Team', children: [{ name: 'Roles', href: '/settings/roles', match: /\/settings\/roles/ }] },
             ],
         },
     ],
@@ -49,6 +51,13 @@ const Demo = ({ initialCollapsed = false }: { initialCollapsed?: boolean }) => {
                 activePathname="/overview"
                 logo={<strong>UI-Kit</strong>}
                 logoCollapsed={<strong>UK</strong>}
+                footerSlot={
+                    <UserMenu
+                        user={{ name: 'Alex', subtitle: 'Acme Inc.' }}
+                        isCollapsed={isCollapsed}
+                        onLogout={() => {}}
+                    />
+                }
             />
         </div>
     );

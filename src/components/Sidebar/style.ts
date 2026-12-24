@@ -205,7 +205,7 @@ export const ListChildItem = styled(MuiListItem, {
     padding: 0,
 
     '&& > *': {
-        paddingLeft: noPadding ? 0 : 8,
+        paddingInlineStart: noPadding ? 0 : 8,
     },
 }));
 
@@ -258,7 +258,7 @@ export const DropdownIconWrapper = styled(Box, {
 
 export const LinkText = styled(Typography)(({ theme }) => ({
     ...theme.typography.paragraphSecondary,
-    marginLeft: 8,
+    marginInlineStart: 8,
     textDecoration: 'none',
     whiteSpace: 'nowrap',
     overflow: 'hidden',

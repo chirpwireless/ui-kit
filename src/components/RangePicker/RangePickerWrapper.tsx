@@ -1,4 +1,4 @@
-import { styled, Stack } from '@mui/material';
+import { alpha, styled, Stack } from '@mui/material';
 import 'react-date-range/dist/styles.css';
 
 import { CurrentTheme } from '../../styles/constants';
@@ -17,7 +17,7 @@ const DASH = 12;
 export const RangePickerWrapper = styled(Stack)(({ theme }) => {
     const { neutral, borders, primaryColors } = chirpPalette(theme);
     const { caption, body1 } = theme.typography;
-    const { accent, accentLight, accentLightHover } = primaryColors;
+    const { accent, accentLight } = primaryColors;
     const cell = calendarCell(theme);
     const ring = focusRing(theme);
     const fill = { position: 'absolute', inset: 0, borderRadius: '3px' } as const;
@@ -146,7 +146,8 @@ export const RangePickerWrapper = styled(Stack)(({ theme }) => {
             '&:focus-visible': ring,
         },
         '.rdrNextPrevButton:hover': {
-            background: accentLightHover,
+            // A step darker than `accentLight`, taken from the accent: partner themes recolour only that one
+            background: alpha(accent, 0.2),
         },
         '.rdrPprevButton::after': {
             mask: chevronMask('left'),

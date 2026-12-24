@@ -2,14 +2,14 @@ import { CurrentTheme as e } from "../../styles/constants.es.js";
 import { chirpPalette as t } from "../../theme/palette.es.js";
 import { IconButton as n, Menu as r, MenuItem as i, Stack as a, Typography as o, styled as s } from "@mui/material";
 // src/components/UserMenu/styles.ts
-var c = 340, l = s(a)(({ theme: e }) => ({
+var c = 340, l = s("div")(({ theme: e }) => ({ [e.breakpoints.up("lg")]: { "* + &": { marginTop: 24 } } })), u = s(a)(({ theme: e }) => ({
 	flexDirection: "row",
 	alignItems: "center",
 	justifyContent: "space-between",
 	padding: 0,
 	gap: 8,
 	[e.breakpoints.down("lg")]: { marginTop: 24 }
-})), u = (e) => ({
+})), d = (e) => ({
 	typography: "caption",
 	width: e,
 	height: e,
@@ -18,20 +18,20 @@ var c = 340, l = s(a)(({ theme: e }) => ({
 	backgroundColor: "transparent",
 	border: "1px solid",
 	borderColor: "borders.secondary"
-}), d = {
+}), f = {
 	maxWidth: "100%",
 	overflow: "hidden",
 	textOverflow: "ellipsis",
 	whiteSpace: "nowrap"
-}, f = s(o)(({ theme: e }) => ({
+}, p = s(o)(({ theme: e }) => ({
 	...e.typography.caption,
-	...d,
+	...f,
 	color: t(e).neutral.primary
-})), p = s(o)(({ theme: e }) => ({
+})), m = s(o)(({ theme: e }) => ({
 	...e.typography.overline,
-	...d,
+	...f,
 	color: t(e).neutral.grey5
-})), m = s(n)(({ theme: e }) => ({
+})), h = s(n)(({ theme: e }) => ({
 	color: t(e).neutral.primary,
 	flexShrink: 0,
 	transition: "all 0.25s",
@@ -43,17 +43,22 @@ var c = 340, l = s(a)(({ theme: e }) => ({
 	whiteSpace: "normal",
 	wordBreak: "break-all",
 	"&:hover": { background: "none" },
+	"&.person": {
+		flexShrink: 1,
+		minWidth: 0,
+		maxWidth: "calc(100% - 70px)"
+	},
 	"&.notifications": {
 		whiteSpace: "nowrap",
 		padding: 0
 	}
-})), h = s(a)({
+})), g = s(a)({
 	alignItems: "center",
 	justifyContent: "center",
 	position: "relative",
 	height: 32,
 	minWidth: 32
-}), g = s(r)(({ theme: e }) => ({
+}), _ = s(r)(({ theme: e }) => ({
 	padding: 0,
 	"& .MuiDivider-root": { margin: "4px 0" },
 	"& .MuiPaper-root": {
@@ -72,7 +77,7 @@ var c = 340, l = s(a)(({ theme: e }) => ({
 			position: "fixed"
 		}
 	}
-})), _ = s(i, { shouldForwardProp: (e) => e !== "isCurrent" && e !== "hasAvatar" })(({ theme: n, isCurrent: r, hasAvatar: i }) => {
+})), v = s(i, { shouldForwardProp: (e) => e !== "isCurrent" && e !== "hasAvatar" })(({ theme: n, isCurrent: r, hasAvatar: i }) => {
 	let { neutral: a } = t(n), o = {
 		color: a.primary,
 		backgroundColor: n.palette.mode === e.Dark ? a.grey2 : a.grey1
@@ -89,15 +94,15 @@ var c = 340, l = s(a)(({ theme: e }) => ({
 		...r && o,
 		"&:hover, &.Mui-focusVisible": o
 	};
-}), v = s(_)({ "&:hover:not(.Mui-focusVisible)": { backgroundColor: "transparent" } }), y = s("li")(({ theme: e }) => ({
+}), y = s(v)({ "&:hover:not(.Mui-focusVisible)": { backgroundColor: "transparent" } }), b = s("li")(({ theme: e }) => ({
 	...e.typography.paragraphSecondary,
 	padding: 8,
 	color: t(e).neutral.grey5
-})), b = s(o)({
+})), x = s(o)({
 	font: "inherit",
 	letterSpacing: "inherit",
 	color: "inherit"
-}), x = s(a)({
+}), S = s(a)({
 	cursor: "pointer",
 	flexDirection: "row",
 	alignItems: "center",
@@ -105,4 +110,4 @@ var c = 340, l = s(a)(({ theme: e }) => ({
 	width: "100%",
 	minWidth: 0
 });
-export { h as AlertsIcon, l as AvatarContainer, m as IconButton, b as ItemText, g as Menu, v as MenuHeader, _ as MenuItem, y as MenuLabel, f as Name, p as Subtitle, x as UserMenuWrap, u as avatarSx };
+export { g as AlertsIcon, u as AvatarContainer, h as IconButton, x as ItemText, _ as Menu, y as MenuHeader, v as MenuItem, b as MenuLabel, p as Name, l as Root, m as Subtitle, S as UserMenuWrap, d as avatarSx };

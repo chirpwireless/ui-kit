@@ -15,6 +15,15 @@ import { chirpPalette } from '../../theme/palette';
 // Localized labels (de/es/pt) are much longer than the sidebar, so the menu grows up to this cap
 const MENU_MAX_WIDTH = 340;
 
+/** Banners stand over the row only sometimes, and only then it keeps away from them. */
+export const Root = styled('div')(({ theme }) => ({
+    [theme.breakpoints.up('lg')]: {
+        '* + &': {
+            marginTop: 24,
+        },
+    },
+}));
+
 export const AvatarContainer = styled(Stack)(({ theme }) => ({
     flexDirection: 'row',
     alignItems: 'center',
@@ -72,6 +81,13 @@ export const IconButton = styled(MuiIconButton)(({ theme }) => ({
 
     '&:hover': {
         background: 'none',
+    },
+
+    // The organization stands after the name on narrow screens
+    '&.person': {
+        flexShrink: 1,
+        minWidth: 0,
+        maxWidth: 'calc(100% - 70px)',
     },
 
     '&.notifications': {

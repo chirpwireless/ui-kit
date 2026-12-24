@@ -119,7 +119,7 @@ var d = 32, f = (n, r) => ({
 	[e.breakpoints.up("lg")]: { padding: "0 4px" }
 })), x = u(a)({ padding: 0 }), S = u(a, { shouldForwardProp: (e) => e !== "noPadding" })(({ noPadding: e }) => ({
 	padding: 0,
-	"&& > *": { paddingLeft: e ? 0 : 8 }
+	"&& > *": { paddingInlineStart: e ? 0 : 8 }
 })), C = u(n, { shouldForwardProp: (e) => e !== "isSidebarCollapsed" && e !== "disabled" })(({ disabled: e, isSidebarCollapsed: t }) => ({
 	display: "flex",
 	alignItems: "center",
@@ -148,7 +148,7 @@ var d = 32, f = (n, r) => ({
 	transition: "transform 0.2s ease"
 })), E = u(s)(({ theme: e }) => ({
 	...e.typography.paragraphSecondary,
-	marginLeft: 8,
+	marginInlineStart: 8,
 	textDecoration: "none",
 	whiteSpace: "nowrap",
 	overflow: "hidden",
