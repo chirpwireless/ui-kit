@@ -4,103 +4,114 @@ import { useCallback as s, useMemo as c } from "react";
 import { Divider as l, Stack as u, useTheme as d } from "@mui/material";
 import { Fragment as f, jsx as p, jsxs as m } from "react/jsx-runtime";
 // src/components/Sidebar/components/RoutesList.tsx
-var h = 20, g = {
+var h = 20, g = 36, _ = 5, v = {
 	width: h,
 	height: h,
+	flexShrink: 0,
 	alignItems: "center",
 	justifyContent: "center",
 	"& svg": {
 		width: h,
 		height: h
 	}
-}, _ = (e, t) => e?.length ? e.reduce((e, n) => {
-	let r = 40;
-	return n.children?.length && t[n.name] && (r += n.children.length * 40), e + r;
-}, 0) : 0, v = (e) => !!e.children?.length || !e.href, y = (e, t) => !!(t && e.match && e.match.test(t)), b = ({ item: h, activePathname: b, isSidebarCollapsed: x, menuParentIsOpen: S, linkComponent: C, onParentClick: w, onItemClick: T }) => {
-	let E = d(), D = s((e, t) => ({
-		transition: E.transitions.create("height", {
-			easing: E.transitions.easing.sharp,
-			duration: E.transitions.duration.enteringScreen
+}, y = (e, t) => e?.length ? e.reduce((e, n) => {
+	let r = g + (n.hasDivider ? _ : 0);
+	return n.children?.length && t[n.name] && (r += n.children.length * g), e + r;
+}, 0) : 0, b = (e) => !!e.children?.length || !e.href, x = (e, t) => !!(t && e.match && e.match.test(t)), S = ({ item: h, activePathname: _, isSidebarCollapsed: S, menuParentIsOpen: C, linkComponent: w, onParentClick: T, onItemClick: E }) => {
+	let D = d(), O = s((e, t) => ({
+		transition: D.transitions.create("height", {
+			easing: D.transitions.easing.sharp,
+			duration: D.transitions.duration.enteringScreen
 		}),
 		height: e ? `${t}px` : 0,
 		overflow: "hidden"
-	}), [E.transitions]), O = c(() => {
-		let e = !!S[h.name];
+	}), [D.transitions]), k = c(() => {
+		let e = !!C[h.name];
 		if (h.defaultExpanded) return e ? { height: "auto" } : {
 			height: 0,
 			overflow: "hidden"
 		};
-		let t = _(h.children, S);
-		return D(e, t);
+		let t = y(h.children, C);
+		return O(e, t);
 	}, [
 		h.children,
 		h.name,
 		h.defaultExpanded,
-		S,
-		D
-	]), k = (e) => (t) => {
-		e.disabled ? t.preventDefault() : (e.onClick?.(), T(e, t));
+		C,
+		O
+	]), A = (e) => (t) => {
+		e.disabled ? t.preventDefault() : (e.onClick?.(), E(e, t));
 	};
 	return /* @__PURE__ */ m(f, { children: [
 		/* @__PURE__ */ p(r, { children: /* @__PURE__ */ p(a, {
-			isActive: y(h, b),
-			children: !v(h) && h.href ? /* @__PURE__ */ p(C, {
+			isActive: x(h, _),
+			children: !b(h) && h.href ? /* @__PURE__ */ p(w, {
 				href: h.href,
 				isExternal: h.isExternal,
-				isActive: y(h, b),
+				isActive: x(h, _),
 				disabled: h.disabled,
-				onClick: k(h),
+				onClick: A(h),
 				children: /* @__PURE__ */ m(u, {
 					direction: "row",
-					sx: { alignItems: "center" },
+					sx: {
+						alignItems: "center",
+						minWidth: 0
+					},
 					children: [/* @__PURE__ */ p(u, {
-						sx: g,
+						sx: v,
 						children: h.icon
-					}), !x && /* @__PURE__ */ p(t, {
+					}), !S && /* @__PURE__ */ p(t, {
 						variant: "body1",
 						children: h.name
 					})]
 				})
 			}) : /* @__PURE__ */ m(i, {
-				onClick: () => w(h),
+				onClick: () => T(h),
 				children: [/* @__PURE__ */ m(u, {
 					direction: "row",
+					sx: {
+						alignItems: "center",
+						minWidth: 0
+					},
 					children: [/* @__PURE__ */ p(u, {
-						sx: g,
+						sx: v,
 						children: h.icon
-					}), !x && /* @__PURE__ */ p(t, {
+					}), !S && /* @__PURE__ */ p(t, {
 						variant: "body1",
 						children: h.name
 					})]
-				}), !x && /* @__PURE__ */ p(e, {
-					isOpen: !!S[h.name],
+				}), !S && /* @__PURE__ */ p(e, {
+					isOpen: !!C[h.name],
 					children: /* @__PURE__ */ p(o, {})
 				})]
 			})
 		}) }),
-		/* @__PURE__ */ p(u, {
+		S ? null : /* @__PURE__ */ p(u, {
 			sx: [{
 				justifyContent: "flex-start",
 				width: "100%"
-			}, ...Array.isArray(O) ? O : O ? [O] : []],
+			}, ...Array.isArray(k) ? k : k ? [k] : []],
 			direction: "column",
-			children: h.children?.map((r) => !v(r) && r.href ? /* @__PURE__ */ m(u, {
+			children: h.children?.map((r) => !b(r) && r.href ? /* @__PURE__ */ m(u, {
 				sx: { width: "100%" },
 				children: [/* @__PURE__ */ p(n, { children: /* @__PURE__ */ p(a, {
-					isActive: y(r, b),
-					children: /* @__PURE__ */ p(C, {
+					isActive: x(r, _),
+					children: /* @__PURE__ */ p(w, {
 						href: r.href,
 						isExternal: r.isExternal,
-						isActive: y(r, b),
+						isActive: x(r, _),
 						disabled: r.disabled,
-						onClick: k(r),
+						onClick: A(r),
 						children: /* @__PURE__ */ m(u, {
 							direction: "row",
-							sx: { alignItems: "center" },
+							sx: {
+								alignItems: "center",
+								minWidth: 0
+							},
 							children: [r.icon && /* @__PURE__ */ p(u, {
-								sx: g,
+								sx: v,
 								children: r.icon
-							}), !x && /* @__PURE__ */ p(t, {
+							}), !S && /* @__PURE__ */ p(t, {
 								variant: "body1",
 								children: r.name
 							})]
@@ -110,8 +121,7 @@ var h = 20, g = {
 			}, r.id ?? r.name) : /* @__PURE__ */ m(u, {
 				sx: { width: "100%" },
 				children: [/* @__PURE__ */ p(n, { children: /* @__PURE__ */ p(a, { children: /* @__PURE__ */ p(i, {
-					onClick: () => w(r),
-					sx: { paddingLeft: 0 },
+					onClick: () => T(r),
 					children: /* @__PURE__ */ m(u, {
 						direction: "row",
 						sx: {
@@ -120,9 +130,9 @@ var h = 20, g = {
 							minWidth: 0
 						},
 						children: [/* @__PURE__ */ p(e, {
-							isOpen: !!S[r.name],
+							isOpen: !!C[r.name],
 							children: /* @__PURE__ */ p(o, {})
-						}), !x && /* @__PURE__ */ p(t, {
+						}), !S && /* @__PURE__ */ p(t, {
 							variant: "body1",
 							sx: { marginLeft: 0 },
 							title: r.name,
@@ -134,15 +144,15 @@ var h = 20, g = {
 					sx: [{
 						justifyContent: "flex-start",
 						width: "100%"
-					}, D(!!S[r.name], (r.children?.length ?? 0) * 40)],
+					}, O(!!C[r.name], (r.children?.length ?? 0) * g)],
 					children: r.children?.map((e) => /* @__PURE__ */ p(n, { children: /* @__PURE__ */ p(a, {
-						isActive: y(e, b),
-						children: /* @__PURE__ */ p(C, {
+						isActive: x(e, _),
+						children: /* @__PURE__ */ p(w, {
 							href: e.href ?? "#",
 							isExternal: e.isExternal,
-							isActive: y(e, b),
+							isActive: x(e, _),
 							disabled: e.disabled,
-							onClick: k(e),
+							onClick: A(e),
 							children: /* @__PURE__ */ m(u, {
 								direction: "row",
 								sx: {
@@ -152,9 +162,9 @@ var h = 20, g = {
 									minWidth: 0
 								},
 								children: [e.icon && /* @__PURE__ */ p(u, {
-									sx: g,
+									sx: v,
 									children: e.icon
-								}), !x && /* @__PURE__ */ p(t, {
+								}), !S && /* @__PURE__ */ p(t, {
 									variant: "body1",
 									title: e.name,
 									children: e.name
@@ -165,7 +175,7 @@ var h = 20, g = {
 				})]
 			}, r.id ?? r.name))
 		}),
-		h.appendSlot?.(!!S[h.name])
+		h.appendSlot?.(!!C[h.name])
 	] });
 };
-export { b as RoutesList };
+export { S as RoutesList };

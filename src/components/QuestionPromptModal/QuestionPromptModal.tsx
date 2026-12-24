@@ -57,7 +57,7 @@ export const QuestionPromptModal: FC<Props> = ({
                         gap: 3,
                     }}
                 >
-                    <Typography variant="caption" color="neutral.grey4">
+                    <Typography variant="caption" sx={{ color: 'neutral.grey5' }}>
                         {subTitle}
                     </Typography>
                     <Typography variant="h4">{title}</Typography>
@@ -72,7 +72,7 @@ export const QuestionPromptModal: FC<Props> = ({
                             control={<Radio checked={answer === true} onClick={() => toggleAnswer(true)} />}
                             label={
                                 <S.Text>
-                                    <Typography component="span" color="primaryColors.accent">
+                                    <Typography component="span">
                                         {t('Yes')}
                                         {', '}
                                     </Typography>
@@ -87,7 +87,7 @@ export const QuestionPromptModal: FC<Props> = ({
                             control={<Radio checked={answer === false} onClick={() => toggleAnswer(false)} />}
                             label={
                                 <S.Text>
-                                    <Typography component="span" color="primaryColors.accent">
+                                    <Typography component="span">
                                         {t('No')}
                                         {', '}
                                     </Typography>

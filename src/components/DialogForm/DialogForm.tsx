@@ -43,11 +43,9 @@ export const DialogForm = ({
                     mb: 3,
                 }}
             >
-                <Typography variant="subtitle1" color="neutral.primary">
-                    {title}
-                </Typography>
+                <Typography variant="subtitle1">{title}</Typography>
                 {subtitle && (
-                    <Typography variant="body1" color="neutral.grey4">
+                    <Typography variant="body1" sx={{ color: 'neutral.grey5' }}>
                         {subtitle}
                     </Typography>
                 )}

@@ -4,292 +4,276 @@ import 'react-date-range/dist/styles.css';
 import { CurrentTheme } from '../../styles/constants';
 import { chirpPalette } from '../../theme/palette';
 
-const replaceRgbaOpacity = (rgba: string, opacity: number): string => {
-    const match = rgba.match(/^rgba?\(([^)]+)\)$/);
+import { calendarCell, chevronMask, focusRing } from './calendar';
 
-    if (!match) return rgba;
-
-    const [r, g, b] = match[1].split(',').map((part) => part.trim());
-
-    return `rgba(${r}, ${g}, ${b}, ${opacity})`;
-};
+const CELL = 28;
+const ARROW = 36;
+const HEAD_GAP = 12;
+const TITLE_LINE = 16;
+const MONTH = 264;
+const MONTH_GAP = 16;
+const DASH = 12;
 
 export const RangePickerWrapper = styled(Stack)(({ theme }) => {
-    const palette = chirpPalette(theme);
-    const surface = theme.palette.mode === CurrentTheme.Dark ? palette.neutral.grey1 : palette.neutral.white;
+    const { neutral, borders, primaryColors } = chirpPalette(theme);
+    const { caption, body1 } = theme.typography;
+    const { accent, accentLight, accentLightHover } = primaryColors;
+    const cell = calendarCell(theme);
+    const ring = focusRing(theme);
+    const fill = { position: 'absolute', inset: 0, borderRadius: '3px' } as const;
 
     return {
         '.rdrCalendarWrapper': {
-            color: palette.neutral.primary,
+            ...caption,
+            color: neutral.grey5,
             background: 'transparent',
-            fontSize: '12px',
-            width: '100%',
-            maxWidth: '264px',
+            width: 'min-content',
+            minWidth: `${MONTH}px`,
         },
-        '.rdrDateDisplayWrapper': {
+        '.rdrDateDisplayWrapper, .rdrDateRangeWrapper': {
             background: 'transparent',
-        },
-        '.rdrDateRangeWrapper': {
-            background: 'transparent',
-        },
-        '.rdrDateInput': {
-            width: '132px',
         },
         '.rdrDateDisplay': {
-            margin: '0',
+            margin: 0,
             display: 'flex',
-            gap: '16px',
-            justifyContent: 'flex-start',
+            gap: `${DASH + 16}px`,
         },
         '.rdrDateDisplayItem': {
-            borderRadius: '4px',
-            backgroundColor: 'transparent',
-            boxShadow: '0 1px 2px 0 rgba(35, 57, 66, 0.21)',
-            border: '1px solid transparent',
-            flexGrow: 'unset',
-            minWidth: '100px',
+            position: 'relative',
+            flex: 1,
+            minWidth: 0,
+            borderRadius: '8px',
+            border: `1px solid ${borders.primary}`,
+            backgroundColor: cell,
+            boxShadow: 'none',
+        },
+        '.rdrDateDisplayItemActive': {
+            borderColor: accent,
         },
         '.rdrDateDisplayItem + .rdrDateDisplayItem': {
-            margin: '0',
+            margin: 0,
+
+            '&::before': {
+                content: '""',
+                position: 'absolute',
+                top: '50%',
+                insetInlineStart: `${-(DASH + 9)}px`,
+                width: `${DASH}px`,
+                height: '1px',
+                background: neutral.grey3,
+            },
+        },
+        '.rdrDateInput': {
+            width: '100%',
         },
         '.rdrDateDisplayItem input': {
-            cursor: 'pointer',
-            height: '36px',
-            lineHeight: '20px',
+            ...body1,
+            height: '34px',
+            padding: '0 16px',
             border: 'none',
-            fontSize: '13px',
-            borderRadius: '8px',
-            backgroundColor: surface,
+            textAlign: 'start',
+            cursor: 'pointer',
             width: '100%',
-            color: palette.neutral.primary,
-            fontFamily: theme.typography.fontFamily,
+            backgroundColor: 'transparent',
+            color: neutral.primary,
         },
         '.rdrMonthAndYearWrapper': {
             alignItems: 'center',
-            paddingTop: '0',
-            marginTop: '28px',
-            marginBottom: '12px',
+            height: `${ARROW}px`,
+            padding: 0,
+            marginTop: '16px',
+            marginBottom: `${HEAD_GAP}px`,
         },
+        // Only the calendar of one date chooses the month and the year from lists
         '.rdrMonthAndYearPickers': {
             display: 'none',
-        },
-        '.rdrMonthAndYearPickers select': {
-            MozAppearance: 'none',
-            appearance: 'none',
-            WebkitAppearance: 'none',
-            border: '0',
-            background: 'transparent',
-            padding: '10px 30px 10px 10px',
-            borderRadius: '4px',
-            outline: '0',
-            color: palette.neutral.primary,
-            backgroundPosition: 'right 8px center',
-            cursor: 'pointer',
-            textAlign: 'center',
-        },
-        '.rdrMonthAndYearPickers select:hover': {
-            backgroundColor: palette.primaryColors.accentLight2,
+            justifyContent: 'center',
+            gap: '4px',
         },
         '.rdrMonthPicker, .rdrYearPicker': {
-            margin: '0 5px',
-        },
-        '.rdrNextPrevButton': {
-            display: 'block',
-            width: '28px',
-            height: '28px',
-            margin: '0',
-            padding: '0',
-            border: '0',
-            borderRadius: '5px',
-            background: surface,
+            position: 'relative',
+            margin: 0,
+            color: neutral.grey5,
 
-            i: {
-                display: 'block',
-                width: '0',
-                height: '0',
-                padding: '0',
-                textAlign: 'center',
-                margin: 'auto',
-                transform: 'translate(-3px, 0px)',
-                position: 'relative',
-            },
-        },
-        '.rdrNextPrevButton:hover': {
-            backgroundColor: palette.primaryColors.accentLight2,
-
-            i: {
-                border: 'none',
-            },
-        },
-        '.rdrPprevButton i': {
-            '&:after': {
+            '&::after': {
                 content: '""',
                 position: 'absolute',
-                top: '-3px',
-                left: '-1px',
-                width: '5px',
-                height: '5px',
-                border: `solid ${palette.neutral.primary}`,
-                borderWidth: '0 2px 2px 0',
-                transform: 'rotate(135deg)',
+                insetBlock: 0,
+                insetInlineEnd: '2px',
+                width: '20px',
+                background: 'currentColor',
+                mask: chevronMask('down'),
+                pointerEvents: 'none',
             },
         },
-        '.rdrNextButton i': {
-            '&:after': {
-                content: '" "',
-                position: 'absolute',
-                top: '-3px',
-                left: '0',
-                width: '5px',
-                height: '5px',
-                border: `solid ${palette.neutral.primary}`,
-                borderWidth: '0 2px 2px 0',
-                transform: 'rotate(-45deg)',
+        '.rdrMonthAndYearPickers select': {
+            ...caption,
+            appearance: 'none',
+            color: neutral.grey5,
+            padding: '8px',
+            paddingInlineEnd: '24px',
+            border: 0,
+            borderRadius: '8px',
+            background: 'transparent',
+            cursor: 'pointer',
+            textAlign: 'start',
+
+            '&:focus-visible': ring,
+        },
+        '.rdrMonthAndYearPickers select:hover': {
+            background: accentLight,
+        },
+        '.rdrNextPrevButton': {
+            position: 'relative',
+            width: `${ARROW}px`,
+            height: `${ARROW}px`,
+            margin: 0,
+            padding: 0,
+            border: 0,
+            borderRadius: '8px',
+            background: cell,
+            color: neutral.primary,
+
+            i: {
+                display: 'none',
             },
+            '&::after': {
+                content: '""',
+                position: 'absolute',
+                inset: 0,
+                background: 'currentColor',
+            },
+            '&:focus-visible': ring,
+        },
+        '.rdrNextPrevButton:hover': {
+            background: accentLightHover,
+        },
+        '.rdrPprevButton::after': {
+            mask: chevronMask('left'),
+        },
+        '.rdrNextButton::after': {
+            mask: chevronMask('right'),
+        },
+        '.rdrNextPrevButton:dir(rtl)::after': {
+            transform: 'scaleX(-1)',
         },
         '.rdrWeekDays': {
+            padding: 0,
             marginBottom: '8px',
 
             '.rdrWeekDay': {
-                color: palette.neutral.grey4,
+                ...caption,
+                color: neutral.grey5,
             },
-        },
-        '.rdrMonth': {
-            padding: '0',
-            position: 'relative',
-
-            '&:first-of-type': {
-                '.rdrMonthName': {
-                    position: 'absolute',
-                    width: '176px',
-                    left: '41px',
-                    top: '-35px !important',
-                    color: palette.neutral.primary,
-                    textAlign: 'center',
-                },
-            },
-            '&:last-of-type': {
-                '.rdrMonthName': {
-                    position: 'absolute',
-                    width: '176px',
-                    right: '50px',
-                    top: '-35px',
-                    color: palette.neutral.primary,
-                    textAlign: 'center',
-                },
-            },
-        },
-        '.rdrMonth .rdrWeekDays': {
-            padding: '0',
         },
         '.rdrMonths.rdrMonthsHorizontal': {
-            gap: '16px',
+            gap: `${MONTH_GAP}px`,
+        },
+        '.rdrMonth': {
+            width: `${MONTH}px`,
+            padding: 0,
+            position: 'relative',
+
+            // The name stands in the row of the arrows, over its own month
+            '.rdrMonthName': {
+                ...caption,
+                position: 'absolute',
+                top: `${-(HEAD_GAP + (ARROW + TITLE_LINE) / 2)}px`,
+                left: `${ARROW}px`,
+                right: `${ARROW}px`,
+                padding: 0,
+                color: neutral.grey5,
+                textAlign: 'center',
+            },
         },
         '.rdrDays': {
             gap: '2px',
         },
         '.rdrDay': {
-            background: surface,
-            boxSizing: 'inherit',
-            width: 'calc((100% / 7) - 2px)',
-            height: '28px',
             position: 'relative',
+            boxSizing: 'inherit',
+            width: 'calc((100% - 12px) / 7)',
+            height: `${CELL}px`,
             font: 'inherit',
+            lineHeight: `${CELL}px`,
             cursor: 'pointer',
             borderRadius: '3px',
-            border: `1px solid ${surface}`,
+            border: 0,
+            background: cell,
 
-            '&.rdrDayPassive': {
-                opacity: '0',
+            '.rdrDayNumber': {
+                position: 'relative',
+                zIndex: 1,
             },
-
-            '&.rdrDayHovered': {
-                border: `1px solid ${palette.primaryColors.accent}`,
-            },
-
             '.rdrDayNumber span': {
-                color: palette.neutral.primary,
+                color: neutral.grey5,
             },
+            '& :is(.rdrStartEdge, .rdrEndEdge, .rdrSelected) ~ .rdrDayNumber span': {
+                color: neutral.white,
+            },
+            '&.rdrDayHovered': {
+                boxShadow: `inset 0 0 0 1px ${accent}`,
+            },
+            '&:focus-visible': ring,
 
-            '&.rdrDayDisabled:not(.rdrDayToday)': {
-                cursor: 'not-allowed',
-                background: replaceRgbaOpacity(surface, 0.3),
-                borderColor: 'transparent',
-                '.rdrDayNumber span': {
-                    color: replaceRgbaOpacity(palette.neutral.primary, 0.3),
+            // On a dark panel the accent wash alone is as bright as an ordinary day, so the plate stays under it
+            ...(theme.palette.mode === CurrentTheme.Light && {
+                '&:has(.rdrInRange, .rdrDayStartPreview, .rdrDayInPreview, .rdrDayEndPreview)': {
+                    background: 'transparent',
                 },
-            },
-
+            }),
             '&.rdrDayDisabled': {
-                backgroundColor: 'transparent',
+                cursor: 'not-allowed',
+                opacity: 0.3,
+            },
+            '&.rdrDayPassive': {
+                visibility: 'hidden',
             },
         },
-
         '.rdrDayToday .rdrDayNumber span::after': {
-            background: `${palette.primaryColors.accent} !important`,
-        },
-
-        '.rdrDayPassive .rdrDayNumber span': {
-            color: palette.neutral.grey4,
-        },
-
-        '.rdrMonthName': {
-            color: palette.neutral.primary,
-        },
-
-        // Override default hover effect for Calendar (non-range) mode
-        '.rdrCalendarWrapper:not(.rdrDateRangeWrapper) .rdrDayHovered .rdrDayNumber::after': {
-            borderColor: palette.primaryColors.accent,
-        },
-
-        '.rdrDayStartPreview, .rdrDayInPreview, .rdrDayEndPreview': {
-            background: replaceRgbaOpacity(palette.primaryColors.accent, 0.2),
+            content: '""',
             position: 'absolute',
-            top: 0,
-            left: 0,
-            right: 0,
-            bottom: 0,
+            left: '50%',
+            bottom: '4px',
+            width: '12px',
+            height: '1px',
+            transform: 'translateX(-50%)',
+            background: accent,
+        },
+        '.rdrDayToday :is(.rdrStartEdge, .rdrEndEdge, .rdrSelected) ~ .rdrDayNumber span::after': {
+            background: neutral.white,
+        },
+        '.rdrDayStartPreview, .rdrDayInPreview, .rdrDayEndPreview, .rdrInRange': {
+            ...fill,
             pointerEvents: 'none',
-            zIndex: 1,
-            borderRadius: '3px',
+            background: accentLight,
         },
-
-        '.rdrSelected, .rdrInRange': {
-            background: replaceRgbaOpacity(palette.primaryColors.accent, 0.2),
-            position: 'absolute',
-            top: '0',
-            left: 0,
-            right: 0,
-            bottom: 0,
-            borderRadius: '3px',
-        },
-        '.rdrStartEdge, .rdrEndEdge': {
-            background: palette.primaryColors.accent,
-            position: 'absolute',
-            top: '0',
-            left: 0,
-            right: 0,
-            bottom: 0,
-            borderRadius: '3px',
+        '.rdrStartEdge, .rdrEndEdge, .rdrSelected': {
+            ...fill,
+            background: accent,
         },
     };
 });
 
 export const MobileDateInput = styled('input')(({ theme }) => {
-    const palette = chirpPalette(theme);
+    const { neutral, borders, primaryColors } = chirpPalette(theme);
 
     return {
-        padding: '8px 16px',
+        ...theme.typography.body1,
+        boxSizing: 'border-box',
+        padding: '7px 16px',
         cursor: 'pointer',
         height: '36px',
-        lineHeight: '20px',
-        border: 'none',
-        fontSize: '13px',
+        border: `1px solid ${borders.primary}`,
         borderRadius: '8px',
-        backgroundColor: theme.palette.mode === CurrentTheme.Dark ? palette.neutral.grey1 : palette.neutral.white,
+        backgroundColor: calendarCell(theme),
         width: '100%',
-        color: palette.neutral.primary,
-        fontFamily: theme.typography.fontFamily,
+        color: neutral.primary,
+
+        '&:focus': {
+            outline: 'none',
+            borderColor: primaryColors.accent,
+        },
         '&::-webkit-calendar-picker-indicator': {
             filter: theme.palette.mode === CurrentTheme.Dark ? 'invert(0.7)' : 'none',
         },

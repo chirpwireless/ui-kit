@@ -24,11 +24,10 @@ var s = ({ cancelText: s, children: c, onCancel: l, onSubmit: u, isLoading: d, t
 			},
 			children: [/* @__PURE__ */ a(i, {
 				variant: "subtitle1",
-				color: "neutral.primary",
 				children: f
 			}), p && /* @__PURE__ */ a(i, {
 				variant: "body1",
-				color: "neutral.grey4",
+				sx: { color: "neutral.grey5" },
 				children: p
 			})]
 		}),

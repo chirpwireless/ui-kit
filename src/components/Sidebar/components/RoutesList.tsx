@@ -20,13 +20,15 @@ interface RoutesListProps {
 
 const ICON_SIZE = 20;
 const MENU_ITEM_HEIGHT = 36;
-const MENU_ITEM_MARGIN = 4;
+// The line and the 4 px over it
+const MENU_DIVIDER_HEIGHT = 5;
 
 // Normalize icons of varying intrinsic size/viewBox (20 vs 24) to one centered box
 // so the collapsed rail aligns and stroke weights read consistently.
 const ICON_WRAPPER_SX: SxProps<Theme> = {
     width: ICON_SIZE,
     height: ICON_SIZE,
+    flexShrink: 0,
     alignItems: 'center',
     justifyContent: 'center',
     '& svg': { width: ICON_SIZE, height: ICON_SIZE },
@@ -39,10 +41,10 @@ const calculateChildrenHeight = (
     if (!children?.length) return 0;
 
     return children.reduce((totalHeight, child) => {
-        let height = MENU_ITEM_HEIGHT + MENU_ITEM_MARGIN;
+        let height = MENU_ITEM_HEIGHT + (child.hasDivider ? MENU_DIVIDER_HEIGHT : 0);
 
         if (child.children?.length && menuParentIsOpen[child.name]) {
-            height += child.children.length * (MENU_ITEM_HEIGHT + MENU_ITEM_MARGIN);
+            height += child.children.length * MENU_ITEM_HEIGHT;
         }
 
         return totalHeight + height;
@@ -119,6 +121,7 @@ export const RoutesList: FC<RoutesListProps> = ({
                                 direction="row"
                                 sx={{
                                     alignItems: 'center',
+                                    minWidth: 0,
                                 }}
                             >
                                 <Stack sx={ICON_WRAPPER_SX}>{item.icon}</Stack>
@@ -127,7 +130,7 @@ export const RoutesList: FC<RoutesListProps> = ({
                         </LinkComponent>
                     ) : (
                         <S.MenuParentItem onClick={() => onParentClick(item)}>
-                            <Stack direction="row">
+                            <Stack direction="row" sx={{ alignItems: 'center', minWidth: 0 }}>
                                 <Stack sx={ICON_WRAPPER_SX}>{item.icon}</Stack>
                                 {!isSidebarCollapsed && <S.LinkText variant="body1">{item.name}</S.LinkText>}
                             </Stack>
@@ -140,24 +143,62 @@ export const RoutesList: FC<RoutesListProps> = ({
                     )}
                 </S.SidebarItemBox>
             </S.ListItem>
-            <Stack
-                sx={[
-                    {
-                        justifyContent: 'flex-start',
-                        width: '100%',
-                    },
-                    ...(Array.isArray(childRoutesStyles)
-                        ? childRoutesStyles
-                        : childRoutesStyles
-                          ? [childRoutesStyles]
-                          : []),
-                ]}
-                direction="column"
-            >
-                {item.children?.map((child) => {
-                    const childIsFolder = isParent(child);
+            {/* The rail has no room for names, so the rows under a section are not drawn there */}
+            {isSidebarCollapsed ? null : (
+                <Stack
+                    sx={[
+                        {
+                            justifyContent: 'flex-start',
+                            width: '100%',
+                        },
+                        ...(Array.isArray(childRoutesStyles)
+                            ? childRoutesStyles
+                            : childRoutesStyles
+                              ? [childRoutesStyles]
+                              : []),
+                    ]}
+                    direction="column"
+                >
+                    {item.children?.map((child) => {
+                        const childIsFolder = isParent(child);
 
-                    if (!childIsFolder && child.href) {
+                        if (!childIsFolder && child.href) {
+                            return (
+                                <Stack
+                                    key={child.id ?? child.name}
+                                    sx={{
+                                        width: '100%',
+                                    }}
+                                >
+                                    <S.ListChildItem>
+                                        <S.SidebarItemBox isActive={matchesPath(child, activePathname)}>
+                                            <LinkComponent
+                                                href={child.href}
+                                                isExternal={child.isExternal}
+                                                isActive={matchesPath(child, activePathname)}
+                                                disabled={child.disabled}
+                                                onClick={handleLeafClick(child)}
+                                            >
+                                                <Stack
+                                                    direction="row"
+                                                    sx={{
+                                                        alignItems: 'center',
+                                                        minWidth: 0,
+                                                    }}
+                                                >
+                                                    {child.icon && <Stack sx={ICON_WRAPPER_SX}>{child.icon}</Stack>}
+                                                    {!isSidebarCollapsed && (
+                                                        <S.LinkText variant="body1">{child.name}</S.LinkText>
+                                                    )}
+                                                </Stack>
+                                            </LinkComponent>
+                                        </S.SidebarItemBox>
+                                    </S.ListChildItem>
+                                    {child.hasDivider ? <Divider sx={{ marginTop: 1 }} /> : null}
+                                </Stack>
+                            );
+                        }
+
                         return (
                             <Stack
                                 key={child.id ?? child.name}
@@ -166,113 +207,83 @@ export const RoutesList: FC<RoutesListProps> = ({
                                 }}
                             >
                                 <S.ListChildItem>
-                                    <S.SidebarItemBox isActive={matchesPath(child, activePathname)}>
-                                        <LinkComponent
-                                            href={child.href}
-                                            isExternal={child.isExternal}
-                                            isActive={matchesPath(child, activePathname)}
-                                            disabled={child.disabled}
-                                            onClick={handleLeafClick(child)}
-                                        >
+                                    <S.SidebarItemBox>
+                                        <S.MenuParentItem onClick={() => onParentClick(child)}>
                                             <Stack
                                                 direction="row"
                                                 sx={{
                                                     alignItems: 'center',
+                                                    overflow: 'hidden',
+                                                    minWidth: 0,
                                                 }}
                                             >
-                                                {child.icon && <Stack sx={ICON_WRAPPER_SX}>{child.icon}</Stack>}
+                                                <S.DropdownIconWrapper isOpen={Boolean(menuParentIsOpen[child.name])}>
+                                                    <DropdownIcon />
+                                                </S.DropdownIconWrapper>
                                                 {!isSidebarCollapsed && (
-                                                    <S.LinkText variant="body1">{child.name}</S.LinkText>
+                                                    <S.LinkText
+                                                        variant="body1"
+                                                        sx={{ marginLeft: 0 }}
+                                                        title={child.name}
+                                                    >
+                                                        {child.name}
+                                                    </S.LinkText>
                                                 )}
                                             </Stack>
-                                        </LinkComponent>
+                                        </S.MenuParentItem>
                                     </S.SidebarItemBox>
                                 </S.ListChildItem>
-                                {child.hasDivider ? <Divider sx={{ marginTop: 1 }} /> : null}
+                                <Stack
+                                    direction="column"
+                                    sx={[
+                                        {
+                                            justifyContent: 'flex-start',
+                                            width: '100%',
+                                        },
+                                        getCollapseStyles(
+                                            Boolean(menuParentIsOpen[child.name]),
+                                            (child.children?.length ?? 0) * MENU_ITEM_HEIGHT,
+                                        ),
+                                    ]}
+                                >
+                                    {child.children?.map((grandChild) => (
+                                        <S.ListChildItem key={grandChild.id ?? grandChild.name}>
+                                            <S.SidebarItemBox isActive={matchesPath(grandChild, activePathname)}>
+                                                <LinkComponent
+                                                    href={grandChild.href ?? '#'}
+                                                    isExternal={grandChild.isExternal}
+                                                    isActive={matchesPath(grandChild, activePathname)}
+                                                    disabled={grandChild.disabled}
+                                                    onClick={handleLeafClick(grandChild)}
+                                                >
+                                                    <Stack
+                                                        direction="row"
+                                                        sx={{
+                                                            alignItems: 'center',
+                                                            paddingLeft: '22px',
+                                                            overflow: 'hidden',
+                                                            minWidth: 0,
+                                                        }}
+                                                    >
+                                                        {grandChild.icon && (
+                                                            <Stack sx={ICON_WRAPPER_SX}>{grandChild.icon}</Stack>
+                                                        )}
+                                                        {!isSidebarCollapsed && (
+                                                            <S.LinkText variant="body1" title={grandChild.name}>
+                                                                {grandChild.name}
+                                                            </S.LinkText>
+                                                        )}
+                                                    </Stack>
+                                                </LinkComponent>
+                                            </S.SidebarItemBox>
+                                        </S.ListChildItem>
+                                    ))}
+                                </Stack>
                             </Stack>
                         );
-                    }
-
-                    return (
-                        <Stack
-                            key={child.id ?? child.name}
-                            sx={{
-                                width: '100%',
-                            }}
-                        >
-                            <S.ListChildItem>
-                                <S.SidebarItemBox>
-                                    <S.MenuParentItem onClick={() => onParentClick(child)} sx={{ paddingLeft: 0 }}>
-                                        <Stack
-                                            direction="row"
-                                            sx={{
-                                                alignItems: 'center',
-                                                overflow: 'hidden',
-                                                minWidth: 0,
-                                            }}
-                                        >
-                                            <S.DropdownIconWrapper isOpen={Boolean(menuParentIsOpen[child.name])}>
-                                                <DropdownIcon />
-                                            </S.DropdownIconWrapper>
-                                            {!isSidebarCollapsed && (
-                                                <S.LinkText variant="body1" sx={{ marginLeft: 0 }} title={child.name}>
-                                                    {child.name}
-                                                </S.LinkText>
-                                            )}
-                                        </Stack>
-                                    </S.MenuParentItem>
-                                </S.SidebarItemBox>
-                            </S.ListChildItem>
-                            <Stack
-                                direction="column"
-                                sx={[
-                                    {
-                                        justifyContent: 'flex-start',
-                                        width: '100%',
-                                    },
-                                    getCollapseStyles(
-                                        Boolean(menuParentIsOpen[child.name]),
-                                        (child.children?.length ?? 0) * (MENU_ITEM_HEIGHT + MENU_ITEM_MARGIN),
-                                    ),
-                                ]}
-                            >
-                                {child.children?.map((grandChild) => (
-                                    <S.ListChildItem key={grandChild.id ?? grandChild.name}>
-                                        <S.SidebarItemBox isActive={matchesPath(grandChild, activePathname)}>
-                                            <LinkComponent
-                                                href={grandChild.href ?? '#'}
-                                                isExternal={grandChild.isExternal}
-                                                isActive={matchesPath(grandChild, activePathname)}
-                                                disabled={grandChild.disabled}
-                                                onClick={handleLeafClick(grandChild)}
-                                            >
-                                                <Stack
-                                                    direction="row"
-                                                    sx={{
-                                                        alignItems: 'center',
-                                                        paddingLeft: '22px',
-                                                        overflow: 'hidden',
-                                                        minWidth: 0,
-                                                    }}
-                                                >
-                                                    {grandChild.icon && (
-                                                        <Stack sx={ICON_WRAPPER_SX}>{grandChild.icon}</Stack>
-                                                    )}
-                                                    {!isSidebarCollapsed && (
-                                                        <S.LinkText variant="body1" title={grandChild.name}>
-                                                            {grandChild.name}
-                                                        </S.LinkText>
-                                                    )}
-                                                </Stack>
-                                            </LinkComponent>
-                                        </S.SidebarItemBox>
-                                    </S.ListChildItem>
-                                ))}
-                            </Stack>
-                        </Stack>
-                    );
-                })}
-            </Stack>
+                    })}
+                </Stack>
+            )}
             {item.appendSlot?.(Boolean(menuParentIsOpen[item.name]))}
         </>
     );

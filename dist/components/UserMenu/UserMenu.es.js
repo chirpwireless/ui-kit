@@ -1,113 +1,87 @@
-import { CurrentTheme as e } from "../../styles/constants.es.js";
-import { chirpPalette as t } from "../../theme/palette.es.js";
-import { Checkmark as n } from "../../icons/Checkmark/index.es.js";
-import { DropdownIcon as r } from "../../icons/DropdownIcon/index.es.js";
-import { LogoutIcon as i } from "../../icons/LogoutIcon/index.es.js";
-import { Avatar as a } from "../../ui/Avatar/Avatar.es.js";
-import { AlertsIcon as o, AvatarContainer as s, IconButton as c, Menu as l, MenuItem as u, UserMenuWrap as d } from "./styles.es.js";
-import { useMemo as f, useState as p } from "react";
-import { Avatar as m, Box as h, ClickAwayListener as g, Divider as _, Stack as v, Typography as y, useTheme as b } from "@mui/material";
-import { Fragment as x, jsx as S, jsxs as C } from "react/jsx-runtime";
+import { Checkmark as e } from "../../icons/Checkmark/index.es.js";
+import { DropdownIcon as t } from "../../icons/DropdownIcon/index.es.js";
+import { LogoutIcon as n } from "../../icons/LogoutIcon/index.es.js";
+import { Avatar as r } from "../../ui/Avatar/Avatar.es.js";
+import { AlertsIcon as i, AvatarContainer as a, IconButton as o, ItemText as s, Menu as c, MenuHeader as l, MenuItem as u, MenuLabel as d, Name as f, Subtitle as p, UserMenuWrap as m, avatarSx as h } from "./styles.es.js";
+import { useMemo as g, useState as _ } from "react";
+import { Avatar as v, Box as y, ClickAwayListener as b, Divider as x, Stack as S, Typography as C } from "@mui/material";
+import { Fragment as w, jsx as T, jsxs as E } from "react/jsx-runtime";
 // src/components/UserMenu/UserMenu.tsx
-var w = 165, T = ({ user: T, isMobile: E, isCollapsed: D, avatarLoader: O, menuItems: k = [], organizations: A, currentOrganizationId: j, onSelectOrganization: M, organizationsLabel: N = "My organizations", notificationsSlot: P, bannerSlot: F, onLogout: I, logoutLabel: L = "Log out" }) => {
-	let R = b(), [z, B] = p(null), V = f(() => k.filter((e) => !e.hidden), [k]), H = !!z, U = (e) => {
-		e.preventDefault(), B(z ? null : e.currentTarget);
-	}, W = () => B(null), G = (e) => {
-		e.target?.localName !== "body" && B(null);
-	}, K = (e) => {
-		M?.(e), B(null);
-	}, q = (e) => {
-		B(null), e();
-	}, J = () => {
-		B(null), I();
+var D = 165, O = ({ user: O, isMobile: k, isCollapsed: A, avatarLoader: j, menuItems: M = [], organizations: N, currentOrganizationId: P, onSelectOrganization: F, organizationsLabel: I = "My organizations", notificationsSlot: L, bannerSlot: R, onLogout: z, logoutLabel: B = "Log out" }) => {
+	let [V, H] = _(null), U = g(() => M.filter((e) => !e.hidden), [M]), W = !!V, G = (e) => {
+		e.preventDefault(), H(V ? null : e.currentTarget);
+	}, K = () => H(null), q = (e) => {
+		e.target?.localName !== "body" && H(null);
+	}, J = (e) => {
+		F?.(e), H(null);
+	}, Y = (e) => {
+		H(null), e();
+	}, X = () => {
+		H(null), z();
 	};
-	return /* @__PURE__ */ C(x, { children: [F, /* @__PURE__ */ S(g, {
-		onClickAway: G,
-		children: /* @__PURE__ */ C(h, { children: [E ? /* @__PURE__ */ C(s, { children: [/* @__PURE__ */ S(c, {
-			onClick: U,
-			children: /* @__PURE__ */ C(v, {
+	return /* @__PURE__ */ E(w, { children: [R, /* @__PURE__ */ T(b, {
+		onClickAway: q,
+		children: /* @__PURE__ */ E(y, { children: [k ? /* @__PURE__ */ E(a, { children: [/* @__PURE__ */ T(o, {
+			onClick: G,
+			children: /* @__PURE__ */ E(S, {
 				direction: "row",
 				sx: {
 					gap: "8px",
 					alignItems: "center",
 					cursor: "pointer"
 				},
-				children: [/* @__PURE__ */ S(a, {
-					avatar: T.avatar,
-					userName: T.name,
-					loader: O
-				}), /* @__PURE__ */ S(y, {
-					color: "neutral.primary",
+				children: [/* @__PURE__ */ T(r, {
+					avatar: O.avatar,
+					userName: O.name,
+					loader: j,
+					sx: h(40)
+				}), /* @__PURE__ */ T(C, {
 					sx: {
 						fontSize: "16px",
 						lineHeight: "16px"
 					},
-					children: T.name
+					children: O.name
 				})]
 			})
-		}), T.subtitle ? /* @__PURE__ */ S(y, {
-			variant: "caption",
-			color: "neutral.grey4",
-			children: T.subtitle
-		}) : null] }) : /* @__PURE__ */ S(s, { children: D ? /* @__PURE__ */ S(v, {
+		}), O.subtitle ? /* @__PURE__ */ T(p, { children: O.subtitle }) : null] }) : /* @__PURE__ */ T(a, { children: A ? /* @__PURE__ */ T(S, {
 			direction: "row",
 			sx: {
 				alignItems: "center",
 				justifyContent: "center",
 				width: "100%"
 			},
-			children: /* @__PURE__ */ S(a, {
-				avatar: T.avatar,
-				userName: T.name,
-				loader: O,
-				sx: {
-					width: 32,
-					height: 32
-				}
+			children: /* @__PURE__ */ T(r, {
+				avatar: O.avatar,
+				userName: O.name,
+				loader: j,
+				sx: h(32)
 			})
-		}) : /* @__PURE__ */ C(x, { children: [/* @__PURE__ */ C(d, {
-			onClick: U,
-			children: [/* @__PURE__ */ S(c, { children: /* @__PURE__ */ S(a, {
-				avatar: T.avatar,
-				userName: T.name,
-				loader: O
-			}) }), /* @__PURE__ */ C(v, {
+		}) : /* @__PURE__ */ E(w, { children: [/* @__PURE__ */ E(m, {
+			onClick: G,
+			children: [/* @__PURE__ */ T(o, { children: /* @__PURE__ */ T(r, {
+				avatar: O.avatar,
+				userName: O.name,
+				loader: j,
+				sx: h(32)
+			}) }), /* @__PURE__ */ E(S, {
 				direction: "column",
 				sx: {
 					alignItems: "flex-start",
 					justifyContent: "center",
+					gap: "4px",
 					width: "44px",
 					flexGrow: 1,
 					overflow: "hidden"
 				},
-				children: [/* @__PURE__ */ S(y, {
-					color: "currentColor",
-					sx: {
-						maxWidth: "100%",
-						overflow: "hidden",
-						textOverflow: "ellipsis",
-						whiteSpace: "nowrap"
-					},
-					children: T.name
-				}), T.subtitle ? /* @__PURE__ */ S(y, {
-					variant: "caption",
-					color: "neutral.grey4",
-					sx: {
-						overflow: "hidden",
-						textOverflow: "ellipsis",
-						whiteSpace: "nowrap",
-						maxWidth: "100%"
-					},
-					children: T.subtitle
-				}) : null]
+				children: [/* @__PURE__ */ T(f, { children: O.name }), O.subtitle ? /* @__PURE__ */ T(p, { children: O.subtitle }) : null]
 			})]
-		}), P ? /* @__PURE__ */ S(c, {
+		}), L ? /* @__PURE__ */ T(o, {
 			className: "notifications",
-			children: /* @__PURE__ */ S(o, { children: P })
-		}) : null] }) }), H ? /* @__PURE__ */ C(l, {
-			anchorEl: z,
+			children: /* @__PURE__ */ T(i, { children: L })
+		}) : null] }) }), W ? /* @__PURE__ */ E(c, {
+			anchorEl: V,
 			open: !0,
-			onClose: W,
+			onClose: K,
 			anchorOrigin: {
 				vertical: "bottom",
 				horizontal: "left"
@@ -117,83 +91,68 @@ var w = 165, T = ({ user: T, isMobile: E, isCollapsed: D, avatarLoader: O, menuI
 				horizontal: "left"
 			},
 			children: [
-				/* @__PURE__ */ S(u, { children: /* @__PURE__ */ C(v, {
-					direction: "row",
-					sx: {
-						width: "100%",
-						justifyContent: "space-between",
-						alignItems: "center"
-					},
-					children: [/* @__PURE__ */ S(c, {
-						onClick: U,
+				/* @__PURE__ */ T(l, {
+					hasAvatar: !0,
+					children: /* @__PURE__ */ E(S, {
+						direction: "row",
 						sx: {
-							maxWidth: "none",
-							flex: 1,
-							minWidth: 0
+							width: "100%",
+							justifyContent: "space-between",
+							alignItems: "center"
 						},
-						children: /* @__PURE__ */ C(v, {
-							direction: "row",
+						children: [/* @__PURE__ */ T(o, {
+							onClick: G,
 							sx: {
-								gap: "8px",
-								alignItems: "center",
-								cursor: "pointer",
+								maxWidth: "none",
+								flex: 1,
 								minWidth: 0
 							},
-							children: [/* @__PURE__ */ S(a, {
+							children: /* @__PURE__ */ E(S, {
+								direction: "row",
 								sx: {
-									width: 40,
-									height: 40,
-									flexShrink: 0
+									gap: "8px",
+									alignItems: "center",
+									cursor: "pointer",
+									minWidth: 0
 								},
-								avatar: T.avatar,
-								userName: T.name,
-								loader: O
-							}), /* @__PURE__ */ C(v, {
-								direction: "column",
-								sx: {
-									minWidth: 0,
-									gap: "4px"
-								},
-								children: [/* @__PURE__ */ S(y, {
-									color: "neutral.primary",
+								children: [/* @__PURE__ */ T(r, {
+									sx: h(40),
+									avatar: O.avatar,
+									userName: O.name,
+									loader: j
+								}), /* @__PURE__ */ E(S, {
+									direction: "column",
 									sx: {
-										fontSize: "16px",
-										lineHeight: "16px"
+										minWidth: 0,
+										gap: "4px"
 									},
-									children: T.name
-								}), T.email ? /* @__PURE__ */ S(y, {
-									variant: "caption",
-									color: "neutral.grey4",
-									title: T.email,
-									sx: {
-										overflow: "hidden",
-										textOverflow: "ellipsis",
-										whiteSpace: "nowrap"
-									},
-									children: T.email
-								}) : null]
-							})]
-						})
-					}), /* @__PURE__ */ S(v, {
-						onClick: W,
-						sx: {
-							width: 20,
-							height: 20,
-							alignItems: "center",
-							justifyContent: "center"
-						},
-						children: /* @__PURE__ */ S(r, {})
-					})]
-				}) }),
-				V.map((e) => /* @__PURE__ */ S(u, {
-					onClick: () => q(e.onClick),
-					children: /* @__PURE__ */ C(v, {
+									children: [/* @__PURE__ */ T(f, { children: O.name }), O.email ? /* @__PURE__ */ T(p, {
+										title: O.email,
+										children: O.email
+									}) : null]
+								})]
+							})
+						}), /* @__PURE__ */ T(S, {
+							onClick: K,
+							sx: {
+								width: 20,
+								height: 20,
+								alignItems: "center",
+								justifyContent: "center"
+							},
+							children: /* @__PURE__ */ T(t, {})
+						})]
+					})
+				}),
+				U.map((e) => /* @__PURE__ */ T(u, {
+					onClick: () => Y(e.onClick),
+					children: /* @__PURE__ */ E(S, {
 						direction: "row",
 						sx: {
 							alignItems: "center",
 							gap: 2
 						},
-						children: [e.icon ? /* @__PURE__ */ S(v, {
+						children: [e.icon ? /* @__PURE__ */ T(S, {
 							sx: {
 								width: 20,
 								height: 20,
@@ -201,34 +160,26 @@ var w = 165, T = ({ user: T, isMobile: E, isCollapsed: D, avatarLoader: O, menuI
 								flexShrink: 0
 							},
 							children: e.icon
-						}) : null, /* @__PURE__ */ S(y, {
-							variant: "body1",
-							children: e.label
-						})]
+						}) : null, /* @__PURE__ */ T(s, { children: e.label })]
 					})
 				}, e.id)),
-				A && A.length > 0 ? [
-					/* @__PURE__ */ S(_, {}, "org-divider"),
-					/* @__PURE__ */ S(u, {
-						color: "neutral.grey4",
-						sx: {
-							cursor: "default",
-							"&:hover": { backgroundColor: R.palette.mode === e.Dark ? t(R).neutral.grey1 : t(R).neutral.white }
-						},
-						children: N
-					}, "org-label"),
-					...A.map((e) => {
-						let t = j === e.id;
-						return /* @__PURE__ */ S(u, {
-							onClick: () => K(e.id),
-							children: /* @__PURE__ */ C(v, {
+				N && N.length > 0 ? [
+					/* @__PURE__ */ T(x, {}, "org-divider"),
+					/* @__PURE__ */ T(d, { children: I }, "org-label"),
+					...N.map((t) => {
+						let n = P === t.id;
+						return /* @__PURE__ */ T(u, {
+							isCurrent: n,
+							hasAvatar: !0,
+							onClick: () => J(t.id),
+							children: /* @__PURE__ */ E(S, {
 								direction: "row",
 								sx: {
 									alignItems: "center",
 									justifyContent: "space-between",
 									width: "100%"
 								},
-								children: [/* @__PURE__ */ C(v, {
+								children: [/* @__PURE__ */ E(S, {
 									direction: "row",
 									sx: {
 										alignItems: "center",
@@ -237,73 +188,65 @@ var w = 165, T = ({ user: T, isMobile: E, isCollapsed: D, avatarLoader: O, menuI
 										flexGrow: 1
 									},
 									children: [
-										/* @__PURE__ */ S(m, {
-											sx: {
-												width: 24,
-												height: 24,
-												flexShrink: 0
-											},
-											children: e.name?.[0] ?? ""
+										/* @__PURE__ */ T(v, {
+											sx: h(24),
+											children: t.name?.[0] ?? ""
 										}),
-										/* @__PURE__ */ S(y, {
-											variant: "body1",
-											title: e.name,
+										/* @__PURE__ */ T(s, {
+											title: t.name,
 											sx: {
 												minWidth: 0,
-												maxWidth: w,
+												maxWidth: D,
 												overflow: "hidden",
 												textOverflow: "ellipsis",
 												whiteSpace: "nowrap"
 											},
-											children: e.name
+											children: t.name
 										}),
-										e.badge ? /* @__PURE__ */ S(h, {
+										t.badge ? /* @__PURE__ */ T(y, {
 											sx: {
 												flexShrink: 0,
 												display: "flex"
 											},
-											children: e.badge
+											children: t.badge
 										}) : null
 									]
-								}), t ? /* @__PURE__ */ S(v, {
-									color: "primaryColors.accent",
+								}), n ? /* @__PURE__ */ T(S, {
 									sx: {
+										color: "primaryColors.accent",
 										width: 24,
 										height: 24,
 										alignItems: "center",
 										justifyContent: "center",
 										flexShrink: 0
 									},
-									children: /* @__PURE__ */ S(n, {})
+									children: /* @__PURE__ */ T(e, {})
 								}) : null]
 							})
-						}, e.id);
+						}, t.id);
 					})
 				] : null,
-				/* @__PURE__ */ S(_, {}),
-				/* @__PURE__ */ S(u, {
-					onClick: J,
-					children: /* @__PURE__ */ C(v, {
+				/* @__PURE__ */ T(x, {}),
+				/* @__PURE__ */ T(u, {
+					onClick: X,
+					children: /* @__PURE__ */ E(S, {
 						direction: "row",
 						sx: {
 							alignItems: "center",
 							gap: 2
 						},
-						children: [/* @__PURE__ */ S(v, {
+						children: [/* @__PURE__ */ T(S, {
 							sx: {
 								width: 20,
 								height: 20,
 								alignItems: "center"
 							},
-							children: /* @__PURE__ */ S(i, {})
-						}), /* @__PURE__ */ S(y, {
-							variant: "body1",
-							children: L
-						})]
+							children: /* @__PURE__ */ T(n, {})
+						}), /* @__PURE__ */ T(s, { children: B })]
 					})
 				})
 			]
 		}) : null] })
 	})] });
 };
-export { T as UserMenu };
+export { O as UserMenu };

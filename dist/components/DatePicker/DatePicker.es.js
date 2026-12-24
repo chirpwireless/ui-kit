@@ -1,6 +1,6 @@
-import { CurrentTheme as e } from "../../styles/constants.es.js";
-import { chirpPalette as t } from "../../theme/palette.es.js";
-import { InputLabel as n } from "../Select/components/InputLabel/index.es.js";
+import { chirpPalette as e } from "../../theme/palette.es.js";
+import { InputLabel as t } from "../Select/components/InputLabel/index.es.js";
+import { calendarPanel as n } from "../RangePicker/calendar.es.js";
 import { RangePickerWrapper as r } from "../RangePicker/RangePickerWrapper.es.js";
 import { Trigger as i } from "./style.es.js";
 import { useState as a } from "react";
@@ -17,15 +17,17 @@ var y = v, b = {
 	es: g,
 	fr: _
 }, x = ({ label: m, value: g, onChange: _, minDate: v }) => {
-	let { i18n: x } = f(), S = l(), C = t(S), [w, T] = a(null), E = g ? (/* @__PURE__ */ new Date(`${g}T00:00:00`)).toLocaleDateString() : "", D = g ? /* @__PURE__ */ new Date(`${g}T00:00:00`) : void 0, O = (e) => {
+	let { i18n: x } = f(), S = l(), C = e(S), [w, T] = a(null), E = g ? (/* @__PURE__ */ new Date(`${g}T00:00:00`)).toLocaleDateString() : "", D = g ? /* @__PURE__ */ new Date(`${g}T00:00:00`) : void 0, O = (e) => {
 		T(e.currentTarget);
 	}, k = () => {
 		T(null);
+	}, A = (e) => {
+		_((/* @__PURE__ */ new Date(e.getTime() - e.getTimezoneOffset() * 6e4)).toISOString().split("T")[0]), k();
 	};
 	return /* @__PURE__ */ d(o, {
 		fullWidth: !0,
 		children: [
-			m ? /* @__PURE__ */ u(n, { label: m }) : null,
+			m ? /* @__PURE__ */ u(t, { label: m }) : null,
 			/* @__PURE__ */ d(i, {
 				onClick: O,
 				children: [/* @__PURE__ */ u(c, {
@@ -38,7 +40,7 @@ var y = v, b = {
 					children: E
 				}), /* @__PURE__ */ u(p, { sx: {
 					fontSize: 16,
-					color: C.neutral.grey4
+					color: C.neutral.grey5
 				} })]
 			}),
 			/* @__PURE__ */ u(s, {
@@ -54,11 +56,8 @@ var y = v, b = {
 					horizontal: "left"
 				},
 				slotProps: { paper: { sx: {
-					mt: "4px",
-					backgroundColor: S.palette.mode === e.Dark ? C.neutral.grey1 : C.neutral.white,
-					border: `1px solid ${C.borders.primary}`,
-					borderRadius: "12px",
-					boxShadow: `0 8px 32px ${C.shadow ?? "rgba(0,0,0,0.14)"}`
+					...n(S),
+					mt: "4px"
 				} } },
 				children: /* @__PURE__ */ u(r, {
 					sx: {
@@ -68,9 +67,7 @@ var y = v, b = {
 					},
 					children: /* @__PURE__ */ u(y, {
 						date: D,
-						onChange: (e) => {
-							_((/* @__PURE__ */ new Date(e.getTime() - e.getTimezoneOffset() * 6e4)).toISOString().split("T")[0]), k();
-						},
+						onChange: A,
 						minDate: v,
 						locale: b[x.language] ?? h,
 						weekStartsOn: 1

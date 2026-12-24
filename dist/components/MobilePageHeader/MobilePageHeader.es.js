@@ -22,7 +22,6 @@ var s = ({ children: s, text: c, subText: l, sx: u }) => {
 				mt: 4
 			},
 			children: [/* @__PURE__ */ a(r, {
-				color: "neutral.primary",
 				variant: "h3",
 				sx: {
 					lineHeight: "28px",
@@ -30,8 +29,8 @@ var s = ({ children: s, text: c, subText: l, sx: u }) => {
 				},
 				children: c
 			}), l ? /* @__PURE__ */ a(r, {
-				color: "neutral.grey4",
 				variant: "body2",
+				sx: { color: "neutral.grey5" },
 				children: l
 			}) : null]
 		}), s]

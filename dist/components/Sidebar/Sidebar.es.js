@@ -45,14 +45,13 @@ var p = (e) => /* @__PURE__ */ d(r, { ...e }), m = (e) => {
 			}), /* @__PURE__ */ d(c, { sx: {
 				width: "100%",
 				borderColor: "borders.primary",
-				mb: 2
+				mb: 4
 			} })] }),
 			/* @__PURE__ */ d(t, { children: r.map((e, t) => {
 				let n = t === r.length - 1;
 				return /* @__PURE__ */ f(l, {
 					sx: {
 						width: "100%",
-						gap: 1,
 						mt: n ? "auto" : 0
 					},
 					children: [e.map((e) => /* @__PURE__ */ d(l, {
@@ -77,7 +76,10 @@ var p = (e) => /* @__PURE__ */ d(r, { ...e }), m = (e) => {
 					}) : null]
 				}, e[0]?.id ?? e[0]?.name ?? `routes-group-${t}`);
 			}) }),
-			w ? /* @__PURE__ */ d(e, { children: w }) : null
+			w ? /* @__PURE__ */ d(e, {
+				isCollapsed: g,
+				children: w
+			}) : null
 		]
 	});
 };

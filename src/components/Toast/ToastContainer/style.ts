@@ -3,7 +3,8 @@ import { ToastContainer } from 'react-toastify';
 
 export const Container = styled(ToastContainer)(({ theme }) => ({
     '&&&.Toastify__toast-container': {
-        width: 'min(460px, calc(100% - 2rem))',
+        '--toastify-toast-width': '100%',
+        width: 'min(380px, calc(100% - 2rem))',
         padding: 0,
         bottom: '16px',
         right: '32px',

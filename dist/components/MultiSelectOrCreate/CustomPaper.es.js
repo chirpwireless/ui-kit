@@ -46,8 +46,10 @@ var y = m(c)(({ theme: e }) => ({
 				}),
 				/* @__PURE__ */ _(p, {
 					variant: "body2",
-					color: "neutral.grey4",
-					sx: { mb: 3 },
+					sx: {
+						mb: 3,
+						color: "neutral.grey5"
+					},
 					children: L
 				}),
 				/* @__PURE__ */ v(d, {
@@ -82,8 +84,10 @@ var y = m(c)(({ theme: e }) => ({
 				}),
 				/* @__PURE__ */ _(p, {
 					variant: "body2",
-					color: "neutral.grey4",
-					sx: { mb: 3 },
+					sx: {
+						mb: 3,
+						color: "neutral.grey5"
+					},
 					children: W
 				}),
 				/* @__PURE__ */ v(d, {
@@ -222,7 +226,7 @@ var y = m(c)(({ theme: e }) => ({
 						disabled: !0
 					}), /* @__PURE__ */ _(p, {
 						variant: "body2",
-						color: "neutral.grey4",
+						sx: { color: "neutral.grey5" },
 						children: O
 					})]
 				})

@@ -43,13 +43,14 @@ export const SidebarLogo = ({
             sx={{
                 width: '100%',
                 justifyContent: isSidebarCollapsed ? 'center' : 'space-between',
-                alignItems: 'start',
+                alignItems: 'center',
                 gap: 0,
+                mb: 4,
             }}
         >
             {renderLogo()}
             {isSidebarHovered ? (
-                <S.SideBarToggledWrap>
+                <S.SideBarToggledWrap isCollapsed={isSidebarCollapsed}>
                     <SidebarToggle
                         isSidebarHovered={isSidebarHovered}
                         isSidebarCollapsed={isSidebarCollapsed}
