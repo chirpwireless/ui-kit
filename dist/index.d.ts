@@ -1,5 +1,5 @@
 export { getTheme, lightTheme as kiloLightTheme, darkTheme as kiloDarkTheme, chirpLightTheme, chirpDarkTheme, themeTemplate, themeMixins, createComponents, createBarTheme, } from './theme';
-export type { GetThemeOptions, ThemeVariant, PaletteNeutral, PalettePrimaryColors, PaletteBorders, PaletteAlerts, PaletteFraming, PaletteAdditionalColors, PaletteWidgets, } from './theme';
+export type { GetThemeOptions, ThemeVariant, PaletteNeutral, PalettePrimaryColors, PaletteBorders, PaletteAlerts, PaletteFraming, PaletteAdditionalColors, PaletteWidgets, PaletteChartColors, PaletteShades, PaletteWidgetNeutral, PaletteElevation, DesignSystemTypographyKey, } from './theme';
 export { Sidebar } from './components/Sidebar';
 export type { SidebarItem, SidebarProps, SidebarLinkComponent, SidebarLinkComponentProps } from './components/Sidebar';
 export { SidebarLogo, SidebarToggle, SidebarDefaultLink } from './components/Sidebar';

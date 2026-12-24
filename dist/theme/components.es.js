@@ -28,7 +28,7 @@ var t = (t) => ({
 			fontSize: "13px",
 			lineHeight: "20px",
 			fontWeight: 500,
-			letterSpacing: "0.5px",
+			letterSpacing: "0.4px",
 			"&:hover": { boxShadow: "none" }
 		},
 		containedPrimary: {

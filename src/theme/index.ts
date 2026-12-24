@@ -21,6 +21,11 @@ export type {
     PaletteFraming,
     PaletteAdditionalColors,
     PaletteWidgets,
+    PaletteChartColors,
+    PaletteShades,
+    PaletteWidgetNeutral,
+    PaletteElevation,
+    DesignSystemTypographyKey,
 } from './augmentation';
 
 export type { ChirpPaletteOptions };

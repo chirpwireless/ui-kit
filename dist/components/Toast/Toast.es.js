@@ -24,7 +24,7 @@ var g = {
 		children: [
 			/* @__PURE__ */ f(o, { children: /* @__PURE__ */ f(y, {}) }),
 			/* @__PURE__ */ p(u, { children: [/* @__PURE__ */ f(l, {
-				variant: "h5",
+				variant: "h4",
 				sx: { mb: .5 },
 				children: v(r)
 			}), /* @__PURE__ */ f(c, {
