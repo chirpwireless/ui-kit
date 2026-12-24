@@ -6,7 +6,18 @@ import * as S from './style';
 
 export type ButtonProps = {
     size: 'small' | 'medium' | 'big';
-    variant: 'primary' | 'secondary' | 'tertiary' | 'icon' | 'text' | 'outlined' | 'sidebar' | 'grouped';
+    /** `dangerFilled` is only for the confirm button of a destructive window; elsewhere use `danger` */
+    variant:
+        | 'primary'
+        | 'secondary'
+        | 'tertiary'
+        | 'icon'
+        | 'text'
+        | 'outlined'
+        | 'sidebar'
+        | 'grouped'
+        | 'danger'
+        | 'dangerFilled';
     fullWidth?: boolean;
     hasIcon?: boolean;
 } & ButtonBaseProps;

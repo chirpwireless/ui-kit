@@ -1,0 +1,42 @@
+import type { Meta, StoryObj } from '@storybook/react-vite';
+import { fn } from 'storybook/test';
+
+import { BaseModal } from './BaseModal';
+
+const meta: Meta<typeof BaseModal> = {
+    title: 'UI/BaseModal',
+    component: BaseModal,
+    parameters: {
+        layout: 'centered',
+    },
+    tags: ['autodocs'],
+};
+
+export default meta;
+
+type Story = StoryObj<typeof BaseModal>;
+
+export const Default: Story = {
+    args: {
+        open: true,
+        customMaxWidth: '450px',
+        title: 'Restore this version?',
+        subtitle: 'The current version stays in the history',
+        primaryButtonText: 'Restore',
+        onPrimaryAction: fn(),
+        onSecondaryAction: fn(),
+    },
+};
+
+export const Destructive: Story = {
+    args: {
+        open: true,
+        customMaxWidth: '450px',
+        title: 'Delete this rule?',
+        subtitle: 'This cannot be undone',
+        primaryButtonText: 'Delete',
+        onPrimaryAction: fn(),
+        onSecondaryAction: fn(),
+        isDestructive: true,
+    },
+};

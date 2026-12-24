@@ -37,8 +37,9 @@ export const DeleteModal: Story = {
     render: () => (
         <ConfirmationDialog
             isOpen
-            title="Delete calendar?"
-            subTitle="Upon pushing the Delete button your calendar will be permanently deleted"
+            title="Delete this calendar?"
+            subTitle="This cannot be undone"
+            isDestructive
             icon={<TrashIcon />}
             onConfirm={() => {}}
             confirmButtonText="Delete"

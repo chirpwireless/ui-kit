@@ -21,6 +21,7 @@ export const BaseModal: React.FC<BaseModalProps> = ({
     customMaxWidth = '650px',
     disabledPrimaryButton = false,
     isLoading,
+    isDestructive = false,
     activeStep,
     steps,
     onClose,
@@ -69,13 +70,17 @@ export const BaseModal: React.FC<BaseModalProps> = ({
 
                 <S.Action>
                     {onSecondaryAction && (
-                        <Button size="medium" variant="secondary" onClick={onSecondaryAction}>
+                        <Button
+                            size="medium"
+                            variant={isDestructive ? 'tertiary' : 'secondary'}
+                            onClick={onSecondaryAction}
+                        >
                             {secondaryButtonText || t('Cancel')}
                         </Button>
                     )}
                     <Button
                         size="medium"
-                        variant="primary"
+                        variant={isDestructive ? 'dangerFilled' : 'primary'}
                         fullWidth
                         onClick={onPrimaryAction}
                         disabled={disabledPrimaryButton || isLoading}

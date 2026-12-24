@@ -163,6 +163,35 @@ export const Button = styled(ButtonBase, { shouldForwardProp: (prop) => !STYLE_O
         },
     }),
 
+    ...(variant === 'danger' && {
+        background: chirpPalette(theme).alerts.alertLight,
+        color: chirpPalette(theme).alerts.alertText,
+
+        '&:hover, &:active': {
+            background: chirpPalette(theme).alerts.alertLightHover,
+        },
+    }),
+
+    ...(variant === 'dangerFilled' && {
+        background: chirpPalette(theme).alerts.alertFill,
+        color: theme.palette.secondary.main,
+
+        '&:hover, &:active': {
+            background: chirpPalette(theme).alerts.alertFillHover,
+        },
+    }),
+
+    ...((variant === 'danger' || variant === 'dangerFilled') && {
+        '&:disabled': {
+            opacity: '0.3',
+        },
+
+        '&:focus-visible': {
+            outline: `2px solid ${chirpPalette(theme).primaryColors.accentHover}`,
+            outlineOffset: '2px',
+        },
+    }),
+
     ...(variant === 'text' && {
         padding: 0,
         minHeight: '20px',
