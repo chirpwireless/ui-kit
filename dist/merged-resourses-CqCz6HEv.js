@@ -76,6 +76,24 @@ var e = {
 			"Search location": "Search location",
 			"Search by name": "Search by name"
 		},
+		ListFilterBar: {
+			"Add filter": "Add filter",
+			Applied: "Applied",
+			"Applied filters": "Applied filters",
+			"Quick filters": "Quick filters",
+			Apply: "Apply",
+			"Clear filters": "Clear filters",
+			Close: "Close",
+			Search: "Search",
+			"Nothing matches “{{query}}”": "Nothing matches “{{query}}”",
+			"{{label}} is": "{{label}} is",
+			"not available": "not available",
+			"{{count}} not available_one": "{{count}} not available",
+			"{{count}} not available_other": "{{count}} not available",
+			"Remove filter {{text}}": "Remove filter {{text}}",
+			"Too long, not applied (up to {{limit}} characters)": "Too long, not applied (up to {{limit}} characters)",
+			"Up to {{limit}} values": "Up to {{limit}} values"
+		},
 		RangePicker: {
 			"Choose date range": "Choose date range",
 			"Start date": "Start date",
@@ -117,7 +135,10 @@ var e = {
 		"Yes, delete": "Yes, delete",
 		"Are you sure you want to edit \"{{name}}\" tag?": "Are you sure you want to edit \"{{name}}\" tag?",
 		"After you edit this tag, the devices it is assigned to will use the updated name.": "After you edit this tag, the devices it is assigned to will use the updated name.",
-		"Yes, edit": "Yes, edit"
+		"Yes, edit": "Yes, edit",
+		"Leave without saving changes?": "Leave without saving changes?",
+		"What you entered here will be lost.": "What you entered here will be lost.",
+		Leave: "Leave"
 	},
 	fr: {
 		Close: "Fermer",
@@ -196,6 +217,24 @@ var e = {
 			"Search location": "Rechercher un emplacement",
 			"Search by name": "Rechercher par nom"
 		},
+		ListFilterBar: {
+			"Add filter": "Ajouter un filtre",
+			Applied: "Appliqué",
+			"Applied filters": "Filtres appliqués",
+			"Quick filters": "Filtres rapides",
+			Apply: "Appliquer",
+			"Clear filters": "Effacer les filtres",
+			Close: "Fermer",
+			Search: "Rechercher",
+			"Nothing matches “{{query}}”": "Aucun résultat pour « {{query}} »",
+			"{{label}} is": "{{label}} est",
+			"not available": "non disponible",
+			"{{count}} not available_one": "{{count}} non disponible",
+			"{{count}} not available_other": "{{count}} non disponibles",
+			"Remove filter {{text}}": "Retirer le filtre {{text}}",
+			"Too long, not applied (up to {{limit}} characters)": "Trop long, non appliqué ({{limit}} caractères maximum)",
+			"Up to {{limit}} values": "{{limit}} valeurs maximum"
+		},
 		RangePicker: {
 			"Choose date range": "Choisir une plage de dates",
 			"Start date": "Date de début",
@@ -237,7 +276,10 @@ var e = {
 		"Yes, delete": "Oui, supprimer",
 		"Are you sure you want to edit \"{{name}}\" tag?": "Êtes-vous sûr de vouloir modifier le tag \"{{name}}\" ?",
 		"After you edit this tag, the devices it is assigned to will use the updated name.": "Après avoir modifié ce tag, les appareils auxquels il est attribué utiliseront le nom mis à jour.",
-		"Yes, edit": "Oui, modifier"
+		"Yes, edit": "Oui, modifier",
+		"Leave without saving changes?": "Quitter sans enregistrer les modifications?",
+		"What you entered here will be lost.": "Ce que vous avez saisi ici sera perdu.",
+		Leave: "Quitter"
 	},
 	de: {
 		Close: "Schließen",
@@ -316,6 +358,24 @@ var e = {
 			"Search location": "Standort suchen",
 			"Search by name": "Nach Name suchen"
 		},
+		ListFilterBar: {
+			"Add filter": "Filter hinzufügen",
+			Applied: "Angewendet",
+			"Applied filters": "Angewendete Filter",
+			"Quick filters": "Schnellfilter",
+			Apply: "Anwenden",
+			"Clear filters": "Filter zurücksetzen",
+			Close: "Schließen",
+			Search: "Suchen",
+			"Nothing matches “{{query}}”": "Nichts entspricht „{{query}}“",
+			"{{label}} is": "{{label}} ist",
+			"not available": "nicht verfügbar",
+			"{{count}} not available_one": "{{count}} nicht verfügbar",
+			"{{count}} not available_other": "{{count}} nicht verfügbar",
+			"Remove filter {{text}}": "Filter entfernen, {{text}}",
+			"Too long, not applied (up to {{limit}} characters)": "Zu lang, nicht angewendet (höchstens {{limit}} Zeichen)",
+			"Up to {{limit}} values": "Höchstens {{limit}} Werte"
+		},
 		RangePicker: {
 			"Choose date range": "Datumsbereich auswählen",
 			"Start date": "Startdatum",
@@ -357,7 +417,10 @@ var e = {
 		"Yes, delete": "Ja, löschen",
 		"Are you sure you want to edit \"{{name}}\" tag?": "Sind Sie sicher, dass Sie den Tag \"{{name}}\" bearbeiten möchten?",
 		"After you edit this tag, the devices it is assigned to will use the updated name.": "Nach der Bearbeitung dieses Tags verwenden die zugewiesenen Geräte den aktualisierten Namen.",
-		"Yes, edit": "Ja, bearbeiten"
+		"Yes, edit": "Ja, bearbeiten",
+		"Leave without saving changes?": "Ohne Speichern verlassen?",
+		"What you entered here will be lost.": "Ihre Eingaben hier gehen verloren.",
+		Leave: "Verlassen"
 	},
 	es: {
 		Close: "Cerrar",
@@ -436,6 +499,24 @@ var e = {
 			"Search location": "Buscar ubicación",
 			"Search by name": "Buscar por nombre"
 		},
+		ListFilterBar: {
+			"Add filter": "Añadir filtro",
+			Applied: "Aplicado",
+			"Applied filters": "Filtros aplicados",
+			"Quick filters": "Filtros rápidos",
+			Apply: "Aplicar",
+			"Clear filters": "Borrar filtros",
+			Close: "Cerrar",
+			Search: "Buscar",
+			"Nothing matches “{{query}}”": "Nada coincide con «{{query}}»",
+			"{{label}} is": "{{label}} es",
+			"not available": "no disponible",
+			"{{count}} not available_one": "{{count}} no disponible",
+			"{{count}} not available_other": "{{count}} no disponibles",
+			"Remove filter {{text}}": "Quitar el filtro {{text}}",
+			"Too long, not applied (up to {{limit}} characters)": "Demasiado largo, no aplicado (máximo {{limit}} caracteres)",
+			"Up to {{limit}} values": "Máximo {{limit}} valores"
+		},
 		RangePicker: {
 			"Choose date range": "Elegir rango de fechas",
 			"Start date": "Fecha de inicio",
@@ -477,7 +558,10 @@ var e = {
 		"Yes, delete": "Sí, eliminar",
 		"Are you sure you want to edit \"{{name}}\" tag?": "¿Estás seguro de que quieres editar la etiqueta \"{{name}}\"?",
 		"After you edit this tag, the devices it is assigned to will use the updated name.": "Después de editar esta etiqueta, los dispositivos a los que está asignada usarán el nombre actualizado.",
-		"Yes, edit": "Sí, editar"
+		"Yes, edit": "Sí, editar",
+		"Leave without saving changes?": "¿Salir sin guardar los cambios?",
+		"What you entered here will be lost.": "Se perderá lo que ha introducido aquí.",
+		Leave: "Salir"
 	},
 	ru: {
 		Close: "Закрыть",
@@ -556,6 +640,26 @@ var e = {
 			"Search location": "Поиск местоположения",
 			"Search by name": "Поиск по названию"
 		},
+		ListFilterBar: {
+			"Add filter": "Добавить фильтр",
+			Applied: "Применён",
+			"Applied filters": "Применённые фильтры",
+			"Quick filters": "Быстрые фильтры",
+			Apply: "Применить",
+			"Clear filters": "Сбросить фильтры",
+			Close: "Закрыть",
+			Search: "Поиск",
+			"Nothing matches “{{query}}”": "Ничего не найдено: «{{query}}»",
+			"{{label}} is": "{{label}}:",
+			"not available": "недоступно",
+			"{{count}} not available_one": "{{count}} недоступно",
+			"{{count}} not available_other": "{{count}} недоступно",
+			"Remove filter {{text}}": "Снять фильтр {{text}}",
+			"Too long, not applied (up to {{limit}} characters)": "Слишком длинный запрос, не применён (до {{limit}} знаков)",
+			"Up to {{limit}} values": "Не больше {{limit}} значений",
+			"{{count}} not available_few": "{{count}} недоступно",
+			"{{count}} not available_many": "{{count}} недоступно"
+		},
 		RangePicker: {
 			"Choose date range": "Выберите диапазон дат",
 			"Start date": "Дата начала",
@@ -597,7 +701,151 @@ var e = {
 		"Yes, delete": "Да, удалить",
 		"Are you sure you want to edit \"{{name}}\" tag?": "Вы уверены, что хотите изменить тег \"{{name}}\"?",
 		"After you edit this tag, the devices it is assigned to will use the updated name.": "После изменения этого тега назначенные устройства будут использовать обновлённое имя.",
-		"Yes, edit": "Да, изменить"
+		"Yes, edit": "Да, изменить",
+		"Leave without saving changes?": "Выйти без сохранения изменений?",
+		"What you entered here will be lost.": "Введённые здесь данные будут потеряны.",
+		Leave: "Выйти"
+	},
+	pt: {
+		Close: "Fechar",
+		"I agree": "Concordo",
+		Yes: "Sim",
+		No: "Não",
+		Back: "Voltar",
+		Continue: "Continuar",
+		error: "erro",
+		warning: "aviso",
+		success: "sucesso",
+		Photo: "Foto",
+		widgets: {
+			"No data": "Sem dados",
+			"Current value": "Atual {{value}}",
+			"Max value": "Máx. {{value}}",
+			"Min value": "Mín. {{value}}",
+			average: "Média",
+			current: "Atual",
+			normal: "Normal",
+			Max: "Máx.",
+			Min: "Mín.",
+			"Last update": "Última atualização:",
+			"Show graph": "Mostrar gráfico",
+			"Units of measurement": "Unidades de medida",
+			"Set the optimal value range": "Definir a faixa ideal de valores",
+			"Online data": "Dados em tempo real",
+			"Data for period": "Dados do período",
+			Reset: "Redefinir",
+			All: "Todos",
+			On: "Ligado",
+			Off: "Desligado",
+			from: "De",
+			to: "Até",
+			Saved: "Salvo",
+			Save: "Salvar",
+			max: "máx.",
+			min: "mín.",
+			avg: "méd.",
+			L: "L",
+			Fuel: "Combustível"
+		},
+		colorPicker: { Color: "Cor" },
+		logout: {
+			Logout: "Sair",
+			modal: { "Are you sure that you want to logout?": "Tem certeza de que deseja sair?" }
+		},
+		map: {
+			"Your location": "Sua localização",
+			"GPS tracker": "Rastreador GPS",
+			"Search location": "Buscar local",
+			Search: "Buscar",
+			Line: "Linha",
+			Circle: "Círculo",
+			Polygon: "Polígono",
+			ToggleAttribution: "Mostrar ou ocultar créditos",
+			MapFeedback: "Comentários sobre o mapa",
+			Enter: "Entrar em tela cheia",
+			Exit: "Sair da tela cheia",
+			FindMyLocation: "Encontrar minha localização",
+			LocationNotAvailable: "Localização indisponível",
+			Title: "Mapa",
+			ResetBearing: "Alinhar ao norte",
+			ZoomIn: "Aproximar",
+			ZoomOut: "Afastar",
+			CtrlMessage: "Use Ctrl + rolagem para ampliar o mapa",
+			CmdMessage: "Use ⌘ + rolagem para ampliar o mapa",
+			Message: "Use dois dedos para mover o mapa"
+		},
+		modal: {
+			Cancel: "Cancelar",
+			Confirm: "Confirmar"
+		},
+		DropdownMultiselect: { "Search by name": "Buscar por nome" },
+		SearchInput: {
+			"Search location": "Buscar local",
+			"Search by name": "Buscar por nome"
+		},
+		ListFilterBar: {
+			"Add filter": "Adicionar filtro",
+			Applied: "Aplicado",
+			"Applied filters": "Filtros aplicados",
+			"Quick filters": "Filtros rápidos",
+			Apply: "Aplicar",
+			"Clear filters": "Limpar filtros",
+			Close: "Fechar",
+			Search: "Buscar",
+			"Nothing matches “{{query}}”": "Nada corresponde a “{{query}}”",
+			"{{label}} is": "{{label}} é",
+			"not available": "não disponível",
+			"{{count}} not available_one": "{{count}} não disponível",
+			"{{count}} not available_other": "{{count}} não disponíveis",
+			"Remove filter {{text}}": "Remover o filtro {{text}}",
+			"Too long, not applied (up to {{limit}} characters)": "Longo demais, não aplicado (máximo de {{limit}} caracteres)",
+			"Up to {{limit}} values": "Máximo de {{limit}} valores"
+		},
+		RangePicker: {
+			"Choose date range": "Escolher período",
+			"Start date": "Data de início",
+			"End date": "Data de término",
+			Input: "Entrada",
+			Label: "Rótulo",
+			"Clear data range": "Limpar período",
+			"Apply changes": "Aplicar alterações",
+			"Previous Month": "Mês anterior",
+			"Next Month": "Próximo mês",
+			today: "Hoje",
+			"last week": "Última semana",
+			"last month": "Último mês",
+			"last 2 months": "Últimos 2 meses"
+		},
+		UserPopup: {
+			"Connect your wallet": "Conectar sua carteira",
+			themeSwith: {
+				Dark: "Escuro",
+				Light: "Claro"
+			}
+		},
+		PhoneField: { countries: {
+			USA: "EUA",
+			Russia: "Rússia",
+			Germany: "Alemanha",
+			Portugal: "Portugal",
+			Spain: "Espanha",
+			France: "França"
+		} },
+		Search: "Buscar",
+		"Enter tag name here to add new tag...": "Digite aqui o nome para adicionar uma etiqueta...",
+		"Enter tag name": "Digite o nome da etiqueta",
+		"Select tags": "Selecionar etiquetas",
+		"Are you sure you want to delete \"{{name}}\" tag?": "Tem certeza de que deseja excluir a etiqueta \"{{name}}\"?",
+		"After you delete this tag, the devices it's assigned to will no longer use it.": "Depois de excluir esta etiqueta, os dispositivos aos quais ela está atribuída deixarão de usá-la.",
+		Cancel: "Cancelar",
+		Confirm: "Confirmar",
+		"Yes, delete": "Sim, excluir",
+		"Are you sure you want to edit \"{{name}}\" tag?": "Tem certeza de que deseja editar a etiqueta \"{{name}}\"?",
+		"After you edit this tag, the devices it is assigned to will use the updated name.": "Depois de editar esta etiqueta, os dispositivos aos quais ela está atribuída usarão o novo nome.",
+		"Yes, edit": "Sim, editar",
+		"Leave without saving changes?": "Sair sem salvar as alterações?",
+		"What you entered here will be lost.": "O que você digitou aqui será perdido.",
+		Leave: "Sair"
 	}
 }, t = { uiKit: e }, n = { ...t };
 export { n as mergedResources, t as uiKitModule, e as ui_kit_default };

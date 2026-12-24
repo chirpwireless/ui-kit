@@ -1,85 +1,87 @@
 import { Button as e } from "../Button/Button.es.js";
 import { Radio as t } from "../Radio/Radio.es.js";
-import { ButtonGroup as n, Dialog as r, Text as i, TextWrapper as a, Wrapper as o } from "./style.es.js";
-import { useState as s } from "react";
-import { Divider as c, FormControlLabel as l, RadioGroup as u, Stack as d, Typography as f } from "@mui/material";
-import { jsx as p, jsxs as m } from "react/jsx-runtime";
-import { useTranslation as h } from "react-i18next";
+import { closeOnEscape as n } from "../../helpers/close-on-escape.es.js";
+import { ButtonGroup as r, Dialog as i, Text as a, TextWrapper as o, Wrapper as s } from "./style.es.js";
+import { useState as c } from "react";
+import { Divider as l, FormControlLabel as u, RadioGroup as d, Stack as f, Typography as p } from "@mui/material";
+import { jsx as m, jsxs as h } from "react/jsx-runtime";
+import { useTranslation as g } from "react-i18next";
 // src/components/QuestionPromptModal/QuestionPromptModal.tsx
-var g = ({ isOpen: g, title: _, subTitle: v, icon: y, confirmText: b, cancelText: x, confirmButtonText: S, cancelButtonText: C, onCancel: w, onConfirm: T, buttonDirection: E }) => {
-	let { t: D } = h("uiKit"), [O, k] = s(void 0), A = (e) => {
-		k(e);
+var _ = ({ isOpen: _, title: v, subTitle: y, icon: b, confirmText: x, cancelText: S, confirmButtonText: C, cancelButtonText: w, onCancel: T, onConfirm: E, buttonDirection: D }) => {
+	let { t: O } = g("uiKit"), [k, A] = c(void 0), j = (e) => {
+		A(e);
 	};
-	return /* @__PURE__ */ p(r, {
-		open: g,
+	return /* @__PURE__ */ m(i, {
+		open: _,
+		onClose: n(T),
 		slotProps: { backdrop: { sx: {
 			backdropFilter: "blur(5px)",
 			background: "rgba(0, 0, 0, 0.12)"
 		} } },
-		children: /* @__PURE__ */ m(o, { children: [
-			y,
-			/* @__PURE__ */ m(d, {
+		children: /* @__PURE__ */ h(s, { children: [
+			b,
+			/* @__PURE__ */ h(f, {
 				sx: { gap: 3 },
-				children: [/* @__PURE__ */ p(f, {
+				children: [/* @__PURE__ */ m(p, {
 					variant: "caption",
 					sx: { color: "neutral.grey5" },
-					children: v
-				}), /* @__PURE__ */ p(f, {
+					children: y
+				}), /* @__PURE__ */ m(p, {
 					variant: "h4",
-					children: _
+					children: v
 				})]
 			}),
-			/* @__PURE__ */ p(c, { sx: {
+			/* @__PURE__ */ m(l, { sx: {
 				borderColor: "borders.primary",
 				width: "100%"
 			} }),
-			/* @__PURE__ */ m(a, { children: [/* @__PURE__ */ p(u, { children: /* @__PURE__ */ p(l, {
+			/* @__PURE__ */ h(o, { children: [/* @__PURE__ */ m(d, { children: /* @__PURE__ */ m(u, {
 				sx: {
 					margin: 0,
 					gap: 2,
 					alignItems: "start"
 				},
-				control: /* @__PURE__ */ p(t, {
-					checked: O === !0,
-					onClick: () => A(!0)
+				control: /* @__PURE__ */ m(t, {
+					checked: k === !0,
+					onClick: () => j(!0)
 				}),
-				label: /* @__PURE__ */ m(i, { children: [/* @__PURE__ */ m(f, {
+				label: /* @__PURE__ */ h(a, { children: [/* @__PURE__ */ h(p, {
 					component: "span",
-					children: [D("Yes"), ", "]
-				}), b] })
-			}) }), /* @__PURE__ */ p(u, { children: /* @__PURE__ */ p(l, {
-				sx: {
-					margin: 0,
-					gap: 2,
-					alignItems: "start"
-				},
-				control: /* @__PURE__ */ p(t, {
-					checked: O === !1,
-					onClick: () => A(!1)
-				}),
-				label: /* @__PURE__ */ m(i, { children: [/* @__PURE__ */ m(f, {
-					component: "span",
-					children: [D("No"), ", "]
+					children: [O("Yes"), ", "]
 				}), x] })
+			}) }), /* @__PURE__ */ m(d, { children: /* @__PURE__ */ m(u, {
+				sx: {
+					margin: 0,
+					gap: 2,
+					alignItems: "start"
+				},
+				control: /* @__PURE__ */ m(t, {
+					checked: k === !1,
+					onClick: () => j(!1)
+				}),
+				label: /* @__PURE__ */ h(a, { children: [/* @__PURE__ */ h(p, {
+					component: "span",
+					children: [O("No"), ", "]
+				}), S] })
 			}) })] }),
-			/* @__PURE__ */ m(n, {
-				direction: E,
-				children: [/* @__PURE__ */ p(e, {
+			/* @__PURE__ */ h(r, {
+				direction: D,
+				children: [/* @__PURE__ */ m(e, {
 					variant: "secondary",
 					size: "medium",
 					fullWidth: !0,
-					onClick: w,
-					children: C || D("Back")
-				}), /* @__PURE__ */ p(e, {
+					onClick: T,
+					children: w || O("Back")
+				}), /* @__PURE__ */ m(e, {
 					variant: "primary",
 					size: "medium",
 					fullWidth: !0,
-					onClick: () => T(O),
-					disabled: O === void 0,
-					children: S || D("Continue")
+					onClick: () => E(k),
+					disabled: k === void 0,
+					children: C || O("Continue")
 				})]
 			})
 		] })
 	});
 };
-export { g as QuestionPromptModal };
+export { _ as QuestionPromptModal };

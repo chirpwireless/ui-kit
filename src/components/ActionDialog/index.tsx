@@ -2,6 +2,7 @@ import { SxProps, Theme } from '@mui/material';
 import { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import { closeOnEscape } from '../../helpers/close-on-escape';
 import { ModalButton, ModalWindow } from '../ModalWindow';
 import { StatusIcon, type StatusIconType } from '../StatusIcon';
 
@@ -41,6 +42,7 @@ export const ActionDialog: React.FC<Props> = ({
     return (
         <ModalWindow
             open={isOpen}
+            onClose={closeOnEscape(isLoading ? undefined : onClose)}
             sx={sx}
             width="320px"
             title={title}

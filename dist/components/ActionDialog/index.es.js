@@ -1,29 +1,31 @@
-import { ModalWindow as e } from "../ModalWindow/ModalWindow.es.js";
-import { ModalButton as t } from "../ModalWindow/ModalButton.es.js";
-import { StatusIcon as n } from "../StatusIcon/StatusIcon.es.js";
-import { Fragment as r, jsx as i, jsxs as a } from "react/jsx-runtime";
-import { useTranslation as o } from "react-i18next";
+import { closeOnEscape as e } from "../../helpers/close-on-escape.es.js";
+import { ModalWindow as t } from "../ModalWindow/ModalWindow.es.js";
+import { ModalButton as n } from "../ModalWindow/ModalButton.es.js";
+import { StatusIcon as r } from "../StatusIcon/StatusIcon.es.js";
+import { Fragment as i, jsx as a, jsxs as o } from "react/jsx-runtime";
+import { useTranslation as s } from "react-i18next";
 // src/components/ActionDialog/index.tsx
-var s = ({ isOpen: s, title: c, description: l, nodeDescription: u, buttonText: d, sx: f, status: p = "accent", icon: m, onApply: h, onClose: g, isLoading: _ }) => {
-	let { t: v } = o("uiKit");
-	return /* @__PURE__ */ i(e, {
-		open: s,
-		sx: f,
+var c = ({ isOpen: c, title: l, description: u, nodeDescription: d, buttonText: f, sx: p, status: m = "accent", icon: h, onApply: g, onClose: _, isLoading: v }) => {
+	let { t: y } = s("uiKit");
+	return /* @__PURE__ */ a(t, {
+		open: c,
+		onClose: e(v ? void 0 : _),
+		sx: p,
 		width: "320px",
-		title: c,
-		text: u || l ? /* @__PURE__ */ a(r, { children: [u, l] }) : null,
-		icon: m ?? /* @__PURE__ */ i(n, { type: p }),
-		actions: /* @__PURE__ */ a(r, { children: [g ? /* @__PURE__ */ i(t, {
+		title: l,
+		text: d || u ? /* @__PURE__ */ o(i, { children: [d, u] }) : null,
+		icon: h ?? /* @__PURE__ */ a(r, { type: m }),
+		actions: /* @__PURE__ */ o(i, { children: [_ ? /* @__PURE__ */ a(n, {
 			variant: "secondary",
-			onClick: g,
-			children: v("Close")
-		}) : null, /* @__PURE__ */ i(t, {
+			onClick: _,
+			children: y("Close")
+		}) : null, /* @__PURE__ */ a(n, {
 			variant: "primary",
-			onClick: h,
-			disabled: _,
-			isLoading: _,
-			children: d
+			onClick: g,
+			disabled: v,
+			isLoading: v,
+			children: f
 		})] })
 	});
 };
-export { s as ActionDialog };
+export { c as ActionDialog };

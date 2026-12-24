@@ -18,6 +18,10 @@ export const CheckboxIcon = styled('span')(({ theme }) => {
         'input:disabled ~ &': {
             borderColor: palette.borders.secondary,
         },
+        'input:focus-visible ~ &': {
+            outline: `${theme.spacing(0.5)} solid ${palette.primaryColors.accent}`,
+            outlineOffset: theme.spacing(0.25),
+        },
     };
 });
 

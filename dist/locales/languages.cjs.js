@@ -1,1 +1,1 @@
-Object.defineProperty(exports,Symbol.toStringTag,{value:`Module`});var e={en:`English`,de:`Deutsch`,fr:`Français`,es:`Español`,ru:`Русский`};exports.languages=e;
+Object.defineProperty(exports,Symbol.toStringTag,{value:`Module`});var e={en:`English`,de:`Deutsch`,fr:`Français`,es:`Español`,ru:`Русский`,pt:`Português`};exports.languages=e;

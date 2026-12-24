@@ -2,6 +2,7 @@ import { Box, SxProps, Theme } from '@mui/material';
 import { PropsWithChildren, ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import { closeOnEscape } from '../../helpers/close-on-escape';
 import { ModalButton, ModalWindow } from '../ModalWindow';
 import { StatusIcon, type StatusIconType } from '../StatusIcon';
 
@@ -49,6 +50,7 @@ export const ConfirmationDialog: React.FC<Props> = ({
     return (
         <ModalWindow
             open={isOpen}
+            onClose={closeOnEscape(isLoading ? undefined : onCancel)}
             sx={sx}
             width="320px"
             title={title}
