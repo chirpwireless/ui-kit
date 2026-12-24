@@ -1,0 +1,11 @@
+export declare const SEARCH_WIDTH = 70;
+export declare const MENU_MIN_WIDTH = 60;
+export declare const EDITOR_WIDTH = 75;
+export declare const PHRASE_MAX_WIDTH = 90;
+export declare const PHRASE_HEIGHT = 7;
+export declare const PHRASE_LOADING_WIDTH = 16;
+export declare const PHRASE_LOADING_HEIGHT = 3;
+export declare const OPTION_HEIGHT = 9;
+export declare const OPTIONS_MAX_HEIGHT: number;
+export declare const SMALL_ICON = 4;
+export declare const CLOSE_ICON = 5;

@@ -192,6 +192,8 @@ export * from './PenIcon';
 
 export * from './PhotoPlusIcon';
 
+export * from './PlusIcon';
+
 export * from './PingsIcon';
 
 export * from './PinIcon';

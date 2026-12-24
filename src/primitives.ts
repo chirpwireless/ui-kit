@@ -43,6 +43,18 @@ export { FilterItem } from './components/FilterItem';
 
 export type { FilterItemProps } from './components/FilterItem';
 
+export { ListFilterBar, isSearchTooLong } from './components/ListFilterBar';
+
+export type {
+    AppliedFilter,
+    AppliedMultiFilter,
+    FilterField,
+    FilterOption,
+    ListFilterBarProps,
+    MultiFilterField,
+    QuickChip,
+} from './components/ListFilterBar';
+
 export { StackRow, StackRowJC, StackRowJB, StackColumn, StackColumnS } from './components/Stacks';
 
 export { Dialog, DialogContent, CloseButton, DialogIconButton, DeviceDialog } from './components/Dialog';
@@ -77,7 +89,7 @@ export { SimpleCard, SimpleSmallCard } from './components/SimpleCard';
 
 export { GeneralInfoCard } from './components/GeneralInfoCard';
 
-export { Table, TableVirtualized, TableVirtualizedInfinite } from './components/Table';
+export { Table, TableVirtualized, TableVirtualizedInfinite, TableVirtualizedPage } from './components/Table';
 
 export { DEFAULT_ESTIMATE_SIZE } from './components/Table/TableVirtualizedInfinite';
 

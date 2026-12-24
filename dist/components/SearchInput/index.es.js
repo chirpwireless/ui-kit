@@ -5,19 +5,22 @@ import { InputAdornment as r, useTheme as i } from "@mui/material";
 import { jsx as a } from "react/jsx-runtime";
 import { useTranslation as o } from "react-i18next";
 // src/components/SearchInput/index.tsx
-var s = ({ value: s, sx: c, placeholder: l, onChange: u, size: d = "medium" }) => {
-	let f = i(), p = e(f), { t: m } = o("uiKit", { keyPrefix: "SearchInput" });
+var s = ({ value: s, sx: c, placeholder: l, onChange: u, size: d = "medium", autoFocus: f, errorText: p }) => {
+	let m = i(), h = e(m), { t: g } = o("uiKit", { keyPrefix: "SearchInput" });
 	return /* @__PURE__ */ a(n, {
 		type: "text",
 		sx: c,
 		value: s,
 		onChange: (e) => u(e.target.value),
-		placeholder: l || m("Search by name"),
+		placeholder: l || g("Search by name"),
 		variant: "outlined",
 		size: d,
+		autoFocus: f,
+		error: !!p,
+		helperText: p,
 		slotProps: { input: { startAdornment: /* @__PURE__ */ a(r, {
 			position: "start",
-			sx: { color: s ? p.primaryColors.accent : f.palette.text.disabled },
+			sx: { color: s ? h.primaryColors.accent : m.palette.text.disabled },
 			children: /* @__PURE__ */ a(t, {
 				width: "16px",
 				height: "16px"

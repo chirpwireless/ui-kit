@@ -1,0 +1,1 @@
+Object.defineProperty(exports,Symbol.toStringTag,{value:`Module`});var e=(e,t)=>[...e.trim()].length>t;exports.isSearchTooLong=e;

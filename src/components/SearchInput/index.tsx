@@ -1,4 +1,4 @@
-import { InputAdornment, SxProps, useTheme } from '@mui/material';
+import { InputAdornment, SxProps, type Theme, useTheme } from '@mui/material';
 import { useTranslation } from 'react-i18next';
 
 import { SearchIcon } from '../../icons';
@@ -8,13 +8,23 @@ import * as S from './style';
 
 type Props = {
     value: string;
-    sx?: SxProps;
+    sx?: SxProps<Theme>;
     placeholder?: string;
     onChange(name: string): void;
     size?: 'small' | 'medium';
+    autoFocus?: boolean;
+    errorText?: string;
 };
 
-export const SearchInput: React.FC<Props> = ({ value, sx, placeholder, onChange, size = 'medium' }) => {
+export const SearchInput: React.FC<Props> = ({
+    value,
+    sx,
+    placeholder,
+    onChange,
+    size = 'medium',
+    autoFocus,
+    errorText,
+}) => {
     const theme = useTheme();
     const palette = chirpPalette(theme);
     const { t } = useTranslation('uiKit', { keyPrefix: 'SearchInput' });
@@ -28,6 +38,9 @@ export const SearchInput: React.FC<Props> = ({ value, sx, placeholder, onChange,
             placeholder={placeholder || t('Search by name')}
             variant="outlined"
             size={size}
+            autoFocus={autoFocus}
+            error={Boolean(errorText)}
+            helperText={errorText}
             slotProps={{
                 input: {
                     startAdornment: (
