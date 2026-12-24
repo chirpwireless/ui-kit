@@ -61,6 +61,10 @@ export { FloatingBanner } from './components/FloatingBanner';
 
 export type { FloatingBannerProps } from './components/FloatingBanner';
 
+export { DeviceStatus } from './components/DeviceStatus';
+
+export type { DeviceStatusProps } from './components/DeviceStatus';
+
 export { FilterItem } from './components/FilterItem';
 
 export type { FilterItemProps } from './components/FilterItem';
@@ -108,6 +112,14 @@ export type { TableColumn, TableColumnDef, ExtendedTableColumnDef } from './comp
 export { Accordion } from './components/Accordion';
 
 export { Stepper } from './components/Stepper';
+
+export { AddPhoto } from './components/AddPhoto';
+
+export type { AddPhotoProps } from './components/AddPhoto';
+
+export { PhotoTile } from './components/PhotoTile';
+
+export type { PhotoTileProps } from './components/PhotoTile';
 
 export { Dropzone } from './components/Dropzone';
 
