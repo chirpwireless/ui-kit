@@ -16,6 +16,13 @@ export type { MultiSelectOrCreateProps, Tag } from './components/MultiSelectOrCr
 export { Tabs, TabBadge, TabsContainer } from './components/Tabs';
 export { Tooltip } from './components/Tooltip';
 export { Badge, SimpleBadge } from './components/Badge';
+export type { BadgeProps, BadgeState } from './components/Badge';
+export { StatusPill } from './components/StatusPill';
+export type { StatusPillProps, StatusPillTone } from './components/StatusPill';
+export { InlineAlert } from './components/InlineAlert';
+export type { InlineAlertProps, InlineAlertAction, InlineAlertTone } from './components/InlineAlert';
+export { FloatingBanner } from './components/FloatingBanner';
+export type { FloatingBannerProps } from './components/FloatingBanner';
 export { FilterItem } from './components/FilterItem';
 export type { FilterItemProps } from './components/FilterItem';
 export { StackRow, StackRowJC, StackRowJB, StackColumn, StackColumnS } from './components/Stacks';
