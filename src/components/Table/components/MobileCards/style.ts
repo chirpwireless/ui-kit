@@ -36,7 +36,7 @@ export const FieldLabel = styled('div')(({ theme }) => {
         lineHeight: '20px',
         letterSpacing: '0.2px',
         fontFamily: theme.typography.fontFamily,
-        color: palette.neutral.grey3,
+        color: palette.neutral.grey5,
         flexShrink: 0,
     };
 });

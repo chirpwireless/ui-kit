@@ -26,7 +26,7 @@ export const HeadCell = styled(MuiTableCell)(({ theme }) => {
         fontSize: '14px',
         lineHeight: '20px',
         fontFamily: theme.typography.fontFamily,
-        color: palette.neutral.grey3,
+        color: palette.neutral.grey5,
         whiteSpace: 'nowrap',
         cursor: 'auto',
         letterSpacing: '0.2px',

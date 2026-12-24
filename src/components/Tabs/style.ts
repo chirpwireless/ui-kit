@@ -2,6 +2,13 @@ import { Box, Tab as MuiTab, Tabs as MuiTabs, styled } from '@mui/material';
 
 import { chirpPalette } from '../../theme/palette';
 
+// 12 px to the label with the border of the tab
+const TAB_SIZE = {
+    height: '24px',
+    maxHeight: '24px',
+    padding: '0 11px',
+};
+
 export const TabBadge = styled('span')(({ theme }) => {
     const palette = chirpPalette(theme);
 
@@ -17,7 +24,7 @@ export const TabBadge = styled('span')(({ theme }) => {
         lineHeight: '12px',
         fontWeight: 400,
         letterSpacing: '0.5px',
-        backgroundColor: palette.neutral.white,
+        backgroundColor: theme.palette.background.primary,
         color: palette.neutral.grey5,
 
         '.Mui-selected &': {
@@ -34,19 +41,15 @@ export const TabsContainer = styled(Box)(({ theme }) => ({
     width: 'fit-content',
     border: `1px solid ${chirpPalette(theme).borders.primary}`,
     boxSizing: 'border-box',
-    height: '36px',
+    height: '32px',
     display: 'flex',
     alignItems: 'center',
 
     '& .MuiTabs-root': {
-        padding: '0 4px',
+        padding: '0 3px',
         minHeight: 'auto',
     },
-    '& .MuiTab-root': {
-        padding: '4px 12px',
-        height: '26px',
-        maxHeight: '26px',
-    },
+    '& .MuiTab-root': TAB_SIZE,
 
     [theme.breakpoints.down('md')]: {
         overflow: 'hidden',
@@ -63,14 +66,29 @@ export const Tabs = styled(MuiTabs)(({ theme }) => ({
     minWidth: 'min-content',
     minHeight: 'auto',
 
-    '.MuiTabs-flexContainer': {
-        columnGap: '4px',
-        justifyContent: 'center',
+    [theme.breakpoints.down('sm')]: {
+        minWidth: 0,
+    },
 
+    '.MuiTabs-list': {
+        columnGap: '4px',
+    },
+
+    '.MuiTabs-fixed': {
         [theme.breakpoints.down('sm')]: {
-            overflowX: 'auto',
-            justifyContent: 'space-evenly',
+            // MUI sets `overflow: hidden` inline
+            overflowX: 'auto !important',
+            scrollbarWidth: 'none',
         },
+    },
+
+    // Room for the two 40 px arrows: they appear after MUI has scrolled to the selected tab
+    '.MuiTabs-scrollableX': {
+        scrollPaddingInlineEnd: '80px',
+    },
+
+    '.MuiTabScrollButton-root.Mui-disabled': {
+        display: 'none',
     },
 
     '.MuiTabs-indicator': {
@@ -84,16 +102,19 @@ export const Tab = styled(MuiTab)(({ theme }) => {
     return {
         minWidth: 'auto',
         minHeight: 'auto',
-        height: '26px',
-        maxHeight: '26px',
-        padding: '4px 12px',
-        borderRadius: '3px',
+        ...TAB_SIZE,
+        border: '1px solid transparent',
+        borderRadius: '4px',
         fontFamily: theme.typography.fontFamily,
         fontSize: '12px',
         fontWeight: 400,
         letterSpacing: '0.4px',
         color: palette.neutral.grey5,
         backgroundColor: palette.neutral.grey1,
+
+        '&:hover:not(.Mui-selected)': {
+            borderColor: palette.neutral.grey2,
+        },
 
         '&.Mui-selected': {
             color: palette.neutral.white,
