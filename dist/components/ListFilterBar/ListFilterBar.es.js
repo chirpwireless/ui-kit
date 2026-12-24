@@ -73,6 +73,8 @@ var S = [], C = [], w = ({ search: w, searchPlaceholder: T, searchMaxLength: E, 
 					children: D.map(({ id: e, label: t, count: r, hint: a }) => /* @__PURE__ */ y(d, { children: [/* @__PURE__ */ v(n, {
 						title: a ?? "",
 						describeChild: !0,
+						placement: "top",
+						disableInteractive: !0,
 						children: /* @__PURE__ */ v(i, {
 							label: t,
 							checked: O.includes(e),
