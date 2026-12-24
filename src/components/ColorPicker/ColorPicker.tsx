@@ -2,6 +2,7 @@ import { Box, SxProps, Stack, useTheme, Theme, FormControl, Popover } from '@mui
 import { useState, MouseEvent } from 'react';
 
 import { CurrentTheme } from '../../styles/constants';
+import { FIELD_LABEL_ROOM } from '../../styles/field';
 import { chirpPalette } from '../../theme/palette';
 import { StackRow } from '../Stacks';
 import { InputLabel } from '../Select';
@@ -78,17 +79,7 @@ export const ColorPicker = ({ value, onChange, title = 'Color', placement = 'top
 
     return (
         <FormControl fullWidth>
-            <InputLabel
-                label={hideTitle ? '' : title}
-                sx={{
-                    '&.MuiInputLabel-shrink': {
-                        fontSize: '14px',
-                        lineHeight: '20px',
-                        top: '8px',
-                        left: '-12px',
-                    },
-                }}
-            />
+            {hideTitle ? null : <InputLabel label={title} />}
             <Stack
                 direction="row"
                 onClick={handleClick}
@@ -102,7 +93,7 @@ export const ColorPicker = ({ value, onChange, title = 'Color', placement = 'top
                     border: `1px solid ${palette.borders.primary}`,
                     borderRadius: '8px',
                     cursor: 'pointer',
-                    marginTop: hideTitle ? 0 : '16px',
+                    marginTop: hideTitle ? 0 : FIELD_LABEL_ROOM,
                     boxSizing: 'border-box',
 
                     '&:hover': {

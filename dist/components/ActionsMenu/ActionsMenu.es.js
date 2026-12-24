@@ -1,65 +1,40 @@
-import { CurrentTheme as e } from "../../styles/constants.es.js";
-import { chirpPalette as t } from "../../theme/palette.es.js";
-import { cloneElement as n, useState as r } from "react";
-import { Menu as i, MenuItem as a, Typography as o } from "@mui/material";
-import { Fragment as s, jsx as c, jsxs as l } from "react/jsx-runtime";
+import { cloneElement as e, useState as t } from "react";
+import { Menu as n, MenuItem as r } from "@mui/material";
+import { Fragment as i, jsx as a, jsxs as o } from "react/jsx-runtime";
 // src/components/ActionsMenu/ActionsMenu.tsx
-var u = ({ actions: u, children: d, transformOrigin: f = {
+var s = ({ actions: s, children: c, transformOrigin: l = {
 	vertical: "top",
 	horizontal: "left"
 } }) => {
-	let [p, m] = r(null), h = (e) => {
+	let [u, d] = t(null), f = (e) => {
 		e.stopPropagation();
 		let t = e.currentTarget.getBoundingClientRect();
-		m({
+		d({
 			top: t.bottom,
 			left: t.right
 		});
-		let n = d.props;
+		let n = c.props;
 		n.onClick && n.onClick(e);
-	}, g = () => {
-		m(null);
-	}, _ = (e) => (t) => {
-		t.stopPropagation(), e.onClick(), g();
+	}, p = () => {
+		d(null);
+	}, m = (e) => (t) => {
+		t.stopPropagation(), e.onClick(), p();
 	};
-	return /* @__PURE__ */ l(s, { children: [n(d, { onClick: h }), /* @__PURE__ */ c(i, {
-		open: !!p,
-		onClose: g,
+	return /* @__PURE__ */ o(i, { children: [e(c, { onClick: f }), /* @__PURE__ */ a(n, {
+		open: !!u,
+		onClose: p,
 		anchorReference: "anchorPosition",
-		anchorPosition: p ? {
-			top: p.top,
-			left: p.left
+		anchorPosition: u ? {
+			top: u.top,
+			left: u.left
 		} : void 0,
-		transformOrigin: f,
-		slotProps: { paper: { sx: {
-			backgroundColor: (n) => n.palette.mode === e.Dark ? t(n).neutral.grey1 : t(n).neutral.white,
-			border: (e) => `1px solid ${t(e).borders.primary}`,
-			borderRadius: "12px",
-			boxShadow: (e) => `0 8px 24px ${t(e).shadow ?? "rgba(0, 0, 0, 0.14)"}`,
-			backdropFilter: "blur(10px)",
-			backgroundImage: "none"
-		} } },
-		sx: {
-			"& .MuiPaper-root": { minWidth: "160px" },
-			"& .MuiMenuItem-root": {
-				gap: "8px",
-				padding: "8px 16px",
-				"&:hover": { backgroundColor: "action.hover" }
-			}
-		},
-		children: u.map((e, t) => /* @__PURE__ */ l(a, {
+		transformOrigin: l,
+		slotProps: { paper: { sx: { minWidth: "160px" } } },
+		children: s.map((e, t) => /* @__PURE__ */ o(r, {
 			disabled: e.disabled,
-			onClick: _(e),
-			sx: {
-				color: "neutral.primary",
-				"&:hover": { backgroundColor: "action.hover" }
-			},
-			children: [e.icon, /* @__PURE__ */ c(o, {
-				variant: "caption",
-				color: "neutral.primary",
-				children: e.label
-			})]
+			onClick: m(e),
+			children: [e.icon, e.label]
 		}, t))
 	})] });
 };
-export { u as ActionsMenu };
+export { s as ActionsMenu };

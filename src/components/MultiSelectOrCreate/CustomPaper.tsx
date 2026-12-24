@@ -157,12 +157,7 @@ export const CustomPaper = React.memo<CustomPaperProps & React.ComponentProps<ty
                                     pointerEvents: 'none',
                                 }}
                             >
-                                <SearchIcon
-                                    style={{
-                                        fontSize: 20,
-                                        color: palette.neutral.primary,
-                                    }}
-                                />
+                                <SearchIcon width={20} height={20} color={palette.neutral.grey5} />
                             </Box>
                             <input
                                 ref={searchInputRef}

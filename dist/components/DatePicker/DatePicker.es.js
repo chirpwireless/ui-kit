@@ -25,20 +25,12 @@ var y = v, b = {
 	return /* @__PURE__ */ d(o, {
 		fullWidth: !0,
 		children: [
-			m ? /* @__PURE__ */ u(n, {
-				label: m,
-				sx: { "&.MuiInputLabel-shrink": {
-					fontSize: "14px",
-					lineHeight: "20px",
-					top: "8px",
-					left: "-12px"
-				} }
-			}) : null,
+			m ? /* @__PURE__ */ u(n, { label: m }) : null,
 			/* @__PURE__ */ d(i, {
 				onClick: O,
 				children: [/* @__PURE__ */ u(c, {
 					sx: {
-						fontSize: "13px",
+						fontSize: "14px",
 						lineHeight: "20px",
 						fontFamily: S.typography.fontFamily,
 						color: E ? C.neutral.primary : C.neutral.grey4

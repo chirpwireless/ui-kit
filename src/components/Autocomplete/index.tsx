@@ -1,6 +1,7 @@
 import { Autocomplete as MuiAutocomplete, AutocompleteProps, styled } from '@mui/material';
 
 import { SelectIcon } from '../../icons';
+import { chirpPalette } from '../../theme/palette';
 
 // Используем any для обхода бага TS 'Debug Failure. No error for last overload signature'
 // Мы возвращаем типизацию пропсов через AutocompleteProps, но сам компонент остаётся any для компилятора
@@ -25,7 +26,7 @@ const StyledAutocomplete = styled(MuiAutocomplete)(({ theme }) => ({
 
         '.MuiAutocomplete-endAdornment': {
             minHeight: '36px',
-            right: '23px',
+            right: '16px',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
@@ -48,6 +49,8 @@ const StyledAutocomplete = styled(MuiAutocomplete)(({ theme }) => ({
 
         '.MuiAutocomplete-popupIndicator': {
             marginTop: 0,
+            marginRight: 0,
+            color: chirpPalette(theme).neutral.grey5,
 
             '.MuiSvgIcon-root': {
                 width: '18px',

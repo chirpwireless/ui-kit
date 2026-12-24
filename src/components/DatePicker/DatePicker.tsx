@@ -63,24 +63,12 @@ export const DatePicker = ({ label, value, onChange, minDate }: Props) => {
 
     return (
         <FormControl fullWidth>
-            {label ? (
-                <InputLabel
-                    label={label}
-                    sx={{
-                        '&.MuiInputLabel-shrink': {
-                            fontSize: '14px',
-                            lineHeight: '20px',
-                            top: '8px',
-                            left: '-12px',
-                        },
-                    }}
-                />
-            ) : null}
+            {label ? <InputLabel label={label} /> : null}
 
             <S.Trigger onClick={handleOpen}>
                 <Typography
                     sx={{
-                        fontSize: '13px',
+                        fontSize: '14px',
                         lineHeight: '20px',
                         fontFamily: theme.typography.fontFamily,
                         color: displayValue ? palette.neutral.primary : palette.neutral.grey4,

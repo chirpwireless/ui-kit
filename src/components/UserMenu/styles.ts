@@ -59,8 +59,8 @@ export const Menu = styled(MuiMenu)(({ theme }) => ({
     padding: 0,
 
     '.MuiList-root': {
-        paddingTop: 0,
-        paddingBottom: 0,
+        display: 'block',
+        padding: 0,
         backgroundColor:
             theme.palette.mode === CurrentTheme.Dark
                 ? chirpPalette(theme).neutral.grey1
@@ -104,8 +104,10 @@ export const Menu = styled(MuiMenu)(({ theme }) => ({
 }));
 
 export const MenuItem = styled(MuiMenuItem)(({ theme }) => ({
+    gap: 0,
     padding: 12,
     border: 'none',
+    borderRadius: 0,
     fontSize: 12,
     lineHeight: '18px',
     color: chirpPalette(theme).neutral.primary,

@@ -9,13 +9,7 @@ var o = ({ label: o, labelId: s, ...c }) => /* @__PURE__ */ a(r, {
 	children: [o ? /* @__PURE__ */ i(t, {
 		labelId: s,
 		label: o,
-		className: c.error ? "Mui-error" : void 0,
-		sx: { "&.MuiInputLabel-shrink": {
-			fontSize: "14px",
-			lineHeight: "20px",
-			left: "-12px",
-			top: "8px"
-		} }
+		className: c.error ? "Mui-error" : void 0
 	}) : null, /* @__PURE__ */ i(n, {
 		IconComponent: e,
 		...c

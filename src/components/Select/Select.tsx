@@ -12,19 +12,7 @@ export const Select: FC<SelectProps> = ({ label, labelId, ...props }) => {
     return (
         <FormControl fullWidth>
             {hasLabel ? (
-                <InputLabel
-                    labelId={labelId}
-                    label={label}
-                    className={props.error ? 'Mui-error' : undefined}
-                    sx={{
-                        '&.MuiInputLabel-shrink': {
-                            fontSize: '14px',
-                            lineHeight: '20px',
-                            left: '-12px',
-                            top: '8px',
-                        },
-                    }}
-                />
+                <InputLabel labelId={labelId} label={label} className={props.error ? 'Mui-error' : undefined} />
             ) : null}
             <S.Select IconComponent={SelectIcon} {...props} />
         </FormControl>

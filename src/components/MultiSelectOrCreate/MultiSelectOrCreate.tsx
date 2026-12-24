@@ -2,11 +2,7 @@
 // package is pre-bundled by a consumer's vite (optimizeDeps), a default CJS subpath import
 // (`import X from '@mui/icons-material/KeyboardArrowDown'`) resolves to the module namespace
 // OBJECT instead of the component, breaking `styled(X)` with "Element type is invalid ... got: object".
-import {
-    Check as CheckIcon,
-    Close as CloseIcon,
-    KeyboardArrowDown as KeyboardArrowDownIcon,
-} from '@mui/icons-material';
+import { Check as CheckIcon, Close as CloseIcon } from '@mui/icons-material';
 import {
     Autocomplete,
     Box,
@@ -15,26 +11,20 @@ import {
     IconButton,
     InputAdornment,
     Paper,
-    styled,
     TextField,
     Typography,
 } from '@mui/material';
 import React, { useCallback, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { EditIcon, TrashIcon } from '../../icons';
-import { chirpPalette } from '../../theme/palette';
+import { EditIcon, SelectIcon, TrashIcon } from '../../icons';
+import { disabledField, FIELD_LABEL_ROOM } from '../../styles/field';
 import { Checkbox } from '../Checkbox';
 import { InputLabel } from '../Select/components/InputLabel';
 
 import { CustomPaper } from './CustomPaper';
 import { CustomPopper } from './CustomPopper';
 import { MultiSelectOrCreateProps, Tag } from './types';
-
-const DropdownIcon = styled(KeyboardArrowDownIcon)(({ theme }) => ({
-    fontSize: '18px',
-    color: chirpPalette(theme).neutral.grey4,
-}));
 
 export const MultiSelectOrCreate: React.FC<MultiSelectOrCreateProps> = ({
     tags,
@@ -414,10 +404,8 @@ export const MultiSelectOrCreate: React.FC<MultiSelectOrCreateProps> = ({
                         justifyContent: 'space-between',
                         cursor: 'pointer',
                         width: '100%',
-                        px: 1,
-                        py: 0.5,
-                        '&:hover': {
-                            bgcolor: 'borders.primary',
+                        '&.MuiAutocomplete-option': {
+                            paddingBlock: 0,
                         },
                     }}
                 >
@@ -485,24 +473,7 @@ export const MultiSelectOrCreate: React.FC<MultiSelectOrCreateProps> = ({
     return (
         <ClickAwayListener onClickAway={handleClickAway}>
             <FormControl fullWidth>
-                <InputLabel
-                    label={label}
-                    className={isOpen ? 'Mui-focused' : undefined}
-                    sx={{
-                        '&.MuiInputLabel-shrink': {
-                            fontSize: '14px',
-                            lineHeight: '20px',
-                            top: '8px',
-                            left: '-12px',
-                        },
-                        '&.Mui-focused': {
-                            color: 'primaryColors.accent',
-                        },
-                        padding: 0,
-                        left: '-12px',
-                        color: 'neutral.primary',
-                    }}
-                />
+                {label ? <InputLabel label={label} /> : null}
                 <Autocomplete
                     multiple={multiple}
                     open={isOpen}
@@ -546,8 +517,9 @@ export const MultiSelectOrCreate: React.FC<MultiSelectOrCreateProps> = ({
                     }}
                     renderValue={() => null}
                     renderOption={renderOptionMemo}
-                    popupIcon={<DropdownIcon />}
+                    popupIcon={<SelectIcon />}
                     sx={{
+                        marginTop: label ? FIELD_LABEL_ROOM : 0,
                         '& .MuiOutlinedInput-root': {
                             bgcolor: 'neutral.grey1',
                             borderRadius: '8px',
@@ -561,23 +533,15 @@ export const MultiSelectOrCreate: React.FC<MultiSelectOrCreateProps> = ({
                             '&.Mui-focused': {
                                 borderColor: 'primaryColors.accent',
                             },
+                            '&.Mui-disabled': (theme) => disabledField(theme),
                         },
                         '& .MuiInputBase-root': {
                             padding: '0 !important',
                             paddingRight: '40px !important',
                         },
-                        '& .MuiAutocomplete-option': {
-                            padding: '0 !important',
-                            '&[aria-selected="true"]': {
-                                bgcolor: 'transparent !important',
-                            },
-                            '&.Mui-focused': {
-                                bgcolor: 'transparent !important',
-                            },
-                        },
                         '& .MuiAutocomplete-input': {
                             padding: '8px 16px !important',
-                            fontSize: '13px',
+                            fontSize: '14px',
                             lineHeight: '20px',
                         },
                         '& .MuiOutlinedInput-notchedOutline': {
@@ -588,6 +552,11 @@ export const MultiSelectOrCreate: React.FC<MultiSelectOrCreateProps> = ({
                         },
                         '& .MuiAutocomplete-endAdornment': {
                             right: '16px !important',
+                        },
+                        '& .MuiAutocomplete-popupIndicator': {
+                            marginRight: 0,
+                            padding: 0,
+                            color: 'neutral.grey5',
                         },
                         '& .MuiAutocomplete-popupIndicator:hover': {
                             backgroundColor: 'transparent',

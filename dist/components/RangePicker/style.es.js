@@ -17,6 +17,7 @@ var s = o(a)(({ theme: n }) => {
 			".MuiMenu-list": {
 				borderRadius: "12px",
 				backdropFilter: "blur(10px)",
+				display: "block",
 				padding: 0
 			},
 			".MuiMenuItem-root": {

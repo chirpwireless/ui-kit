@@ -34,3 +34,7 @@ export const Textarea: Story = {
 export const DisabledTextarea: Story = {
     render: () => <TextField label="Disabled" multiline disabled />,
 };
+
+export const ErrorWithMessage: Story = {
+    render: () => <TextField label="Device name" defaultValue="Leak sensor" error helperText="This name is taken" />,
+};

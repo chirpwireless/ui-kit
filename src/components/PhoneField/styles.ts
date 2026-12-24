@@ -2,6 +2,7 @@ import { styled } from '@mui/material';
 import { MuiTelInput } from 'mui-tel-input';
 
 import { CurrentTheme } from '../../styles/constants';
+import { FIELD_LABEL_ROOM, fieldLabel } from '../../styles/field';
 import { chirpPalette } from '../../theme/palette';
 
 export const PhoneField = styled(MuiTelInput)(({ theme }) => {
@@ -12,7 +13,7 @@ export const PhoneField = styled(MuiTelInput)(({ theme }) => {
         borderRadius: '8px',
         border: 'none',
         fontFamily: theme?.typography.fontFamily,
-        marginTop: '16px',
+        marginTop: FIELD_LABEL_ROOM,
 
         '& svg': { height: '20px' },
 
@@ -73,7 +74,7 @@ export const PhoneField = styled(MuiTelInput)(({ theme }) => {
 
         input: {
             padding: '12px 16px 10px 16px',
-            fontSize: '13px',
+            fontSize: '14px',
             lineHeight: '20px',
             fontFamily: theme?.typography.fontFamily,
             color: palette.neutral.primary,
@@ -91,17 +92,8 @@ export const PhoneField = styled(MuiTelInput)(({ theme }) => {
             },
         },
         label: {
-            padding: 0,
-            left: '-12px',
-            backgroundColor: 'transparent',
-            color: palette.neutral.primary,
-
-            '&.MuiInputLabel-shrink': {
-                fontSize: '14px',
-                lineHeight: '20px',
-                top: '-8px',
-                left: '-12px',
-            },
+            ...fieldLabel(theme),
+            top: `-${FIELD_LABEL_ROOM}`,
         },
     };
 });

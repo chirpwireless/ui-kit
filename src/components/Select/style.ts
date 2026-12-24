@@ -1,6 +1,7 @@
 import { styled, Select as MuiSelect } from '@mui/material';
 
 import { CurrentTheme } from '../../styles/constants';
+import { disabledField, FIELD_LABEL_ROOM } from '../../styles/field';
 import { chirpPalette } from '../../theme/palette';
 
 export const Select = styled(MuiSelect)<{ size?: 'small' | 'medium' }>(({ theme, size }) => {
@@ -11,7 +12,7 @@ export const Select = styled(MuiSelect)<{ size?: 'small' | 'medium' }>(({ theme,
         borderRadius: '8px',
         border: 'none',
         fontFamily: theme.typography.fontFamily,
-        marginTop: '16px',
+        marginTop: FIELD_LABEL_ROOM,
         boxSizing: 'border-box',
 
         '&.MuiInputBase-root': {
@@ -26,7 +27,7 @@ export const Select = styled(MuiSelect)<{ size?: 'small' | 'medium' }>(({ theme,
                 minHeight: '32px',
             }),
 
-            '&:hover:not(.Mui-disabled)': {
+            '&:hover': {
                 borderColor: palette.primaryColors.accent,
             },
             '&.Mui-focused': {
@@ -35,6 +36,7 @@ export const Select = styled(MuiSelect)<{ size?: 'small' | 'medium' }>(({ theme,
             '&.Mui-error': {
                 borderColor: palette.alerts.alert,
             },
+            '&.Mui-disabled': disabledField(theme),
         },
 
         '.MuiSelect-select': {
@@ -72,6 +74,7 @@ export const Select = styled(MuiSelect)<{ size?: 'small' | 'medium' }>(({ theme,
         },
 
         '.MuiSelect-icon': {
+            color: palette.neutral.grey5,
             right: '16px',
             top: 'calc(50% - 10px)',
             width: '20px',
@@ -93,28 +96,6 @@ export const Select = styled(MuiSelect)<{ size?: 'small' | 'medium' }>(({ theme,
         '.MuiOutlinedInput-notchedOutline': {
             border: 'none',
             display: 'none',
-        },
-
-        label: {
-            padding: 0,
-            left: '-12px',
-            backgroundColor: 'transparent',
-            color: palette.neutral.primary,
-
-            '&.MuiInputLabel-shrink': {
-                fontSize: '14px',
-                lineHeight: '20px',
-                top: '4px',
-                left: '-12px',
-            },
-
-            '&.Mui-focused': {
-                color: palette.primaryColors.accent,
-            },
-
-            '&.Mui-error': {
-                color: palette.alerts.alert,
-            },
         },
     };
 });
