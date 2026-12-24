@@ -10,7 +10,7 @@ var t = (t) => /* @__PURE__ */ e("svg", {
 	children: /* @__PURE__ */ e("path", {
 		d: "M14 7L10 12L14 17",
 		stroke: "currentColor",
-		strokeWidth: "1.5"
+		vectorEffect: "non-scaling-stroke"
 	})
 });
 export { t as BackIcon };

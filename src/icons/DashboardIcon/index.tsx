@@ -7,8 +7,21 @@ export const DashboardIcon = (props: SVGProps<SVGSVGElement>) => (
             stroke="currentColor"
             strokeLinecap="round"
             strokeLinejoin="round"
+            vectorEffect="non-scaling-stroke"
         />
-        <path d="M9.75 8.75V19" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" />
-        <path d="M5 8.25H19" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" />
+        <path
+            d="M9.75 8.75V19"
+            stroke="currentColor"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            vectorEffect="non-scaling-stroke"
+        />
+        <path
+            d="M5 8.25H19"
+            stroke="currentColor"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            vectorEffect="non-scaling-stroke"
+        />
     </svg>
 );

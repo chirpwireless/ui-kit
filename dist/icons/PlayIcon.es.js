@@ -11,7 +11,8 @@ var t = (t) => /* @__PURE__ */ e("svg", {
 		d: "M13.6875 9L4.3125 4.3125V13.6875L13.6875 9Z",
 		stroke: "currentColor",
 		strokeLinecap: "round",
-		strokeLinejoin: "round"
+		strokeLinejoin: "round",
+		vectorEffect: "non-scaling-stroke"
 	})
 });
 export { t as PlayIcon };

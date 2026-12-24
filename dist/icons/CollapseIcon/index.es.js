@@ -10,13 +10,13 @@ var n = (n) => /* @__PURE__ */ t("svg", {
 	children: [/* @__PURE__ */ e("path", {
 		d: "M19 14L12 7L5 14",
 		stroke: "currentColor",
-		strokeWidth: "1.25",
-		strokeLinejoin: "bevel"
+		strokeLinejoin: "bevel",
+		vectorEffect: "non-scaling-stroke"
 	}), /* @__PURE__ */ e("path", {
 		d: "M15 17L12 14L9 17",
 		stroke: "currentColor",
-		strokeWidth: "1.25",
-		strokeLinejoin: "bevel"
+		strokeLinejoin: "bevel",
+		vectorEffect: "non-scaling-stroke"
 	})]
 });
 export { n as CollapseIcon };

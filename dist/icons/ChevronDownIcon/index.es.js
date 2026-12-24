@@ -10,8 +10,8 @@ var t = (t) => /* @__PURE__ */ e("svg", {
 	children: /* @__PURE__ */ e("path", {
 		d: "M15 7.5L10 12.5L5 7.5",
 		stroke: "currentColor",
-		strokeWidth: "1.25",
-		strokeLinejoin: "bevel"
+		strokeLinejoin: "bevel",
+		vectorEffect: "non-scaling-stroke"
 	})
 });
 export { t as ChevronDownIcon };

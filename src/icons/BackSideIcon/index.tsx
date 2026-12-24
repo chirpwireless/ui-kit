@@ -15,9 +15,9 @@ export const BackSideIcon = ({ color, height, width }: BackIconProps) => (
         <path
             d="M11.0417 7.29167L8.125 10L11.0417 12.7083"
             stroke={color ?? 'currentColor'}
-            strokeWidth="1.2"
             strokeLinecap="round"
             strokeLinejoin="round"
+            vectorEffect="non-scaling-stroke"
         />
     </svg>
 );

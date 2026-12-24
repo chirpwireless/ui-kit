@@ -7,12 +7,14 @@ export const Settings = (props: SVGProps<SVGSVGElement>) => (
             stroke="currentColor"
             strokeLinecap="round"
             strokeLinejoin="round"
+            vectorEffect="non-scaling-stroke"
         />
         <path
             d="M11.3259 8.67411C12.058 9.40626 12.058 10.5937 11.3259 11.3259C10.5937 12.058 9.40626 12.058 8.67411 11.3259C7.94196 10.5937 7.94196 9.40626 8.67411 8.67411C9.40626 7.94196 10.5937 7.94196 11.3259 8.67411Z"
             stroke="currentColor"
             strokeLinecap="round"
             strokeLinejoin="round"
+            vectorEffect="non-scaling-stroke"
         />
     </svg>
 );

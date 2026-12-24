@@ -5,11 +5,15 @@ export const WarningTriangleIcon = (props: React.SVGProps<SVGSVGElement>) => (
             stroke="currentColor"
             strokeLinecap="round"
             strokeLinejoin="round"
+            vectorEffect="non-scaling-stroke"
         />
-        <path d="M12 10V12" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" />
         <path
-            d="M12.5 16C12.5 16.2761 12.2761 16.5 12 16.5C11.7239 16.5 11.5 16.2761 11.5 16C11.5 15.7239 11.7239 15.5 12 15.5C12.2761 15.5 12.5 15.7239 12.5 16Z"
+            d="M12 10V12"
             stroke="currentColor"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            vectorEffect="non-scaling-stroke"
         />
+        <circle cx="12" cy="16" r="0.9" fill="currentColor" />
     </svg>
 );

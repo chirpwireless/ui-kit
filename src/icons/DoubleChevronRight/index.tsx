@@ -13,12 +13,14 @@ export const DoubleChevronRight: FC<Props> = ({ size = 28, sx }) => (
                 stroke="currentColor"
                 strokeLinecap="round"
                 strokeLinejoin="round"
+                vectorEffect="non-scaling-stroke"
             />
             <path
                 d="M9.04167 10.2085L13.125 14.0002L9.04167 17.7918"
                 stroke="currentColor"
                 strokeLinecap="round"
                 strokeLinejoin="round"
+                vectorEffect="non-scaling-stroke"
             />
         </g>
         <defs>

@@ -7,21 +7,42 @@ export const Billing = (props: SVGProps<SVGSVGElement>) => (
             stroke="currentColor"
             strokeLinecap="round"
             strokeLinejoin="round"
+            vectorEffect="non-scaling-stroke"
         />
         <path
             d="M10.208 11.875C6.98635 11.875 3.95801 10.9205 3.95801 10"
             stroke="currentColor"
             strokeLinecap="round"
             strokeLinejoin="round"
+            vectorEffect="non-scaling-stroke"
         />
-        <path d="M16.042 10.2083V5.83334" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" />
+        <path
+            d="M16.042 10.2083V5.83334"
+            stroke="currentColor"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            vectorEffect="non-scaling-stroke"
+        />
         <path
             d="M10.208 16.0417C6.98635 16.0417 3.95801 15.0871 3.95801 14.1667V5.83334"
             stroke="currentColor"
             strokeLinecap="round"
             strokeLinejoin="round"
+            vectorEffect="non-scaling-stroke"
         />
-        <path d="M14.167 12.2917V16.0417" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" />
-        <path d="M16.042 14.1667H12.292" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" />
+        <path
+            d="M14.167 12.2917V16.0417"
+            stroke="currentColor"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            vectorEffect="non-scaling-stroke"
+        />
+        <path
+            d="M16.042 14.1667H12.292"
+            stroke="currentColor"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            vectorEffect="non-scaling-stroke"
+        />
     </svg>
 );

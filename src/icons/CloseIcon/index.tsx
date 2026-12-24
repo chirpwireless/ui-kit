@@ -5,16 +5,16 @@ export const CloseIcon = (props: SVGProps<SVGSVGElement>) => (
         <path
             d="M17.25 6.75L6.75 17.25"
             stroke="currentColor"
-            strokeWidth="1.5"
             strokeLinecap="round"
             strokeLinejoin="round"
+            vectorEffect="non-scaling-stroke"
         />
         <path
             d="M6.75 6.75L17.25 17.25"
             stroke="currentColor"
-            strokeWidth="1.5"
             strokeLinecap="round"
             strokeLinejoin="round"
+            vectorEffect="non-scaling-stroke"
         />
     </svg>
 );

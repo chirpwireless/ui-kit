@@ -6,6 +6,7 @@ export const VideoCameraIcon = (props: React.SVGProps<SVGSVGElement>) => {
                 stroke="currentColor"
                 strokeLinecap="round"
                 strokeLinejoin="round"
+                vectorEffect="non-scaling-stroke"
             />
         </svg>
     );

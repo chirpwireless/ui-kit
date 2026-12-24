@@ -10,9 +10,9 @@ var t = ({ reversed: t }) => /* @__PURE__ */ e("svg", {
 	children: /* @__PURE__ */ e("path", {
 		d: "M15.25 10.75L12 14.25L8.75 10.75",
 		stroke: "currentColor",
-		strokeWidth: "1.25",
 		strokeLinecap: "round",
-		strokeLinejoin: "round"
+		strokeLinejoin: "round",
+		vectorEffect: "non-scaling-stroke"
 	})
 });
 export { t as DropdownIcon };

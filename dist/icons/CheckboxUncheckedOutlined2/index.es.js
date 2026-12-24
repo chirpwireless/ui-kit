@@ -13,7 +13,8 @@ var t = (t) => /* @__PURE__ */ e("svg", {
 		width: "17",
 		height: "17",
 		rx: "3.5",
-		stroke: "#656565"
+		stroke: "currentColor",
+		vectorEffect: "non-scaling-stroke"
 	})
 });
 export { t as CheckboxUncheckedOutlined };

@@ -14,7 +14,7 @@ var n = (n) => /* @__PURE__ */ t("svg", {
 			width: "13.3333",
 			height: "13.3333",
 			stroke: "currentColor",
-			strokeWidth: "1.25"
+			vectorEffect: "non-scaling-stroke"
 		}),
 		/* @__PURE__ */ e("rect", {
 			x: "6.6665",
@@ -26,62 +26,62 @@ var n = (n) => /* @__PURE__ */ t("svg", {
 		/* @__PURE__ */ e("path", {
 			d: "M6.6665 1.25V3.33333",
 			stroke: "currentColor",
-			strokeWidth: "1.25"
+			vectorEffect: "non-scaling-stroke"
 		}),
 		/* @__PURE__ */ e("path", {
 			d: "M18.75 6.6665L16.6667 6.6665",
 			stroke: "currentColor",
-			strokeWidth: "1.25"
+			vectorEffect: "non-scaling-stroke"
 		}),
 		/* @__PURE__ */ e("path", {
 			d: "M6.6665 16.6665V18.7498",
 			stroke: "currentColor",
-			strokeWidth: "1.25"
+			vectorEffect: "non-scaling-stroke"
 		}),
 		/* @__PURE__ */ e("path", {
 			d: "M3.3335 6.6665L1.25016 6.6665",
 			stroke: "currentColor",
-			strokeWidth: "1.25"
+			vectorEffect: "non-scaling-stroke"
 		}),
 		/* @__PURE__ */ e("path", {
 			d: "M10 1.25V3.33333",
 			stroke: "currentColor",
-			strokeWidth: "1.25"
+			vectorEffect: "non-scaling-stroke"
 		}),
 		/* @__PURE__ */ e("path", {
 			d: "M18.75 10L16.6667 10",
 			stroke: "currentColor",
-			strokeWidth: "1.25"
+			vectorEffect: "non-scaling-stroke"
 		}),
 		/* @__PURE__ */ e("path", {
 			d: "M10 16.6665V18.7498",
 			stroke: "currentColor",
-			strokeWidth: "1.25"
+			vectorEffect: "non-scaling-stroke"
 		}),
 		/* @__PURE__ */ e("path", {
 			d: "M3.3335 10L1.25016 10",
 			stroke: "currentColor",
-			strokeWidth: "1.25"
+			vectorEffect: "non-scaling-stroke"
 		}),
 		/* @__PURE__ */ e("path", {
 			d: "M13.3335 1.25V3.33333",
 			stroke: "currentColor",
-			strokeWidth: "1.25"
+			vectorEffect: "non-scaling-stroke"
 		}),
 		/* @__PURE__ */ e("path", {
 			d: "M18.75 13.3335L16.6667 13.3335",
 			stroke: "currentColor",
-			strokeWidth: "1.25"
+			vectorEffect: "non-scaling-stroke"
 		}),
 		/* @__PURE__ */ e("path", {
 			d: "M13.3335 16.6665V18.7498",
 			stroke: "currentColor",
-			strokeWidth: "1.25"
+			vectorEffect: "non-scaling-stroke"
 		}),
 		/* @__PURE__ */ e("path", {
 			d: "M3.3335 13.3335L1.25016 13.3335",
 			stroke: "currentColor",
-			strokeWidth: "1.25"
+			vectorEffect: "non-scaling-stroke"
 		})
 	]
 });

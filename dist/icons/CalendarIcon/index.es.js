@@ -11,7 +11,7 @@ var n = (n) => /* @__PURE__ */ t("svg", {
 		/* @__PURE__ */ e("path", {
 			d: "M3 8.5V21.5H21V8.5M3 8.5V3.5H8M3 8.5H21M21 8.5V3.5H8M8 3.5V1.5M8 3.5V5.5M16 1.5V3.5V5.5",
 			stroke: "currentColor",
-			strokeWidth: "1.5"
+			vectorEffect: "non-scaling-stroke"
 		}),
 		/* @__PURE__ */ e("rect", {
 			x: "15",

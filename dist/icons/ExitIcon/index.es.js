@@ -10,11 +10,11 @@ var n = (n) => /* @__PURE__ */ t("svg", {
 	children: [/* @__PURE__ */ e("path", {
 		d: "M9 7V3H21.5V21H9V17",
 		stroke: "currentColor",
-		strokeWidth: "1.5"
+		vectorEffect: "non-scaling-stroke"
 	}), /* @__PURE__ */ e("path", {
 		d: "M15 12H3M3 12L6 9M3 12L6 15",
 		stroke: "currentColor",
-		strokeWidth: "1.5"
+		vectorEffect: "non-scaling-stroke"
 	})]
 });
 export { n as ExitIcon };

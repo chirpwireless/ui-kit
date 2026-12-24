@@ -5,9 +5,9 @@ export const CaretUpIcon = (props: SVGProps<SVGSVGElement>) => (
         <path
             d="M15.53 14.26L12 10.74L8.47003 14.26"
             stroke="currentColor"
-            strokeWidth="1.5"
             strokeLinecap="round"
             strokeLinejoin="round"
+            vectorEffect="non-scaling-stroke"
         />
     </svg>
 );

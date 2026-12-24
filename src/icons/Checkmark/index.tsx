@@ -7,6 +7,7 @@ export const Checkmark: FC<SVGProps<SVGSVGElement>> = (props) => (
             stroke="currentColor"
             strokeLinecap="round"
             strokeLinejoin="round"
+            vectorEffect="non-scaling-stroke"
         />
     </svg>
 );

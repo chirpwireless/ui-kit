@@ -10,11 +10,11 @@ var n = (n) => /* @__PURE__ */ t("svg", {
 	children: [/* @__PURE__ */ e("path", {
 		d: "M17.5 10.4165V6.6665H2.5V17.4998H17.5V13.3332M17.5 10.4165H14.1667V13.3332H17.5M17.5 10.4165V13.3332",
 		stroke: "currentColor",
-		strokeWidth: "1.25"
+		vectorEffect: "non-scaling-stroke"
 	}), /* @__PURE__ */ e("path", {
 		d: "M5.8335 6.66667L13.3335 2.5L15.8335 6.66667",
 		stroke: "currentColor",
-		strokeWidth: "1.25"
+		vectorEffect: "non-scaling-stroke"
 	})]
 }), r = () => /* @__PURE__ */ t("svg", {
 	width: "120",

@@ -7,13 +7,8 @@ export const TabletIcon = (props: SVGProps<SVGSVGElement>) => (
             stroke="currentColor"
             strokeLinecap="square"
             strokeLinejoin="round"
+            vectorEffect="non-scaling-stroke"
         />
-        <path
-            d="M10.2083 13.9584H9.79163"
-            stroke="currentColor"
-            strokeWidth="1.04167"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-        />
+        <circle cx="10" cy="13.96" r="0.75" fill="currentColor" />
     </svg>
 );

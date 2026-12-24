@@ -9,20 +9,23 @@ var n = (n) => /* @__PURE__ */ t("svg", {
 	...n,
 	children: [
 		/* @__PURE__ */ e("circle", {
-			opacity: "0.5",
 			cx: "11",
 			cy: "11",
-			r: "11",
-			fill: "currentColor"
+			r: "9.5",
+			stroke: "currentColor",
+			vectorEffect: "non-scaling-stroke"
+		}),
+		/* @__PURE__ */ e("path", {
+			d: "M11 6.5v5.5",
+			stroke: "currentColor",
+			strokeLinecap: "round",
+			strokeLinejoin: "round",
+			vectorEffect: "non-scaling-stroke"
 		}),
 		/* @__PURE__ */ e("circle", {
 			cx: "11",
-			cy: "11",
-			r: "10",
-			fill: "currentColor"
-		}),
-		/* @__PURE__ */ e("path", {
-			d: "M10.899 12.9926H10.3818L10.0924 8.83992V6H11.1884V8.83992L10.899 12.9926ZM11.25 16H10V14.7542H11.25V16Z",
+			cy: "15",
+			r: "0.9",
 			fill: "currentColor"
 		})
 	]

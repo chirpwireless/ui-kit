@@ -5,11 +5,11 @@ export const SidebarIcon = (props: SVGProps<SVGSVGElement>) => (
         <path
             d="M12.5003 2.5H19.167V17.5H12.5003M12.5003 2.5H0.833661V17.5H12.5003M12.5003 2.5V17.5"
             stroke="currentColor"
-            strokeWidth="1.25"
+            vectorEffect="non-scaling-stroke"
         />
-        <path d="M14.167 5H17.5003" stroke="currentColor" strokeWidth="0.833333" />
-        <path d="M14.167 7.5H17.5003" stroke="currentColor" strokeWidth="0.833333" />
-        <path d="M14.167 10H17.5003" stroke="currentColor" strokeWidth="0.833333" />
+        <path d="M14.167 5H17.5003" stroke="currentColor" vectorEffect="non-scaling-stroke" />
+        <path d="M14.167 7.5H17.5003" stroke="currentColor" vectorEffect="non-scaling-stroke" />
+        <path d="M14.167 10H17.5003" stroke="currentColor" vectorEffect="non-scaling-stroke" />
     </svg>
 );
 

@@ -1,23 +1,24 @@
 import { jsx as e, jsxs as t } from "react/jsx-runtime";
 // src/icons/SuccessIcon/index.tsx
 var n = (n) => /* @__PURE__ */ t("svg", {
-	xmlns: "http://www.w3.org/2000/svg",
 	width: "32",
 	height: "33",
 	viewBox: "0 0 32 33",
 	fill: "none",
+	xmlns: "http://www.w3.org/2000/svg",
 	...n,
 	children: [/* @__PURE__ */ e("circle", {
 		cx: "16",
 		cy: "16.5",
-		r: "16",
-		fill: "currentColor"
+		r: "14",
+		stroke: "currentColor",
+		vectorEffect: "non-scaling-stroke"
 	}), /* @__PURE__ */ e("path", {
-		d: "M24 11L13.6875 21L9 16.4545",
-		stroke: "#55E050",
-		strokeWidth: "2",
+		d: "M22 12.5l-7.75 8L10 16.5",
+		stroke: "currentColor",
 		strokeLinecap: "round",
-		strokeLinejoin: "round"
+		strokeLinejoin: "round",
+		vectorEffect: "non-scaling-stroke"
 	})]
 });
 export { n as SuccessIcon };

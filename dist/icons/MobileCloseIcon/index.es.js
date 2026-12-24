@@ -1,17 +1,24 @@
-import { jsx as e } from "react/jsx-runtime";
+import { jsx as e, jsxs as t } from "react/jsx-runtime";
 // src/icons/MobileCloseIcon/index.tsx
-var t = (t) => /* @__PURE__ */ e("svg", {
-	xmlns: "http://www.w3.org/2000/svg",
+var n = (n) => /* @__PURE__ */ t("svg", {
 	width: "24",
 	height: "24",
 	viewBox: "0 0 24 24",
 	fill: "none",
-	...t,
-	children: /* @__PURE__ */ e("path", {
-		fillRule: "evenodd",
-		clipRule: "evenodd",
-		d: "M24 12C24 18.6274 18.6274 24 12 24C5.37258 24 0 18.6274 0 12C0 5.37258 5.37258 0 12 0C18.6274 0 24 5.37258 24 12ZM10.5858 12L7.29289 8.70711L8.70711 7.29289L12 10.5858L15.2929 7.29289L16.7071 8.70711L13.4142 12L16.7071 15.2929L15.2929 16.7071L12 13.4142L8.70711 16.7071L7.29289 15.2929L10.5858 12Z",
-		fill: "currentColor"
-	})
+	xmlns: "http://www.w3.org/2000/svg",
+	...n,
+	children: [/* @__PURE__ */ e("circle", {
+		cx: "12",
+		cy: "12",
+		r: "10.5",
+		stroke: "currentColor",
+		vectorEffect: "non-scaling-stroke"
+	}), /* @__PURE__ */ e("path", {
+		d: "M8 8l8 8M16 8l-8 8",
+		stroke: "currentColor",
+		strokeLinecap: "round",
+		strokeLinejoin: "round",
+		vectorEffect: "non-scaling-stroke"
+	})]
 });
-export { t as MobileCloseIcon };
+export { n as MobileCloseIcon };
