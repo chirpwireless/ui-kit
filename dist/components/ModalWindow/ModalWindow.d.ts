@@ -1,7 +1,7 @@
 import { DialogProps } from '@mui/material';
 import { ReactNode } from 'react';
 import * as S from './style';
-export interface ModalWindowProps extends Omit<DialogProps, 'title' | 'onClose'> {
+export interface ModalWindowProps extends Omit<DialogProps, 'title'> {
     title?: ReactNode;
     subtitle?: string;
     /** The text of the window, 12 px under the title */

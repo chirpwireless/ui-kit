@@ -37,6 +37,9 @@ export const Search = styled(TextField)<SearchProps>(({ theme, size }) => {
                 borderColor: palette.primaryColors.accent,
                 borderWidth: '1px',
             },
+            '&.Mui-error fieldset': {
+                borderColor: palette.alerts.alert,
+            },
         },
         '& .MuiOutlinedInput-input': {
             fontSize: '14px',
@@ -50,6 +53,11 @@ export const Search = styled(TextField)<SearchProps>(({ theme, size }) => {
         '& .MuiInputAdornment-root': {
             marginRight: '8px',
             color: palette.neutral.grey5,
+        },
+        '& .MuiFormHelperText-root': {
+            ...theme.typography.caption,
+            color: palette.alerts.alertText,
+            marginInline: 0,
         },
     };
 });

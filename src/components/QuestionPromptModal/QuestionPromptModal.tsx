@@ -2,6 +2,7 @@ import { Stack, Divider, Typography, RadioGroup, FormControlLabel } from '@mui/m
 import { FC, ReactNode, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import { closeOnEscape } from '../../helpers/close-on-escape';
 import { Button } from '../Button';
 import { Radio } from '../Radio';
 
@@ -44,6 +45,7 @@ export const QuestionPromptModal: FC<Props> = ({
     return (
         <S.Dialog
             open={isOpen}
+            onClose={closeOnEscape(onCancel)}
             slotProps={{
                 backdrop: {
                     sx: { backdropFilter: 'blur(5px)', background: 'rgba(0, 0, 0, 0.12)' },

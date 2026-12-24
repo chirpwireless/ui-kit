@@ -1,7 +1,10 @@
 import * as React from 'react';
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import { closeOnEscape } from '../../helpers/close-on-escape';
 import { BackIcon } from '../../icons';
+import { ConfirmationDialog } from '../ConfirmationDialog';
 import { ModalButton, ModalWindow } from '../ModalWindow';
 import { StatusIcon } from '../StatusIcon';
 import { Stepper } from '../Stepper';
@@ -30,6 +33,7 @@ export const BaseModal: React.FC<BaseModalProps> = ({
     disabledPrimaryButton = false,
     isLoading,
     isDestructive = false,
+    hasUnsavedInput = false,
     activeStep,
     steps,
     onClose,
@@ -37,12 +41,22 @@ export const BaseModal: React.FC<BaseModalProps> = ({
     ...windowProps
 }) => {
     const { t } = useTranslation('uiKit');
-    const isClosedByPrimary = onClose === onPrimaryAction && !disabledPrimaryButton;
-    const onCancel = onSecondaryAction ?? (isClosedByPrimary ? undefined : onClose);
+    const isClosedByPrimary = onClose === onPrimaryAction && !disabledPrimaryButton && !isLoading;
+    const [isAskingToLeave, setIsAskingToLeave] = useState(false);
+
+    const dismiss = onClose ?? onSecondaryAction;
+    const requestDismiss = () => (hasUnsavedInput ? setIsAskingToLeave(true) : dismiss?.());
+    const onCancel = onSecondaryAction ?? (onClose && !isClosedByPrimary ? requestDismiss : undefined);
+
+    const handleLeave = () => {
+        setIsAskingToLeave(false);
+        dismiss?.();
+    };
 
     return (
         <ModalWindow
             {...windowProps}
+            onClose={closeOnEscape(dismiss && !isLoading ? requestDismiss : undefined)}
             title={title}
             width={customMaxWidth}
             icon={status ? <StatusIcon type={status} /> : icon}
@@ -77,6 +91,17 @@ export const BaseModal: React.FC<BaseModalProps> = ({
             }
         >
             {children}
+            {isAskingToLeave ? (
+                <ConfirmationDialog
+                    isOpen
+                    title={t('Leave without saving changes?')}
+                    subTitle={t('What you entered here will be lost.')}
+                    confirmButtonText={t('Leave')}
+                    cancelButtonText={t('Back')}
+                    onConfirm={handleLeave}
+                    onCancel={() => setIsAskingToLeave(false)}
+                />
+            ) : null}
         </ModalWindow>
     );
 };

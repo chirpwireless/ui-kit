@@ -75,3 +75,22 @@ export const Steps: Story = {
         onBack: fn(),
     },
 };
+
+export const UnsavedInput: Story = {
+    args: {
+        open: true,
+        size: 'content',
+        title: 'Edit device',
+        primaryButtonText: 'Save',
+        onPrimaryAction: fn(),
+        onClose: close,
+        hasUnsavedInput: true,
+    },
+};
+
+export const Saving: Story = {
+    args: {
+        ...UnsavedInput.args,
+        isLoading: true,
+    },
+};

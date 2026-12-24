@@ -24,7 +24,8 @@ var a = i(r)(({ theme: r, size: i }) => {
 			"&.Mui-focused fieldset": {
 				borderColor: a.primaryColors.accent,
 				borderWidth: "1px"
-			}
+			},
+			"&.Mui-error fieldset": { borderColor: a.alerts.alert }
 		},
 		"& .MuiOutlinedInput-input": {
 			fontSize: "14px",
@@ -38,6 +39,11 @@ var a = i(r)(({ theme: r, size: i }) => {
 		"& .MuiInputAdornment-root": {
 			marginRight: "8px",
 			color: a.neutral.grey5
+		},
+		"& .MuiFormHelperText-root": {
+			...r.typography.caption,
+			color: a.alerts.alertText,
+			marginInline: 0
 		}
 	};
 });

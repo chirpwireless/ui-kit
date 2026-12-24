@@ -3,6 +3,7 @@ import type { SystemStyleObject } from '@mui/system';
 import { FC, PropsWithChildren, ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import { closeOnEscape } from '../../helpers/close-on-escape';
 import { type ButtonDirection, ModalButton, ModalWindow } from '../ModalWindow';
 
 interface Props extends PropsWithChildren {
@@ -10,7 +11,7 @@ interface Props extends PropsWithChildren {
     subTitle: string;
     onCancel(): void;
     onConfirm(): void;
-    /** Adds a Close button; not used when there is `cancelButtonText` */
+    /** Closes the window: by Escape, and by a Close button when there is no `cancelButtonText` */
     onClose?(): void;
     icon?: ReactNode;
     title: string | ReactNode;
@@ -52,10 +53,13 @@ export const ActionConfirmDialog: FC<Props> = ({
     const { t } = useTranslation('uiKit');
     const dismissText = cancelButtonText || (onClose ? t('Close') : undefined);
     const dismissVariant = confirmButtonText ? cancelButtonVariant : 'primary';
+    // Without a visible way to cancel the window demands its one answer, so Escape does nothing.
+    const dismiss = onClose ?? (cancelButtonText ? onCancel : undefined);
 
     return (
         <ModalWindow
             open={isOpen}
+            onClose={closeOnEscape(isLoading ? undefined : dismiss)}
             {...(automationId ? { 'data-automationid': automationId } : {})}
             sx={sx ? { [`& .${dialogClasses.paper}`]: sx as SystemStyleObject<Theme> } : undefined}
             width="320px"

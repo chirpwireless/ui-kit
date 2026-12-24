@@ -3,7 +3,7 @@ import { ReactNode } from 'react';
 import { StatusIconType } from '../StatusIcon';
 /** `status` 320 px, `list` 400 px (a list or a keypad), `content` 520 px (fields or a summary), `editor` 650 px */
 export type ModalSize = 'status' | 'list' | 'content' | 'editor';
-export interface BaseModalProps extends Omit<DialogProps, 'title'> {
+export interface BaseModalProps extends Omit<DialogProps, 'title' | 'onClose'> {
     title: string;
     subtitle?: string;
     size?: ModalSize;
@@ -24,6 +24,8 @@ export interface BaseModalProps extends Omit<DialogProps, 'title'> {
     isLoading?: boolean;
     /** The action destroys something: the confirm button gets the alert fill, the cancel button is tertiary */
     isDestructive?: boolean;
+    /** Escape and the button of `onClose` ask before they drop it; the button of `onSecondaryAction` is an answer already */
+    hasUnsavedInput?: boolean;
     activeStep?: number;
     steps?: number[];
     /** Adds a Cancel button, unless there is `onSecondaryAction` or an enabled main button with this same function */
