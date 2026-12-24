@@ -21,6 +21,8 @@ export interface BaseModalProps extends Omit<DialogProps, 'title' | 'onClose'> {
     onPrimaryAction?: () => void;
     onSecondaryAction?: () => void;
     children?: ReactNode;
+    /** Stands in place of the two buttons; `null` is for a window with no buttons or with buttons in its content */
+    actions?: ReactNode;
     /** Overrides the width of `size` */
     customMaxWidth?: string | number;
     disabledPrimaryButton?: boolean;

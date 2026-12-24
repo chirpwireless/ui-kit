@@ -15,47 +15,47 @@ var m = {
 	list: "400px",
 	content: "520px",
 	editor: "650px"
-}, h = ({ title: h, size: g = "editor", status: _, icon: v, primaryButtonText: y, secondaryButtonText: b, onPrimaryAction: x, onSecondaryAction: S, children: C, customMaxWidth: w = m[g], disabledPrimaryButton: T = !1, isLoading: E, isDestructive: D = !1, hasUnsavedInput: O = !1, activeStep: k, steps: A, onClose: j, onBack: M, ...N }) => {
-	let { t: P } = p("uiKit"), F = j === x && !T && !E, [I, L] = l(!1), R = j ?? S, z = () => O ? L(!0) : R?.(), B = S ?? (j && !F ? z : void 0), V = () => {
-		L(!1), R?.();
+}, h = ({ title: h, size: g = "editor", status: _, icon: v, primaryButtonText: y, secondaryButtonText: b, onPrimaryAction: x, onSecondaryAction: S, children: C, actions: w, customMaxWidth: T = m[g], disabledPrimaryButton: E = !1, isLoading: D, isDestructive: O = !1, hasUnsavedInput: k = !1, activeStep: A, steps: j, onClose: M, onBack: N, ...P }) => {
+	let { t: F } = p("uiKit"), I = M === x && !E && !D, [L, R] = l(!1), z = M ?? S, B = () => k ? R(!0) : z?.(), V = S ?? (M && !I ? B : void 0), H = /* @__PURE__ */ f(u, { children: [V ? /* @__PURE__ */ d(r, {
+		variant: O ? "tertiary" : "secondary",
+		onClick: V,
+		children: b || F("Cancel")
+	}) : null, /* @__PURE__ */ d(r, {
+		variant: O ? "dangerFilled" : "primary",
+		onClick: x,
+		disabled: E || D,
+		isLoading: D,
+		children: y || F("Confirm")
+	})] }), U = () => {
+		R(!1), z?.();
 	};
 	return /* @__PURE__ */ f(n, {
-		...N,
-		onClose: t(R && !E ? z : void 0),
+		...P,
+		onClose: t(z && !D ? B : void 0),
 		title: h,
-		width: w,
+		width: T,
 		icon: _ ? /* @__PURE__ */ d(i, { type: _ }) : v,
-		header: k && A ? /* @__PURE__ */ f(c, { children: [M && k !== A[0] ? /* @__PURE__ */ d(s, {
-			onClick: M,
-			"aria-label": P("Back"),
+		header: A && j ? /* @__PURE__ */ f(c, { children: [N && A !== j[0] ? /* @__PURE__ */ d(s, {
+			onClick: N,
+			"aria-label": F("Back"),
 			children: /* @__PURE__ */ d(e, {})
 		}) : null, /* @__PURE__ */ d(o, {
-			activeStep: k,
-			steps: A,
+			activeStep: A,
+			steps: j,
 			sx: {
 				height: "20px",
 				marginBottom: 0
 			}
 		})] }) : null,
-		actions: /* @__PURE__ */ f(u, { children: [B ? /* @__PURE__ */ d(r, {
-			variant: D ? "tertiary" : "secondary",
-			onClick: B,
-			children: b || P("Cancel")
-		}) : null, /* @__PURE__ */ d(r, {
-			variant: D ? "dangerFilled" : "primary",
-			onClick: x,
-			disabled: T || E,
-			isLoading: E,
-			children: y || P("Confirm")
-		})] }),
-		children: [C, I ? /* @__PURE__ */ d(a, {
+		actions: w === void 0 ? H : w,
+		children: [C, L ? /* @__PURE__ */ d(a, {
 			isOpen: !0,
-			title: P("Leave without saving changes?"),
-			subTitle: P("What you entered here will be lost."),
-			confirmButtonText: P("Leave"),
-			cancelButtonText: P("Back"),
-			onConfirm: V,
-			onCancel: () => L(!1)
+			title: F("Leave without saving changes?"),
+			subTitle: F("What you entered here will be lost."),
+			confirmButtonText: F("Leave"),
+			cancelButtonText: F("Back"),
+			onConfirm: U,
+			onCancel: () => R(!1)
 		}) : null]
 	});
 };

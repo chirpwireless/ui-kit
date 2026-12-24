@@ -94,3 +94,13 @@ export const Saving: Story = {
         isLoading: true,
     },
 };
+
+export const NoButtons: Story = {
+    args: {
+        open: true,
+        size: 'content',
+        title: 'Your account is blocked',
+        text: 'Once it is unblocked, full access is restored.',
+        actions: null,
+    },
+};

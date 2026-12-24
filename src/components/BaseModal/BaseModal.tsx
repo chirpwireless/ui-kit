@@ -29,6 +29,7 @@ export const BaseModal: React.FC<BaseModalProps> = ({
     onPrimaryAction,
     onSecondaryAction,
     children,
+    actions,
     customMaxWidth = WIDTH[size],
     disabledPrimaryButton = false,
     isLoading,
@@ -47,6 +48,24 @@ export const BaseModal: React.FC<BaseModalProps> = ({
     const dismiss = onClose ?? onSecondaryAction;
     const requestDismiss = () => (hasUnsavedInput ? setIsAskingToLeave(true) : dismiss?.());
     const onCancel = onSecondaryAction ?? (onClose && !isClosedByPrimary ? requestDismiss : undefined);
+
+    const buttons = (
+        <>
+            {onCancel ? (
+                <ModalButton variant={isDestructive ? 'tertiary' : 'secondary'} onClick={onCancel}>
+                    {secondaryButtonText || t('Cancel')}
+                </ModalButton>
+            ) : null}
+            <ModalButton
+                variant={isDestructive ? 'dangerFilled' : 'primary'}
+                onClick={onPrimaryAction}
+                disabled={disabledPrimaryButton || isLoading}
+                isLoading={isLoading}
+            >
+                {primaryButtonText || t('Confirm')}
+            </ModalButton>
+        </>
+    );
 
     const handleLeave = () => {
         setIsAskingToLeave(false);
@@ -72,23 +91,7 @@ export const BaseModal: React.FC<BaseModalProps> = ({
                     </S.Steps>
                 ) : null
             }
-            actions={
-                <>
-                    {onCancel ? (
-                        <ModalButton variant={isDestructive ? 'tertiary' : 'secondary'} onClick={onCancel}>
-                            {secondaryButtonText || t('Cancel')}
-                        </ModalButton>
-                    ) : null}
-                    <ModalButton
-                        variant={isDestructive ? 'dangerFilled' : 'primary'}
-                        onClick={onPrimaryAction}
-                        disabled={disabledPrimaryButton || isLoading}
-                        isLoading={isLoading}
-                    >
-                        {primaryButtonText || t('Confirm')}
-                    </ModalButton>
-                </>
-            }
+            actions={actions === undefined ? buttons : actions}
         >
             {children}
             {isAskingToLeave ? (
