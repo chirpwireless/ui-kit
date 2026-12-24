@@ -1,0 +1,1 @@
+Object.defineProperty(exports,Symbol.toStringTag,{value:`Module`});const e=require("../BaseModal/BaseModal.cjs.js");let t=require("react/jsx-runtime");var n=({size:n=`content`,...r})=>(0,t.jsx)(e.BaseModal,{...r,size:n});exports.ContentModal=n;

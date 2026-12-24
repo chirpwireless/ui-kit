@@ -125,7 +125,19 @@ export {
 
 export { BaseModal } from './components/BaseModal';
 
-export type { BaseModalProps } from './components/BaseModal';
+export type { BaseModalProps, ModalSize } from './components/BaseModal';
+
+export { StatusModal } from './components/StatusModal';
+
+export type { StatusModalProps } from './components/StatusModal';
+
+export { ContentModal } from './components/ContentModal';
+
+export type { ContentModalProps } from './components/ContentModal';
+
+export { StatusIcon } from './components/StatusIcon';
+
+export type { StatusIconProps, StatusIconType } from './components/StatusIcon';
 
 export { Toast, ToastContainer } from './components/Toast';
 

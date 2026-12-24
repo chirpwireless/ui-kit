@@ -1,24 +1,32 @@
-import { Box, CircularProgress, Typography, useTheme } from '@mui/material';
 import * as React from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { BackIcon, CloseIcon } from '../../icons';
-import { chirpPalette } from '../../theme/palette';
-import { Button } from '../Button';
+import { BackIcon } from '../../icons';
+import { ModalButton, ModalWindow } from '../ModalWindow';
+import { StatusIcon } from '../StatusIcon';
 import { Stepper } from '../Stepper';
 
 import * as S from './style';
-import { BaseModalProps } from './types';
+import { BaseModalProps, type ModalSize } from './types';
+
+const WIDTH: Record<ModalSize, string> = {
+    status: '320px',
+    list: '400px',
+    content: '520px',
+    editor: '650px',
+};
 
 export const BaseModal: React.FC<BaseModalProps> = ({
     title,
-    subtitle,
+    size = 'editor',
+    status,
+    icon,
     primaryButtonText,
     secondaryButtonText,
     onPrimaryAction,
     onSecondaryAction,
     children,
-    customMaxWidth = '650px',
+    customMaxWidth = WIDTH[size],
     disabledPrimaryButton = false,
     isLoading,
     isDestructive = false,
@@ -26,80 +34,49 @@ export const BaseModal: React.FC<BaseModalProps> = ({
     steps,
     onClose,
     onBack,
-    ...dialogProps
+    ...windowProps
 }) => {
     const { t } = useTranslation('uiKit');
-    const theme = useTheme();
-    const palette = chirpPalette(theme);
+    const isClosedByPrimary = onClose === onPrimaryAction && !disabledPrimaryButton;
+    const onCancel = onSecondaryAction ?? (isClosedByPrimary ? undefined : onClose);
 
     return (
-        <S.StyledDialog
-            customWidth={customMaxWidth}
-            slotProps={{
-                backdrop: {
-                    sx: { backdropFilter: 'blur(8px)', background: `${palette.borders.primary}` },
-                },
-            }}
-            {...dialogProps}
-        >
-            {onBack && steps?.length && activeStep !== steps[0] && (
-                <S.BackIconButton onClick={onBack}>
-                    <BackIcon />
-                </S.BackIconButton>
-            )}
-
-            {onClose && (
-                <S.CloseIconButton onClick={onClose}>
-                    <CloseIcon />
-                </S.CloseIconButton>
-            )}
-            <S.Wrapper>
-                <S.Title>
-                    {activeStep && steps && <Stepper activeStep={activeStep} steps={steps} sx={{ marginBottom: 2 }} />}
-                    <Typography variant="subtitle1" color="neutral.primary">
-                        {title}
-                    </Typography>
-                    {subtitle && (
-                        <Typography variant="caption" color="neutral.grey4">
-                            {subtitle}
-                        </Typography>
-                    )}
-                </S.Title>
-
-                {children}
-
-                <S.Action>
-                    {onSecondaryAction && (
-                        <Button
-                            size="medium"
-                            variant={isDestructive ? 'tertiary' : 'secondary'}
-                            onClick={onSecondaryAction}
-                        >
+        <ModalWindow
+            {...windowProps}
+            title={title}
+            width={customMaxWidth}
+            icon={status ? <StatusIcon type={status} /> : icon}
+            header={
+                activeStep && steps ? (
+                    <S.Steps>
+                        {onBack && activeStep !== steps[0] ? (
+                            <S.BackIconButton onClick={onBack} aria-label={t('Back')}>
+                                <BackIcon />
+                            </S.BackIconButton>
+                        ) : null}
+                        <Stepper activeStep={activeStep} steps={steps} sx={{ height: '20px', marginBottom: 0 }} />
+                    </S.Steps>
+                ) : null
+            }
+            actions={
+                <>
+                    {onCancel ? (
+                        <ModalButton variant={isDestructive ? 'tertiary' : 'secondary'} onClick={onCancel}>
                             {secondaryButtonText || t('Cancel')}
-                        </Button>
-                    )}
-                    <Button
-                        size="medium"
+                        </ModalButton>
+                    ) : null}
+                    <ModalButton
                         variant={isDestructive ? 'dangerFilled' : 'primary'}
-                        fullWidth
                         onClick={onPrimaryAction}
                         disabled={disabledPrimaryButton || isLoading}
+                        isLoading={isLoading}
                     >
-                        <Box sx={{ width: '12px', marginLeft: '-12px', marginRight: '6px' }}>
-                            {isLoading && (
-                                <CircularProgress
-                                    size={12}
-                                    sx={{
-                                        color: 'neutral.white',
-                                    }}
-                                />
-                            )}
-                        </Box>
-
                         {primaryButtonText || t('Confirm')}
-                    </Button>
-                </S.Action>
-            </S.Wrapper>
-        </S.StyledDialog>
+                    </ModalButton>
+                </>
+            }
+        >
+            {children}
+        </ModalWindow>
     );
 };

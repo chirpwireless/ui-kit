@@ -1,17 +1,17 @@
-import { CircularProgress, Typography, Box, SxProps } from '@mui/material';
+import { Box, SxProps, Theme } from '@mui/material';
 import { PropsWithChildren, ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { CloseIcon } from '../../icons';
-import { Button } from '../Button';
-import { StackRowJB } from '../Stacks';
-
-import * as S from './style';
+import { ModalButton, ModalWindow } from '../ModalWindow';
+import { StatusIcon, type StatusIconType } from '../StatusIcon';
 
 type Props = {
     isOpen: boolean;
     title?: string;
     subTitle?: string;
+    /** The status icon over the title */
+    status?: StatusIconType;
+    /** Any other glyph in the same circle; `status` wins */
     icon?: ReactNode;
     disabled?: boolean;
     confirmButtonText?: string;
@@ -22,13 +22,15 @@ type Props = {
     /** The action destroys something: the confirm button gets the alert fill, the cancel button is tertiary */
     isDestructive?: boolean;
     hideCancelButton?: boolean;
-    sx?: SxProps;
+    sx?: SxProps<Theme>;
 } & PropsWithChildren;
 
+/** Asks before an action, 320 px. `disabled` turns off only the confirm button. */
 export const ConfirmationDialog: React.FC<Props> = ({
     isOpen,
     title,
     subTitle,
+    status,
     icon,
     disabled = false,
     confirmButtonText,
@@ -42,102 +44,36 @@ export const ConfirmationDialog: React.FC<Props> = ({
     sx,
 }) => {
     const { t } = useTranslation('uiKit');
+    const iconType = isDestructive ? 'delete' : 'accent';
 
     return (
-        <S.Dialog open={isOpen} sx={sx}>
-            <S.CloseIconButton onClick={onCancel}>
-                <CloseIcon />
-            </S.CloseIconButton>
-            {icon && <S.IconWrapper>{icon}</S.IconWrapper>}
-            <S.Content>
-                {title ? (
-                    <Typography
-                        sx={{
-                            fontSize: '16px',
-                            lineHeight: '20px',
-                        }}
-                    >
-                        {title}
-                    </Typography>
-                ) : null}
-                {subTitle ? (
-                    <Typography
-                        color="neutral.grey4"
-                        sx={{
-                            fontSize: '12px',
-                            lineHeight: '16px',
-                        }}
-                    >
-                        {subTitle}
-                    </Typography>
-                ) : null}
-                {children}
-            </S.Content>
-            {!hideCancelButton ? (
-                <StackRowJB
-                    sx={{
-                        width: '100%',
-                    }}
-                >
-                    <Button
-                        variant={isDestructive ? 'tertiary' : 'secondary'}
-                        size="medium"
-                        disabled={disabled}
-                        onClick={onCancel}
-                        sx={{ width: '50%' }}
-                    >
-                        {cancelButtonText || t('Cancel')}
-                    </Button>
-                    <Button
+        <ModalWindow
+            open={isOpen}
+            sx={sx}
+            width="320px"
+            title={title}
+            text={subTitle}
+            icon={status || icon ? <StatusIcon type={status ?? iconType}>{status ? null : icon}</StatusIcon> : null}
+            actions={
+                <>
+                    {hideCancelButton ? null : (
+                        <ModalButton variant={isDestructive ? 'tertiary' : 'secondary'} onClick={onCancel}>
+                            {cancelButtonText || t('Cancel')}
+                        </ModalButton>
+                    )}
+                    <ModalButton
+                        className={hideCancelButton ? 'confirmation-button' : undefined}
                         variant={isDestructive ? 'dangerFilled' : 'primary'}
-                        size="medium"
                         disabled={disabled || isLoading}
+                        isLoading={isLoading}
                         onClick={onConfirm}
-                        sx={{
-                            width: '50%',
-                        }}
                     >
-                        <S.LoaderWrapper>
-                            {isLoading ? (
-                                <CircularProgress
-                                    size={12}
-                                    sx={{
-                                        color: 'neutral.white',
-                                    }}
-                                />
-                            ) : (
-                                <Box sx={{ width: '12px' }} />
-                            )}
-                            {confirmButtonText || t('Confirm')}
-                        </S.LoaderWrapper>
-                    </Button>
-                </StackRowJB>
-            ) : (
-                <Button
-                    className="confirmation-button"
-                    variant={isDestructive ? 'dangerFilled' : 'primary'}
-                    size="medium"
-                    disabled={disabled || isLoading}
-                    onClick={onConfirm}
-                    sx={{
-                        width: '50%',
-                    }}
-                >
-                    <S.LoaderWrapper>
-                        {isLoading ? (
-                            <CircularProgress
-                                size={12}
-                                sx={{
-                                    color: 'neutral.white',
-                                }}
-                            />
-                        ) : (
-                            <Box sx={{ width: '12px' }} />
-                        )}
                         {confirmButtonText || t('Confirm')}
-                    </S.LoaderWrapper>
-                </Button>
-            )}
-        </S.Dialog>
+                    </ModalButton>
+                </>
+            }
+        >
+            {children ? <Box sx={{ textAlign: 'center', overflowWrap: 'anywhere' }}>{children}</Box> : null}
+        </ModalWindow>
     );
 };

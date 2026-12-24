@@ -21,6 +21,19 @@ export const Default: Story = {
     ),
 };
 
+export const Failed: Story = {
+    render: () => (
+        <ActionDialog
+            isOpen
+            status="warning"
+            title="Transaction failed"
+            description="Access declined"
+            buttonText="Try again"
+            onApply={() => {}}
+        />
+    ),
+};
+
 export const Closable: Story = {
     render: () => (
         <ActionDialog

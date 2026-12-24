@@ -1,0 +1,1 @@
+Object.defineProperty(exports,Symbol.toStringTag,{value:`Module`});const e=require("./ModalWindow.cjs.js"),t=require("./ModalButton.cjs.js");exports.ModalButton=t.ModalButton,exports.ModalWindow=e.ModalWindow;

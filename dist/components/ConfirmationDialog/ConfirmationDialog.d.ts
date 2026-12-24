@@ -1,9 +1,13 @@
-import { SxProps } from '@mui/material';
+import { SxProps, Theme } from '@mui/material';
 import { PropsWithChildren, ReactNode } from 'react';
+import { StatusIconType } from '../StatusIcon';
 type Props = {
     isOpen: boolean;
     title?: string;
     subTitle?: string;
+    /** The status icon over the title */
+    status?: StatusIconType;
+    /** Any other glyph in the same circle; `status` wins */
     icon?: ReactNode;
     disabled?: boolean;
     confirmButtonText?: string;
@@ -14,7 +18,8 @@ type Props = {
     /** The action destroys something: the confirm button gets the alert fill, the cancel button is tertiary */
     isDestructive?: boolean;
     hideCancelButton?: boolean;
-    sx?: SxProps;
+    sx?: SxProps<Theme>;
 } & PropsWithChildren;
+/** Asks before an action, 320 px. `disabled` turns off only the confirm button. */
 export declare const ConfirmationDialog: React.FC<Props>;
 export {};
