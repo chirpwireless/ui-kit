@@ -1,13 +1,17 @@
 import { CurrentTheme as e } from "../../styles/constants.es.js";
 import { chirpPalette as t } from "../../theme/palette.es.js";
-import { ButtonBase as n, styled as r } from "@mui/material";
+import { capitalsLift as n } from "../../styles/capitals.es.js";
+import { ButtonBase as r, styled as i } from "@mui/material";
 // src/components/Button/style.ts
-var i = [
+var a = i("span")(({ theme: e }) => ({
+	position: "relative",
+	top: `${n(e)}px`
+})), o = [
 	"fullWidth",
 	"size",
 	"variant",
 	"hasIcon"
-], a = r(n, { shouldForwardProp: (e) => !i.includes(String(e)) })(({ fullWidth: n, theme: r, size: i, variant: a, hasIcon: o }) => ({
+], s = i(r, { shouldForwardProp: (e) => !o.includes(String(e)) })(({ fullWidth: n, theme: r, size: i, variant: a, hasIcon: o }) => ({
 	boxSizing: "border-box",
 	borderRadius: "8px",
 	display: "flex",
@@ -17,7 +21,7 @@ var i = [
 	cursor: "pointer",
 	fontFamily: r.typography.button.fontFamily,
 	fontStyle: "normal",
-	fontWeight: 400,
+	fontWeight: 500,
 	fontSize: "13px",
 	lineHeight: "20px",
 	letterSpacing: "0.4px",
@@ -25,6 +29,11 @@ var i = [
 	gap: "4px",
 	whiteSpace: "nowrap",
 	width: n ? "100%" : "",
+	"&:disabled": { opacity: .3 },
+	"&:focus-visible": {
+		outline: `2px solid ${t(r).primaryColors.accentHover}`,
+		outlineOffset: a === "sidebar" ? "-2px" : "2px"
+	},
 	...i === "big" && {
 		padding: o ? "14px 24px 14px 20px" : "14px 24px",
 		minHeight: "48px",
@@ -44,40 +53,34 @@ var i = [
 		background: t(r).primaryColors.accent,
 		color: r.palette.secondary.main,
 		border: `1px solid ${t(r).primaryColors.accent}`,
-		"&:hover, &:active": { background: t(r).primaryColors.accentHover },
-		"&:disabled": { opacity: "0.3" },
-		"&:focus-visible": { borderColor: t(r).borders.secondary }
+		"&:hover, &:active": {
+			background: t(r).primaryColors.accentHover,
+			borderColor: t(r).primaryColors.accentHover
+		}
 	},
 	...a === "secondary" && {
 		background: t(r).primaryColors.accentLight,
 		color: t(r).primaryColors.accent,
-		borderColor: "none",
 		"&:hover, &:active": {
-			background: t(r).primaryColors.accentLightHover,
+			background: t(r).additionalColors.buttonSecondaryHv,
 			color: t(r).primaryColors.accentHover
-		},
-		"&:disabled": { opacity: "0.3" },
-		"&:focus-visible": { borderColor: t(r).borders.secondary }
+		}
 	},
 	...a === "sidebar" && {
 		background: "transparent",
 		color: t(r).neutral.primary,
 		border: "1px solid transparent",
-		"&:hover, &:active": { background: t(r).primaryColors.accentLight2 },
-		"&:disabled": { opacity: "0.3" },
-		"&:focus-visible": { borderColor: t(r).borders.secondary }
+		"&:hover, &:active": { background: t(r).primaryColors.accentLight2 }
 	},
 	...a === "tertiary" && {
 		background: r.palette.mode === e.Dark ? t(r).neutral.grey1 : t(r).neutral.white,
 		color: t(r).neutral.primary,
 		border: `1px solid ${t(r).borders.primary}`,
 		"&:hover, &:active": {
-			background: t(r).primaryColors.accentLight,
+			background: t(r).primaryColors.accentLightHover,
 			color: t(r).primaryColors.accentHover,
-			borderColor: t(r).primaryColors.accent
-		},
-		"&:disabled": { opacity: "0.3" },
-		"&:focus-visible": { borderColor: t(r).borders.secondary }
+			borderColor: "transparent"
+		}
 	},
 	...a === "icon" && {
 		background: r.palette.mode === e.Dark ? t(r).neutral.black : t(r).neutral.white,
@@ -103,9 +106,8 @@ var i = [
 		},
 		"&:hover, &:active": {
 			background: t(r).primaryColors.accentLightHover,
-			color: t(r).primaryColors.accent
-		},
-		"&:focus-visible": { borderColor: "none" }
+			color: t(r).primaryColors.accentHover
+		}
 	},
 	...a === "danger" && {
 		background: t(r).alerts.alertLight,
@@ -117,13 +119,6 @@ var i = [
 		color: r.palette.secondary.main,
 		"&:hover, &:active": { background: t(r).alerts.alertFillHover }
 	},
-	...(a === "danger" || a === "dangerFilled") && {
-		"&:disabled": { opacity: "0.3" },
-		"&:focus-visible": {
-			outline: `2px solid ${t(r).primaryColors.accentHover}`,
-			outlineOffset: "2px"
-		}
-	},
 	...a === "text" && {
 		padding: 0,
 		minHeight: "20px",
@@ -133,8 +128,7 @@ var i = [
 		"&:hover, &:active": {
 			color: t(r).primaryColors.accentHover,
 			textDecoration: "underline"
-		},
-		"&:disabled": { opacity: "0.3" }
+		}
 	},
 	...a === "outlined" && {
 		background: "transparent",
@@ -144,17 +138,13 @@ var i = [
 			background: t(r).primaryColors.accentLight2,
 			color: t(r).primaryColors.accentHover,
 			borderColor: t(r).primaryColors.accentHover
-		},
-		"&:disabled": { opacity: "0.3" },
-		"&:focus-visible": { borderColor: t(r).borders.secondary }
+		}
 	},
 	...a === "grouped" && {
 		background: t(r).primaryColors.accent,
-		color: t(r).neutral.primary,
+		color: r.palette.secondary.main,
 		border: `1px solid ${t(r).primaryColors.accent}`,
-		"&:hover, &:active": { background: t(r).primaryColors.accentHover },
-		"&:disabled": { opacity: "0.3" },
-		"&:focus-visible": { borderColor: t(r).borders.secondary }
+		"&:hover, &:active": { background: t(r).primaryColors.accentHover }
 	}
 }));
-export { a as Button };
+export { s as Button, a as Label };

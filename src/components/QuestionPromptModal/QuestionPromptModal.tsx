@@ -1,8 +1,9 @@
-import { Stack, Divider, Typography, RadioGroup, FormControlLabel, Radio } from '@mui/material';
+import { Stack, Divider, Typography, RadioGroup, FormControlLabel } from '@mui/material';
 import { FC, ReactNode, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { Button } from '../Button';
+import { Radio } from '../Radio';
 
 import * as S from './style';
 
@@ -67,7 +68,7 @@ export const QuestionPromptModal: FC<Props> = ({
                 <S.TextWrapper>
                     <RadioGroup>
                         <FormControlLabel
-                            sx={{ gap: 2, alignItems: 'start' }}
+                            sx={{ margin: 0, gap: 2, alignItems: 'start' }}
                             control={<Radio checked={answer === true} onClick={() => toggleAnswer(true)} />}
                             label={
                                 <S.Text>
@@ -82,7 +83,7 @@ export const QuestionPromptModal: FC<Props> = ({
                     </RadioGroup>
                     <RadioGroup>
                         <FormControlLabel
-                            sx={{ gap: 2, alignItems: 'start' }}
+                            sx={{ margin: 0, gap: 2, alignItems: 'start' }}
                             control={<Radio checked={answer === false} onClick={() => toggleAnswer(false)} />}
                             label={
                                 <S.Text>

@@ -1,0 +1,1 @@
+Object.defineProperty(exports,Symbol.toStringTag,{value:`Module`});var e=/^\s*["']?Alliance/,t=t=>e.test(String(t.typography.fontFamily))?2:0;exports.capitalsLift=t;

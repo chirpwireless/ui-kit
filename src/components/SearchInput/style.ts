@@ -1,5 +1,6 @@
 import { styled, TextField, TextFieldProps } from '@mui/material';
 
+import { capitalsLift } from '../../styles/capitals';
 import { CurrentTheme } from '../../styles/constants';
 import { chirpPalette } from '../../theme/palette';
 
@@ -7,6 +8,7 @@ type SearchProps = TextFieldProps & { size?: 'small' | 'medium' };
 
 export const Search = styled(TextField)<SearchProps>(({ theme, size }) => {
     const palette = chirpPalette(theme);
+    const lift = capitalsLift(theme);
 
     return {
         width: '400px',
@@ -18,6 +20,7 @@ export const Search = styled(TextField)<SearchProps>(({ theme, size }) => {
             height: size === 'small' ? '32px' : '36px',
             minHeight: size === 'small' ? '32px' : '36px',
             boxSizing: 'border-box',
+            paddingLeft: '12px',
             borderRadius: '8px',
             backgroundColor: theme.palette.mode === CurrentTheme.Dark ? palette.neutral.grey1 : palette.neutral.white,
             '& fieldset': {
@@ -37,15 +40,16 @@ export const Search = styled(TextField)<SearchProps>(({ theme, size }) => {
         },
         '& .MuiOutlinedInput-input': {
             fontSize: '14px',
-            padding: '7px 8px 7px 0',
+            padding: `${7 + lift}px 8px ${7 - lift}px 0`,
             color: palette.neutral.primary,
             '&::placeholder': {
-                color: palette.neutral.grey4,
+                color: palette.neutral.grey5,
                 opacity: 1,
             },
         },
         '& .MuiInputAdornment-root': {
-            marginRight: '4px',
+            marginRight: '8px',
+            color: palette.neutral.grey5,
         },
     };
 });

@@ -1,8 +1,15 @@
 import { ButtonBase, styled } from '@mui/material';
 
+import { capitalsLift } from '../../styles/capitals';
 import { CurrentTheme } from '../../styles/constants';
 import { chirpPalette } from '../../theme/palette';
 import { ButtonProps } from './Button';
+
+/** The text of a button: its capitals stand in the middle of the button. */
+export const Label = styled('span')(({ theme }) => ({
+    position: 'relative',
+    top: `${capitalsLift(theme)}px`,
+}));
 
 // Styling-only props: ButtonBase spreads whatever it receives onto the DOM node, so keep them out
 const STYLE_ONLY_PROPS = ['fullWidth', 'size', 'variant', 'hasIcon'];
@@ -19,7 +26,7 @@ export const Button = styled(ButtonBase, { shouldForwardProp: (prop) => !STYLE_O
     cursor: 'pointer',
     fontFamily: theme.typography.button.fontFamily,
     fontStyle: 'normal',
-    fontWeight: 400,
+    fontWeight: 500,
     fontSize: '13px',
     lineHeight: '20px',
     letterSpacing: '0.4px',
@@ -27,6 +34,16 @@ export const Button = styled(ButtonBase, { shouldForwardProp: (prop) => !STYLE_O
     gap: '4px',
     whiteSpace: 'nowrap',
     width: fullWidth ? '100%' : '',
+
+    '&:disabled': {
+        opacity: 0.3,
+    },
+
+    '&:focus-visible': {
+        outline: `2px solid ${chirpPalette(theme).primaryColors.accentHover}`,
+        // A sidebar clips whatever stands out of its buttons
+        outlineOffset: variant === 'sidebar' ? '-2px' : '2px',
+    },
 
     ...(size === 'big' && {
         padding: hasIcon ? '14px 24px 14px 20px' : '14px 24px',
@@ -53,33 +70,17 @@ export const Button = styled(ButtonBase, { shouldForwardProp: (prop) => !STYLE_O
 
         '&:hover, &:active': {
             background: chirpPalette(theme).primaryColors.accentHover,
-        },
-
-        '&:disabled': {
-            opacity: '0.3',
-        },
-
-        '&:focus-visible': {
-            borderColor: chirpPalette(theme).borders.secondary,
+            borderColor: chirpPalette(theme).primaryColors.accentHover,
         },
     }),
 
     ...(variant === 'secondary' && {
         background: chirpPalette(theme).primaryColors.accentLight,
         color: chirpPalette(theme).primaryColors.accent,
-        borderColor: `none`,
 
         '&:hover, &:active': {
-            background: chirpPalette(theme).primaryColors.accentLightHover,
+            background: chirpPalette(theme).additionalColors.buttonSecondaryHv,
             color: chirpPalette(theme).primaryColors.accentHover,
-        },
-
-        '&:disabled': {
-            opacity: '0.3',
-        },
-
-        '&:focus-visible': {
-            borderColor: chirpPalette(theme).borders.secondary,
         },
     }),
 
@@ -90,14 +91,6 @@ export const Button = styled(ButtonBase, { shouldForwardProp: (prop) => !STYLE_O
 
         '&:hover, &:active': {
             background: chirpPalette(theme).primaryColors.accentLight2,
-        },
-
-        '&:disabled': {
-            opacity: '0.3',
-        },
-
-        '&:focus-visible': {
-            borderColor: chirpPalette(theme).borders.secondary,
         },
     }),
 
@@ -110,17 +103,9 @@ export const Button = styled(ButtonBase, { shouldForwardProp: (prop) => !STYLE_O
         border: `1px solid ${chirpPalette(theme).borders.primary}`,
 
         '&:hover, &:active': {
-            background: chirpPalette(theme).primaryColors.accentLight,
+            background: chirpPalette(theme).primaryColors.accentLightHover,
             color: chirpPalette(theme).primaryColors.accentHover,
-            borderColor: chirpPalette(theme).primaryColors.accent,
-        },
-
-        '&:disabled': {
-            opacity: '0.3',
-        },
-
-        '&:focus-visible': {
-            borderColor: chirpPalette(theme).borders.secondary,
+            borderColor: 'transparent',
         },
     }),
 
@@ -155,11 +140,7 @@ export const Button = styled(ButtonBase, { shouldForwardProp: (prop) => !STYLE_O
 
         '&:hover, &:active': {
             background: chirpPalette(theme).primaryColors.accentLightHover,
-            color: chirpPalette(theme).primaryColors.accent,
-        },
-
-        '&:focus-visible': {
-            borderColor: 'none',
+            color: chirpPalette(theme).primaryColors.accentHover,
         },
     }),
 
@@ -181,17 +162,6 @@ export const Button = styled(ButtonBase, { shouldForwardProp: (prop) => !STYLE_O
         },
     }),
 
-    ...((variant === 'danger' || variant === 'dangerFilled') && {
-        '&:disabled': {
-            opacity: '0.3',
-        },
-
-        '&:focus-visible': {
-            outline: `2px solid ${chirpPalette(theme).primaryColors.accentHover}`,
-            outlineOffset: '2px',
-        },
-    }),
-
     ...(variant === 'text' && {
         padding: 0,
         minHeight: '20px',
@@ -202,10 +172,6 @@ export const Button = styled(ButtonBase, { shouldForwardProp: (prop) => !STYLE_O
         '&:hover, &:active': {
             color: chirpPalette(theme).primaryColors.accentHover,
             textDecoration: 'underline',
-        },
-
-        '&:disabled': {
-            opacity: '0.3',
         },
     }),
 
@@ -219,31 +185,15 @@ export const Button = styled(ButtonBase, { shouldForwardProp: (prop) => !STYLE_O
             color: chirpPalette(theme).primaryColors.accentHover,
             borderColor: chirpPalette(theme).primaryColors.accentHover,
         },
-
-        '&:disabled': {
-            opacity: '0.3',
-        },
-
-        '&:focus-visible': {
-            borderColor: chirpPalette(theme).borders.secondary,
-        },
     }),
 
     ...(variant === 'grouped' && {
         background: chirpPalette(theme).primaryColors.accent,
-        color: chirpPalette(theme).neutral.primary,
+        color: theme.palette.secondary.main,
         border: `1px solid ${chirpPalette(theme).primaryColors.accent}`,
 
         '&:hover, &:active': {
             background: chirpPalette(theme).primaryColors.accentHover,
-        },
-
-        '&:disabled': {
-            opacity: '0.3',
-        },
-
-        '&:focus-visible': {
-            borderColor: chirpPalette(theme).borders.secondary,
         },
     }),
 }));

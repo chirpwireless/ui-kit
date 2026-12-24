@@ -76,6 +76,10 @@ var a = {
 		color: n.neutral.grey5,
 		backgroundColor: n.neutral.grey1,
 		"&:hover:not(.Mui-selected)": { borderColor: n.neutral.grey2 },
+		"&.Mui-focusVisible": {
+			outline: `2px solid ${n.neutral.primary}`,
+			outlineOffset: "-2px"
+		},
 		"&.Mui-selected": {
 			color: n.neutral.white,
 			backgroundColor: n.primaryColors.accent

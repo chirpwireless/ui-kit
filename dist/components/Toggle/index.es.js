@@ -44,7 +44,10 @@ var l = ({ name: a, label: l, checked: u, isLoading: d, disabled: f = !1, onChan
 			component: "span",
 			checked: u,
 			disabled: f,
-			sx: e({ mr: "0 !important" }, h),
+			sx: e({
+				mr: "0 !important",
+				textAlign: "start"
+			}, h),
 			children: l
 		}),
 		/* @__PURE__ */ s(t, {

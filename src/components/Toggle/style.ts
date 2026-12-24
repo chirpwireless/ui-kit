@@ -95,10 +95,12 @@ export const Label = styled(Typography, { shouldForwardProp: (prop) => prop !== 
     const palette = chirpPalette(theme);
 
     return {
-        marginRight: '12px',
+        marginRight: '8px',
         userSelect: 'none',
         fontSize: '12px',
-        minWidth: '60px',
+        // «Off» at 12 px: the switch stays in place when the label turns to «On»
+        minWidth: '20px',
+        textAlign: 'end',
         color: disabled ? palette.neutral.grey4 : checked ? palette.neutral.primary : palette.neutral.grey4,
     };
 });

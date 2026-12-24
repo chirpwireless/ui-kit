@@ -28,7 +28,8 @@ function s({ items: s, activeTab: c, setActiveTab: l, sx: u, tabSx: d, variant: 
 					children: l
 				}),
 				value: n,
-				sx: d
+				sx: d,
+				disableFocusRipple: !0
 			}, n);
 		})
 	});

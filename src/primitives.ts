@@ -27,6 +27,14 @@ export { Checkbox } from './components/Checkbox';
 
 export { Toggle, MobileToggle } from './components/Toggle';
 
+export { Radio } from './components/Radio';
+
+export type { RadioProps } from './components/Radio';
+
+export { Slider } from './components/Slider';
+
+export type { SliderProps } from './components/Slider';
+
 export { ThemeSwitch } from './components/ThemeSwitch';
 
 export { MultiSelectOrCreate } from './components/MultiSelectOrCreate';

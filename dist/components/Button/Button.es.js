@@ -1,9 +1,16 @@
-import { Button as e } from "./style.es.js";
-import { jsx as t } from "react/jsx-runtime";
+import { Button as e, Label as t } from "./style.es.js";
+import { Children as n } from "react";
+import { jsx as r } from "react/jsx-runtime";
 // src/components/Button/Button.tsx
-var n = ({ children: n, ...r }) => /* @__PURE__ */ t(e, {
-	...r,
+var i = (e) => typeof e == "string" || typeof e == "number", a = (e) => {
+	let a = [];
+	return n.toArray(e).forEach((e) => {
+		let t = a[a.length - 1];
+		i(e) && i(t) ? a[a.length - 1] = `${t}${e}` : a.push(e);
+	}), a.map((e, n) => i(e) && String(e).trim() ? /* @__PURE__ */ r(t, { children: e }, n) : e);
+}, o = ({ children: t, ...n }) => /* @__PURE__ */ r(e, {
+	...n,
 	disableRipple: !0,
-	children: n
+	children: a(t)
 });
-export { n as Button };
+export { o as Button };

@@ -1,39 +1,44 @@
 import { CurrentTheme as e } from "../../styles/constants.es.js";
 import { chirpPalette as t } from "../../theme/palette.es.js";
-import { TextField as n, styled as r } from "@mui/material";
+import { capitalsLift as n } from "../../styles/capitals.es.js";
+import { TextField as r, styled as i } from "@mui/material";
 // src/components/SearchInput/style.ts
-var i = r(n)(({ theme: n, size: r }) => {
-	let i = t(n);
+var a = i(r)(({ theme: r, size: i }) => {
+	let a = t(r), o = n(r);
 	return {
 		width: "400px",
 		"&.MuiTextField-root": { padding: 0 },
 		"& .MuiOutlinedInput-root": {
-			height: r === "small" ? "32px" : "36px",
-			minHeight: r === "small" ? "32px" : "36px",
+			height: i === "small" ? "32px" : "36px",
+			minHeight: i === "small" ? "32px" : "36px",
 			boxSizing: "border-box",
+			paddingLeft: "12px",
 			borderRadius: "8px",
-			backgroundColor: n.palette.mode === e.Dark ? i.neutral.grey1 : i.neutral.white,
+			backgroundColor: r.palette.mode === e.Dark ? a.neutral.grey1 : a.neutral.white,
 			"& fieldset": {
-				borderColor: i.borders.primary,
+				borderColor: a.borders.primary,
 				top: 0,
 				"& legend": { display: "none" }
 			},
-			"&:hover fieldset": { borderColor: i.primaryColors.accent },
+			"&:hover fieldset": { borderColor: a.primaryColors.accent },
 			"&.Mui-focused fieldset": {
-				borderColor: i.primaryColors.accent,
+				borderColor: a.primaryColors.accent,
 				borderWidth: "1px"
 			}
 		},
 		"& .MuiOutlinedInput-input": {
 			fontSize: "14px",
-			padding: "7px 8px 7px 0",
-			color: i.neutral.primary,
+			padding: `${7 + o}px 8px ${7 - o}px 0`,
+			color: a.neutral.primary,
 			"&::placeholder": {
-				color: i.neutral.grey4,
+				color: a.neutral.grey5,
 				opacity: 1
 			}
 		},
-		"& .MuiInputAdornment-root": { marginRight: "4px" }
+		"& .MuiInputAdornment-root": {
+			marginRight: "8px",
+			color: a.neutral.grey5
+		}
 	};
 });
-export { i as Search };
+export { a as Search };

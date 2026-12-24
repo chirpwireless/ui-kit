@@ -1,15 +1,16 @@
-import { Button as e } from "../Button/Button.es.js";
-import { Label as t, LoaderSlot as n } from "./style.es.js";
-import { CircularProgress as r } from "@mui/material";
-import { jsx as i, jsxs as a } from "react/jsx-runtime";
+import { Label as e } from "../Button/style.es.js";
+import { Button as t } from "../Button/Button.es.js";
+import { Label as n, LoaderSlot as r } from "./style.es.js";
+import { CircularProgress as i } from "@mui/material";
+import { jsx as a, jsxs as o } from "react/jsx-runtime";
 // src/components/ModalWindow/ModalButton.tsx
-var o = ({ children: o, isLoading: s = !1, ...c }) => /* @__PURE__ */ i(e, {
-	...c,
+var s = ({ children: s, isLoading: c = !1, ...l }) => /* @__PURE__ */ a(t, {
+	...l,
 	size: "medium",
 	fullWidth: !0,
-	children: /* @__PURE__ */ a(t, { children: [s ? /* @__PURE__ */ i(n, { children: /* @__PURE__ */ i(r, {
+	children: /* @__PURE__ */ o(n, { children: [c ? /* @__PURE__ */ a(r, { children: /* @__PURE__ */ a(i, {
 		size: 12,
 		color: "inherit"
-	}) }) : null, o] })
+	}) }) : null, /* @__PURE__ */ a(e, { children: s })] })
 });
-export { o as ModalButton };
+export { s as ModalButton };

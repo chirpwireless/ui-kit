@@ -209,14 +209,22 @@ export const createComponents: ComponentCreator = (palette) => ({
             tooltip: {
                 borderRadius: '8px',
                 background: palette?.mode === CurrentTheme.Dark ? palette?.neutral?.grey1 : palette?.neutral?.white,
-                border: `1px solid ${palette?.borders?.primary ?? 'transparent'}`,
+                border: `1px solid ${palette?.borders?.secondary ?? 'transparent'}`,
                 padding: '8px 16px',
-                fontSize: '14px',
-                lineHeight: '20px',
-                color: palette?.text?.primary,
+                fontSize: '12px',
+                lineHeight: '16px',
+                fontWeight: 400,
+                letterSpacing: '0.4px',
+                color: palette?.neutral?.grey5,
             },
             arrow: {
                 color: palette?.mode === CurrentTheme.Dark ? palette?.neutral?.grey1 : palette?.neutral?.white,
+
+                // The arrow covers the frame of the tooltip, so it carries the frame on
+                '&::before': {
+                    boxSizing: 'border-box',
+                    border: `1px solid ${palette?.borders?.secondary ?? 'transparent'}`,
+                },
             },
         },
     },
