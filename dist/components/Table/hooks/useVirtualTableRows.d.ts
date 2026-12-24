@@ -1,0 +1,71 @@
+import { SxProps } from '@mui/material';
+import { Row } from '@tanstack/react-table';
+import { VirtualItem } from '@tanstack/react-virtual';
+type Props<TData> = {
+    allRows: Row<TData>[];
+    virtualRows: VirtualItem[];
+    totalSize: number;
+    estimateSize: number;
+    /** How far from the start of the scrolled content the table begins. */
+    scrollMargin?: number;
+    measureRef(node: HTMLTableRowElement | null): void;
+    rowSx?: (row: Row<TData>) => SxProps | undefined;
+};
+/** The rows to draw and the room to keep for the ones out of the DOM. */
+export declare const useVirtualTableRows: <TData>({ allRows, virtualRows, totalSize, estimateSize, scrollMargin, measureRef, rowSx, }: Props<TData>) => {
+    rows: {
+        sx: {};
+        virtualIndex: number;
+        measureRef: (node: HTMLTableRowElement | null) => void;
+        _getAllCellsByColumnId: () => Record<string, import('@tanstack/table-core').Cell<TData, unknown>>;
+        _uniqueValuesCache: Record<string, unknown>;
+        _valuesCache: Record<string, unknown>;
+        depth: number;
+        getAllCells: () => import('@tanstack/table-core').Cell<TData, unknown>[];
+        getLeafRows: () => Row<TData>[];
+        getParentRow: () => Row<TData> | undefined;
+        getParentRows: () => Row<TData>[];
+        getUniqueValues: <TValue>(columnId: string) => TValue[];
+        getValue: <TValue>(columnId: string) => TValue;
+        id: string;
+        index: number;
+        original: TData;
+        originalSubRows?: TData[] | undefined;
+        parentId?: string;
+        renderValue: <TValue>(columnId: string) => TValue;
+        subRows: Row<TData>[];
+        _getAllVisibleCells: () => import('@tanstack/table-core').Cell<TData, unknown>[];
+        getVisibleCells: () => import('@tanstack/table-core').Cell<TData, unknown>[];
+        getCenterVisibleCells: () => import('@tanstack/table-core').Cell<TData, unknown>[];
+        getLeftVisibleCells: () => import('@tanstack/table-core').Cell<TData, unknown>[];
+        getRightVisibleCells: () => import('@tanstack/table-core').Cell<TData, unknown>[];
+        getCanPin: () => boolean;
+        getIsPinned: () => import('@tanstack/table-core').RowPinningPosition;
+        getPinnedIndex: () => number;
+        pin: (position: import('@tanstack/table-core').RowPinningPosition, includeLeafRows?: boolean, includeParentRows?: boolean) => void;
+        columnFilters: Record<string, boolean>;
+        columnFiltersMeta: Record<string, import('@tanstack/table-core').FilterMeta>;
+        _groupingValuesCache: Record<string, any>;
+        getGroupingValue: (columnId: string) => unknown;
+        getIsGrouped: () => boolean;
+        groupingColumnId?: string;
+        groupingValue?: unknown;
+        getCanMultiSelect: () => boolean;
+        getCanSelect: () => boolean;
+        getCanSelectSubRows: () => boolean;
+        getIsAllSubRowsSelected: () => boolean;
+        getIsSelected: () => boolean;
+        getIsSomeSelected: () => boolean;
+        getToggleSelectedHandler: () => (event: unknown) => void;
+        toggleSelected: (value?: boolean, opts?: {
+            selectChildren?: boolean;
+        }) => void;
+        getCanExpand: () => boolean;
+        getIsAllParentsExpanded: () => boolean;
+        getIsExpanded: () => boolean;
+        getToggleExpandedHandler: () => () => void;
+        toggleExpanded: (expanded?: boolean) => void;
+    }[];
+    spacerSize: number | undefined;
+};
+export {};

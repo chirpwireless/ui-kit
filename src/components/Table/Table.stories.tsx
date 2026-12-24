@@ -7,6 +7,7 @@ import { EyeIcon } from '@chirp/ui/icons';
 import { Table } from './Table';
 import { TableVirtualized } from './TableVirtualized';
 import { TableVirtualizedInfinite } from './TableVirtualizedInfinite';
+import { TableVirtualizedPage } from './TableVirtualizedPage';
 import { TableColumnDef } from './types';
 
 type Person = {
@@ -110,6 +111,30 @@ export const VirtualizedInfiniteVariableRowHeight: Story = {
     render: () => (
         <Box height="400px" width="800px">
             <TableVirtualizedInfinite hasNextPage={false} data={variableHeightData} columns={columns} />
+        </Box>
+    ),
+};
+
+const longList = Array.from({ length: 2000 }, (_, index) => ({ id: `row-${index}`, name: `Row ${index}` }));
+
+const longListColumns = [{ header: 'Name', accessorKey: 'name' }];
+
+export const VirtualizedPage: Story = {
+    parameters: { layout: 'padded' },
+    render: () => <TableVirtualizedPage hasNextPage={false} data={longList} columns={longListColumns} />,
+};
+
+export const VirtualizedPageInsideScrollingRegion: Story = {
+    parameters: { layout: 'padded' },
+    render: () => (
+        <Box sx={{ height: '400px', overflowY: 'auto' }}>
+            <Box sx={{ p: 4 }}>Whatever stands above the table scrolls away with it</Box>
+            <TableVirtualizedPage
+                hasNextPage={false}
+                initialRowId="row-1000"
+                data={longList}
+                columns={longListColumns}
+            />
         </Box>
     ),
 };

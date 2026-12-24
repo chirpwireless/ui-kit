@@ -11,7 +11,11 @@ var n = t("span")(({ theme: t }) => {
 		border: "1px solid",
 		borderColor: n.borders.secondary,
 		"input:hover ~ &": { borderColor: n.primaryColors.accent },
-		"input:disabled ~ &": { borderColor: n.borders.secondary }
+		"input:disabled ~ &": { borderColor: n.borders.secondary },
+		"input:focus-visible ~ &": {
+			outline: `${t.spacing(.5)} solid ${n.primaryColors.accent}`,
+			outlineOffset: t.spacing(.25)
+		}
 	};
 }), r = t(n)(({ theme: t }) => {
 	let n = e(t);

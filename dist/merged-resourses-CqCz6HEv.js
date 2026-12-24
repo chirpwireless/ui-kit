@@ -76,6 +76,24 @@ var e = {
 			"Search location": "Search location",
 			"Search by name": "Search by name"
 		},
+		ListFilterBar: {
+			"Add filter": "Add filter",
+			Applied: "Applied",
+			"Applied filters": "Applied filters",
+			"Quick filters": "Quick filters",
+			Apply: "Apply",
+			"Clear filters": "Clear filters",
+			Close: "Close",
+			Search: "Search",
+			"Nothing matches “{{query}}”": "Nothing matches “{{query}}”",
+			"{{label}} is": "{{label}} is",
+			"not available": "not available",
+			"{{count}} not available_one": "{{count}} not available",
+			"{{count}} not available_other": "{{count}} not available",
+			"Remove filter {{text}}": "Remove filter {{text}}",
+			"Too long, not applied (up to {{limit}} characters)": "Too long, not applied (up to {{limit}} characters)",
+			"Up to {{limit}} values": "Up to {{limit}} values"
+		},
 		RangePicker: {
 			"Choose date range": "Choose date range",
 			"Start date": "Start date",
@@ -198,6 +216,24 @@ var e = {
 		SearchInput: {
 			"Search location": "Rechercher un emplacement",
 			"Search by name": "Rechercher par nom"
+		},
+		ListFilterBar: {
+			"Add filter": "Ajouter un filtre",
+			Applied: "Appliqué",
+			"Applied filters": "Filtres appliqués",
+			"Quick filters": "Filtres rapides",
+			Apply: "Appliquer",
+			"Clear filters": "Effacer les filtres",
+			Close: "Fermer",
+			Search: "Rechercher",
+			"Nothing matches “{{query}}”": "Aucun résultat pour « {{query}} »",
+			"{{label}} is": "{{label}} est",
+			"not available": "non disponible",
+			"{{count}} not available_one": "{{count}} non disponible",
+			"{{count}} not available_other": "{{count}} non disponibles",
+			"Remove filter {{text}}": "Retirer le filtre {{text}}",
+			"Too long, not applied (up to {{limit}} characters)": "Trop long, non appliqué ({{limit}} caractères maximum)",
+			"Up to {{limit}} values": "{{limit}} valeurs maximum"
 		},
 		RangePicker: {
 			"Choose date range": "Choisir une plage de dates",
@@ -322,6 +358,24 @@ var e = {
 			"Search location": "Standort suchen",
 			"Search by name": "Nach Name suchen"
 		},
+		ListFilterBar: {
+			"Add filter": "Filter hinzufügen",
+			Applied: "Angewendet",
+			"Applied filters": "Angewendete Filter",
+			"Quick filters": "Schnellfilter",
+			Apply: "Anwenden",
+			"Clear filters": "Filter zurücksetzen",
+			Close: "Schließen",
+			Search: "Suchen",
+			"Nothing matches “{{query}}”": "Nichts entspricht „{{query}}“",
+			"{{label}} is": "{{label}} ist",
+			"not available": "nicht verfügbar",
+			"{{count}} not available_one": "{{count}} nicht verfügbar",
+			"{{count}} not available_other": "{{count}} nicht verfügbar",
+			"Remove filter {{text}}": "Filter entfernen, {{text}}",
+			"Too long, not applied (up to {{limit}} characters)": "Zu lang, nicht angewendet (höchstens {{limit}} Zeichen)",
+			"Up to {{limit}} values": "Höchstens {{limit}} Werte"
+		},
 		RangePicker: {
 			"Choose date range": "Datumsbereich auswählen",
 			"Start date": "Startdatum",
@@ -444,6 +498,24 @@ var e = {
 		SearchInput: {
 			"Search location": "Buscar ubicación",
 			"Search by name": "Buscar por nombre"
+		},
+		ListFilterBar: {
+			"Add filter": "Añadir filtro",
+			Applied: "Aplicado",
+			"Applied filters": "Filtros aplicados",
+			"Quick filters": "Filtros rápidos",
+			Apply: "Aplicar",
+			"Clear filters": "Borrar filtros",
+			Close: "Cerrar",
+			Search: "Buscar",
+			"Nothing matches “{{query}}”": "Nada coincide con «{{query}}»",
+			"{{label}} is": "{{label}} es",
+			"not available": "no disponible",
+			"{{count}} not available_one": "{{count}} no disponible",
+			"{{count}} not available_other": "{{count}} no disponibles",
+			"Remove filter {{text}}": "Quitar el filtro {{text}}",
+			"Too long, not applied (up to {{limit}} characters)": "Demasiado largo, no aplicado (máximo {{limit}} caracteres)",
+			"Up to {{limit}} values": "Máximo {{limit}} valores"
 		},
 		RangePicker: {
 			"Choose date range": "Elegir rango de fechas",
@@ -568,6 +640,26 @@ var e = {
 			"Search location": "Поиск местоположения",
 			"Search by name": "Поиск по названию"
 		},
+		ListFilterBar: {
+			"Add filter": "Добавить фильтр",
+			Applied: "Применён",
+			"Applied filters": "Применённые фильтры",
+			"Quick filters": "Быстрые фильтры",
+			Apply: "Применить",
+			"Clear filters": "Сбросить фильтры",
+			Close: "Закрыть",
+			Search: "Поиск",
+			"Nothing matches “{{query}}”": "Ничего не найдено: «{{query}}»",
+			"{{label}} is": "{{label}}:",
+			"not available": "недоступно",
+			"{{count}} not available_one": "{{count}} недоступно",
+			"{{count}} not available_other": "{{count}} недоступно",
+			"Remove filter {{text}}": "Снять фильтр {{text}}",
+			"Too long, not applied (up to {{limit}} characters)": "Слишком длинный запрос, не применён (до {{limit}} знаков)",
+			"Up to {{limit}} values": "Не больше {{limit}} значений",
+			"{{count}} not available_few": "{{count}} недоступно",
+			"{{count}} not available_many": "{{count}} недоступно"
+		},
 		RangePicker: {
 			"Choose date range": "Выберите диапазон дат",
 			"Start date": "Дата начала",
@@ -690,6 +782,24 @@ var e = {
 		SearchInput: {
 			"Search location": "Buscar local",
 			"Search by name": "Buscar por nome"
+		},
+		ListFilterBar: {
+			"Add filter": "Adicionar filtro",
+			Applied: "Aplicado",
+			"Applied filters": "Filtros aplicados",
+			"Quick filters": "Filtros rápidos",
+			Apply: "Aplicar",
+			"Clear filters": "Limpar filtros",
+			Close: "Fechar",
+			Search: "Buscar",
+			"Nothing matches “{{query}}”": "Nada corresponde a “{{query}}”",
+			"{{label}} is": "{{label}} é",
+			"not available": "não disponível",
+			"{{count}} not available_one": "{{count}} não disponível",
+			"{{count}} not available_other": "{{count}} não disponíveis",
+			"Remove filter {{text}}": "Remover o filtro {{text}}",
+			"Too long, not applied (up to {{limit}} characters)": "Longo demais, não aplicado (máximo de {{limit}} caracteres)",
+			"Up to {{limit}} values": "Máximo de {{limit}} valores"
 		},
 		RangePicker: {
 			"Choose date range": "Escolher período",
