@@ -1,14 +1,14 @@
 import type { TFunction } from 'i18next';
-import type { FC } from 'react';
+import type { ReactNode } from 'react';
 
-import { type EditorProps, OptionsEditor } from './components/OptionsEditor';
-import type { AppliedFilter, AppliedMultiFilter, FilterField, MultiFilterField } from './types';
+import { OptionsEditor } from './components/OptionsEditor';
+import type { AppliedFilter, AppliedMultiFilter, EditorProps, FilterField, MultiFilterField } from './types';
 
 /** A missing value means its name is not known yet. */
 export type PhraseText = { lead: string; value?: string };
 
 type FilterKind<Field, Applied> = {
-    Editor: FC<EditorProps<Field, Applied>>;
+    Editor(props: EditorProps<Field, Applied>): ReactNode;
     isEmpty(filter: Applied): boolean;
     isUnavailable(filter: Applied): boolean;
     describe(filter: Applied, field: Field, t: TFunction<'uiKit', 'ListFilterBar'>): PhraseText;
@@ -49,5 +49,9 @@ const multi: FilterKind<MultiFilterField, AppliedMultiFilter> = {
     },
 };
 
+type Kind = FilterField['kind'];
+
 /** Every kind of filter has one entry here; the header itself does not know them. */
-export const FILTER_KINDS: { [Kind in FilterField['kind']]: FilterKind<FilterField, AppliedFilter> } = { multi };
+export const FILTER_KINDS: Record<Kind, FilterKind<FilterField, AppliedFilter>> = { multi } satisfies {
+    [K in Kind]: FilterKind<Extract<FilterField, { kind: K }>, Extract<AppliedFilter, { kind: K }>>;
+};

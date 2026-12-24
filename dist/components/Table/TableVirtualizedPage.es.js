@@ -26,7 +26,8 @@ var u = 5, d = ({ data: d, columns: f, sx: p = {}, isLoading: m, enableSorting: 
 	}), N = c({
 		...j,
 		enabled: !!k,
-		getScrollElement: () => k ?? null
+		getScrollElement: () => k ?? null,
+		initialOffset: () => k?.scrollTop ?? 0
 	}), P = k ? N : M, F = P.getVirtualItems(), { rows: I, spacerSize: L } = n({
 		allRows: O,
 		virtualRows: F,
@@ -35,14 +36,18 @@ var u = 5, d = ({ data: d, columns: f, sx: p = {}, isLoading: m, enableSorting: 
 		scrollMargin: A,
 		measureRef: P.measureElement,
 		rowSx: T
-	}), R = F.length > 0 && F[F.length - 1].index === O.length - 1 && v && !m ? O.length : 0, z = a(x), B = k !== void 0, V = B && b ? O.findIndex(({ id: e }) => e === b) : -1, H = a(!1), U = O.length > 0 && !!S;
+	}), R = F.length > 0 && F[F.length - 1].index === O.length - 1 && v && !m ? O.length : 0, z = a(x), B = k !== void 0, V = B && O.length > 0, H = b ? O.findIndex(({ id: e }) => e === b) : -1, U = a(!1), W = O.length > 0 && !!S;
 	return i(() => {
 		z.current = x;
 	}), i(() => {
 		R > 0 && z.current?.();
 	}, [R]), i(() => {
-		V < 0 || H.current || (H.current = !0, P.scrollToIndex(V, { align: "center" }));
-	}, [V, P]), /* @__PURE__ */ s(o, {
+		V && !U.current && (U.current = !0, H >= 0 && P.scrollToIndex(H, { align: "center" }));
+	}, [
+		V,
+		H,
+		P
+	]), /* @__PURE__ */ s(o, {
 		ref: E,
 		sx: {
 			width: "100%",
@@ -55,7 +60,7 @@ var u = 5, d = ({ data: d, columns: f, sx: p = {}, isLoading: m, enableSorting: 
 			sx: {
 				...p,
 				height: "auto",
-				cursor: U ? "pointer" : "default"
+				cursor: W ? "pointer" : "default"
 			},
 			isLoading: m,
 			enableSorting: h,

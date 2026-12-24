@@ -25,11 +25,11 @@ var u = ({ text: { lead: u, value: d }, isUnavailable: f, onEdit: p, onRemove: m
 				variant: "caption",
 				component: "bdi",
 				noWrap: !0,
-				color: "neutral.primary",
+				sx: { color: "neutral.primary" },
 				children: [/* @__PURE__ */ c(o, {
 					variant: "inherit",
 					component: "span",
-					color: "neutral.grey5",
+					sx: { color: "neutral.grey5" },
 					children: [u, " "]
 				}), d === void 0 ? /* @__PURE__ */ s(i, { sx: {
 					display: "inline-block",
@@ -39,12 +39,13 @@ var u = ({ text: { lead: u, value: d }, isUnavailable: f, onEdit: p, onRemove: m
 				} }) : /* @__PURE__ */ s("b", { children: d })]
 			})
 		}), /* @__PURE__ */ s(t, {
-			size: "small",
 			"aria-label": h("Remove filter {{text}}", { text: g }),
 			onClick: m,
 			sx: {
 				color: "neutral.grey5",
-				marginInlineEnd: 1
+				alignSelf: "stretch",
+				flex: "none",
+				width: (e) => e.spacing(7)
 			},
 			children: /* @__PURE__ */ s(r, { children: /* @__PURE__ */ s(e, {}) })
 		})]

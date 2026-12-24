@@ -7,7 +7,7 @@ import { IconButton } from '../../IconButton';
 import { Skeleton } from '../../Skeleton';
 
 import type { PhraseText } from '../filterKinds';
-import { PHRASE_LOADING_HEIGHT, PHRASE_LOADING_WIDTH } from '../sizes';
+import { PHRASE_HEIGHT, PHRASE_LOADING_HEIGHT, PHRASE_LOADING_WIDTH } from '../sizes';
 import * as S from '../style';
 
 type Props = {
@@ -29,8 +29,8 @@ export const FilterPhrase = ({ text: { lead, value }, isUnavailable, onEdit, onR
                 onClick={onEdit}
                 sx={{ minWidth: 0, alignSelf: 'stretch', paddingInlineStart: 2, paddingInlineEnd: 1 }}
             >
-                <Typography variant="caption" component="bdi" noWrap color="neutral.primary">
-                    <Typography variant="inherit" component="span" color="neutral.grey5">
+                <Typography variant="caption" component="bdi" noWrap sx={{ color: 'neutral.primary' }}>
+                    <Typography variant="inherit" component="span" sx={{ color: 'neutral.grey5' }}>
                         {lead}{' '}
                     </Typography>
                     {value === undefined ? (
@@ -48,10 +48,14 @@ export const FilterPhrase = ({ text: { lead, value }, isUnavailable, onEdit, onR
                 </Typography>
             </ButtonBase>
             <IconButton
-                size="small"
                 aria-label={t('Remove filter {{text}}', { text })}
                 onClick={onRemove}
-                sx={{ color: 'neutral.grey5', marginInlineEnd: 1 }}
+                sx={{
+                    color: 'neutral.grey5',
+                    alignSelf: 'stretch',
+                    flex: 'none',
+                    width: (theme) => theme.spacing(PHRASE_HEIGHT),
+                }}
             >
                 <S.SmallIcon>
                     <CloseIcon />

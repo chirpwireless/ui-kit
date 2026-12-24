@@ -18,11 +18,11 @@ export const FieldMenu = ({ fields, applied, onPick }: Props) => {
         <MenuList aria-label={t('Add filter')} autoFocusItem disablePadding>
             {fields.map(({ id, label }) => (
                 <S.FieldMenuItem key={id} onClick={() => onPick(id)}>
-                    <Typography variant="body1" color="neutral.primary">
+                    <Typography variant="body1" sx={{ color: 'neutral.primary' }}>
                         {label}
                     </Typography>
                     {used.has(id) && (
-                        <Typography variant="caption" color="neutral.grey5">
+                        <Typography variant="caption" sx={{ color: 'neutral.grey5' }}>
                             {t('Applied')}
                         </Typography>
                     )}

@@ -1,6 +1,6 @@
 import { TableVirtualizedInfiniteProps } from './TableVirtualizedInfinite';
 export type TableVirtualizedPageProps<TData> = TableVirtualizedInfiniteProps<TData> & {
-    /** The row a person comes back to: the page scrolls to it once, when it first appears. */
+    /** The row a person comes back to: the page scrolls to it if the first rows shown have it, and never later. */
     initialRowId?: string;
 };
 /** Draws only the rows in view of a table that scrolls together with the page around it. */

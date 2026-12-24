@@ -13,11 +13,11 @@ var o = ({ fields: o, applied: s, onPick: c }) => {
 			onClick: () => c(t),
 			children: [/* @__PURE__ */ r(n, {
 				variant: "body1",
-				color: "neutral.primary",
+				sx: { color: "neutral.primary" },
 				children: a
 			}), u.has(t) && /* @__PURE__ */ r(n, {
 				variant: "caption",
-				color: "neutral.grey5",
+				sx: { color: "neutral.grey5" },
 				children: l("Applied")
 			})]
 		}, t))

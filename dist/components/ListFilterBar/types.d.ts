@@ -19,6 +19,12 @@ export type AppliedMultiFilter = {
 };
 export type FilterField = MultiFilterField;
 export type AppliedFilter = AppliedMultiFilter;
+export type EditorProps<Field, Applied> = {
+    field: Field;
+    current?: Applied;
+    maxValues: number;
+    onApply(filter: Applied): void;
+};
 export type QuickChip = {
     id: string;
     label: string;
@@ -34,6 +40,7 @@ export type ListFilterBarProps = {
     chips?: QuickChip[];
     activeChips?: string[];
     fields: FilterField[];
+    /** Every one of them needs its field in `fields`, where its name and its editor come from. */
     applied: AppliedFilter[];
     /** How many values one field takes. */
     maxValues: number;

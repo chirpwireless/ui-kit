@@ -11,7 +11,7 @@ import { DEFAULT_ESTIMATE_SIZE, type TableVirtualizedInfiniteProps } from './Tab
 const OVERSCAN = 5;
 
 export type TableVirtualizedPageProps<TData> = TableVirtualizedInfiniteProps<TData> & {
-    /** The row a person comes back to: the page scrolls to it once, when it first appears. */
+    /** The row a person comes back to: the page scrolls to it if the first rows shown have it, and never later. */
     initialRowId?: string;
 };
 
@@ -51,6 +51,8 @@ export const TableVirtualizedPage = <TData,>({
         ...options,
         enabled: Boolean(scroller),
         getScrollElement: () => scroller ?? null,
+        // A part of the page may be recognized when it is already scrolled, and must stay where it is.
+        initialOffset: () => scroller?.scrollTop ?? 0,
     });
 
     const virtualizer = scroller ? elementVirtualizer : windowVirtualizer;
@@ -72,7 +74,8 @@ export const TableVirtualizedPage = <TData,>({
     const onBottomReachedRef = useRef(onBottomReached);
 
     const isPlaced = scroller !== undefined;
-    const initialIndex = isPlaced && initialRowId ? allRows.findIndex(({ id }) => id === initialRowId) : -1;
+    const isShown = isPlaced && allRows.length > 0;
+    const initialIndex = initialRowId ? allRows.findIndex(({ id }) => id === initialRowId) : -1;
     const isReturnedRef = useRef(false);
 
     const isRowClickable = allRows.length > 0 && Boolean(onRowClick);
@@ -86,11 +89,12 @@ export const TableVirtualizedPage = <TData,>({
     }, [bottomKey]);
 
     useEffect(() => {
-        if (initialIndex < 0 || isReturnedRef.current) return;
+        if (!isShown || isReturnedRef.current) return;
 
         isReturnedRef.current = true;
-        virtualizer.scrollToIndex(initialIndex, { align: 'center' });
-    }, [initialIndex, virtualizer]);
+
+        if (initialIndex >= 0) virtualizer.scrollToIndex(initialIndex, { align: 'center' });
+    }, [isShown, initialIndex, virtualizer]);
 
     return (
         <Box

@@ -1,4 +1,5 @@
 import { InputAdornment, SxProps, type Theme, useTheme } from '@mui/material';
+import type { Ref } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { SearchIcon } from '../../icons';
@@ -14,6 +15,7 @@ type Props = {
     size?: 'small' | 'medium';
     autoFocus?: boolean;
     errorText?: string;
+    inputRef?: Ref<HTMLInputElement>;
 };
 
 export const SearchInput: React.FC<Props> = ({
@@ -24,6 +26,7 @@ export const SearchInput: React.FC<Props> = ({
     size = 'medium',
     autoFocus,
     errorText,
+    inputRef,
 }) => {
     const theme = useTheme();
     const palette = chirpPalette(theme);
@@ -32,6 +35,7 @@ export const SearchInput: React.FC<Props> = ({
     return (
         <S.Search
             type="text"
+            inputRef={inputRef}
             sx={sx}
             value={value}
             onChange={(e) => onChange(e.target.value)}

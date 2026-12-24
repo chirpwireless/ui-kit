@@ -9,3 +9,4 @@ export declare const OPTION_HEIGHT = 9;
 export declare const OPTIONS_MAX_HEIGHT: number;
 export declare const SMALL_ICON = 4;
 export declare const CLOSE_ICON = 5;
+export declare const TOUCH_TARGET = 11;

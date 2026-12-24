@@ -16,7 +16,11 @@ var s = o(r, { shouldForwardProp: (e) => e !== "isUnavailable" })(({ theme: n, i
 		backgroundColor: r ? a(i.alerts.warning, .1) : o,
 		color: i.neutral.primary,
 		overflow: "hidden",
-		"&:focus-within": { borderColor: i.primaryColors.accent }
+		"& .Mui-focusVisible": {
+			outline: `${n.spacing(.5)} solid ${i.primaryColors.accent}`,
+			outlineOffset: n.spacing(-.5),
+			borderRadius: "inherit"
+		}
 	};
 }), c = o(i)(({ theme: e }) => ({
 	minWidth: e.spacing(60),
