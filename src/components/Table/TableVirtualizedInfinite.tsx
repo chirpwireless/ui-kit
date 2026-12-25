@@ -1,17 +1,18 @@
 import { Box, SxProps } from '@mui/material';
 import { Row } from '@tanstack/react-table';
 import { useVirtualizer } from '@tanstack/react-virtual';
-import { useCallback, useEffect, useMemo, useRef } from 'react';
+import { useCallback, useEffect, useRef } from 'react';
 
 import { useDebounceCallback } from '../../hooks/use-debounce-callback';
 
 import { Table } from './components/Table';
 import { useReactTable } from './hooks/useReactTable';
+import { useVirtualTableRows } from './hooks/useVirtualTableRows';
 import { Props as TableProps } from './Table';
 
 export const DEFAULT_ESTIMATE_SIZE = 60;
 
-type Props<TData> = Omit<TableProps<TData>, 'page'> & {
+export type TableVirtualizedInfiniteProps<TData> = Omit<TableProps<TData>, 'page'> & {
     hasNextPage: boolean;
     estimateSize?: number;
     onBottomReached?(): void;
@@ -33,7 +34,7 @@ export const TableVirtualizedInfinite = <TData,>({
     renderEmptyBlock,
     renderExpandableBlock,
     rowSx,
-}: Props<TData>) => {
+}: TableVirtualizedInfiniteProps<TData>) => {
     const virtualizedRef = useRef<HTMLDivElement>(null);
     const debouncedOnBottomReached = useDebounceCallback(onBottomReached, 300);
 
@@ -44,41 +45,21 @@ export const TableVirtualizedInfinite = <TData,>({
         defaultSorting,
     });
 
-    const rowVirtualizer = useVirtualizer({
+    const rowVirtualizer = useVirtualizer<HTMLDivElement, HTMLTableRowElement>({
         count: allRows.length,
         estimateSize: () => estimateSize,
         getScrollElement: () => virtualizedRef?.current ?? null,
         overscan: 5,
     });
 
-    const { measureElement } = rowVirtualizer;
-
-    const virtualRows = rowVirtualizer.getVirtualItems();
-    // Rows out of the DOM still need their room, otherwise the last ones end up below the scroll range
-    const renderedSize = virtualRows.length ? virtualRows[virtualRows.length - 1].end - virtualRows[0].start : 0;
-    const spacerSize = Math.max(rowVirtualizer.getTotalSize() - renderedSize, 0);
-
-    const rows = useMemo(() => {
-        // Rendered rows keep their place in the table flow, so the whole window shares one offset
-        const windowOffset = virtualRows[0]?.start ?? 0;
-
-        return virtualRows.map((virtualRow) => {
-            const row = allRows[virtualRow.index] as Row<TData>;
-            const sxProps = {
-                height: `${estimateSize}px`,
-                transform: `translateY(${windowOffset}px)`,
-            } as SxProps;
-
-            const customRowSx = rowSx?.(row);
-
-            return {
-                ...row,
-                sx: { ...sxProps, ...(customRowSx || {}) },
-                virtualIndex: virtualRow.index,
-                measureRef: measureElement,
-            };
-        });
-    }, [virtualRows, allRows, rowSx, estimateSize, measureElement]);
+    const { rows, spacerSize } = useVirtualTableRows({
+        allRows,
+        virtualRows: rowVirtualizer.getVirtualItems(),
+        totalSize: rowVirtualizer.getTotalSize(),
+        estimateSize,
+        measureRef: rowVirtualizer.measureElement,
+        rowSx,
+    });
 
     const checkAndLoadMore = useCallback(
         (containerRefElement?: HTMLDivElement | null) => {
@@ -139,7 +120,7 @@ export const TableVirtualizedInfinite = <TData,>({
             <Table
                 table={table}
                 rows={rows}
-                spacerSize={rows.length ? spacerSize : undefined}
+                spacerSize={spacerSize}
                 sx={{
                     ...sx,
                     height: rows.length ? 'auto' : '100%',

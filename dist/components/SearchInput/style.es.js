@@ -22,7 +22,8 @@ var i = r(n)(({ theme: n, size: r }) => {
 			"&.Mui-focused fieldset": {
 				borderColor: i.primaryColors.accent,
 				borderWidth: "1px"
-			}
+			},
+			"&.Mui-error fieldset": { borderColor: i.alerts.alert }
 		},
 		"& .MuiOutlinedInput-input": {
 			fontSize: "14px",
@@ -33,7 +34,12 @@ var i = r(n)(({ theme: n, size: r }) => {
 				opacity: 1
 			}
 		},
-		"& .MuiInputAdornment-root": { marginRight: "4px" }
+		"& .MuiInputAdornment-root": { marginRight: "4px" },
+		"& .MuiFormHelperText-root": {
+			...n.typography.caption,
+			color: i.neutral.primary,
+			marginInline: 0
+		}
 	};
 });
 export { i as Search };
