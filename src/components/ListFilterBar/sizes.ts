@@ -21,3 +21,5 @@ export const OPTIONS_MAX_HEIGHT = OPTION_HEIGHT * 7.5;
 export const SMALL_ICON = 4;
 
 export const CLOSE_ICON = 5;
+
+export const TOUCH_TARGET = 11;

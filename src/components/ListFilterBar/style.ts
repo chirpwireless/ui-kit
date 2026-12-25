@@ -31,7 +31,11 @@ export const Phrase = styled(Box, { shouldForwardProp: (prop) => prop !== 'isUna
         backgroundColor: isUnavailable ? alpha(palette.alerts.warning, 0.1) : surface,
         color: palette.neutral.primary,
         overflow: 'hidden',
-        '&:focus-within': { borderColor: palette.primaryColors.accent },
+        '& .Mui-focusVisible': {
+            outline: `${theme.spacing(0.5)} solid ${palette.primaryColors.accent}`,
+            outlineOffset: theme.spacing(-0.5),
+            borderRadius: 'inherit',
+        },
     };
 });
 

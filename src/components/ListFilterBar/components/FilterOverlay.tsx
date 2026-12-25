@@ -1,12 +1,12 @@
 import { Box, Drawer, Popover, Stack, type Theme, useMediaQuery } from '@mui/material';
-import type { ReactNode } from 'react';
+import { type ReactNode, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { CloseIcon } from '../../../icons';
 import { chirpPalette } from '../../../theme/palette';
 import { IconButton } from '../../IconButton';
 
-import { EDITOR_WIDTH } from '../sizes';
+import { CLOSE_ICON, EDITOR_WIDTH, TOUCH_TARGET } from '../sizes';
 import * as S from '../style';
 
 type Props = {
@@ -21,7 +21,9 @@ type Props = {
 /** A popover at the button; a sheet at the bottom of a narrow screen. The caller returns the focus. */
 export const FilterOverlay = ({ anchor, title, variant, children, onClose }: Props) => {
     const { t } = useTranslation('uiKit', { keyPrefix: 'ListFilterBar' });
-    const isNarrow = useMediaQuery((theme: Theme) => theme.breakpoints.down('md'));
+    const isNarrowNow = useMediaQuery((theme: Theme) => theme.breakpoints.down('md'));
+    // The other shape would be another editor, without what the person has ticked in this one.
+    const [isNarrow] = useState(isNarrowNow);
     const dialog = { role: 'dialog', 'aria-label': title } as const;
 
     if (isNarrow) {
@@ -44,7 +46,16 @@ export const FilterOverlay = ({ anchor, title, variant, children, onClose }: Pro
                 }}
             >
                 <Stack direction="row" sx={{ justifyContent: 'flex-end' }}>
-                    <IconButton aria-label={t('Close')} onClick={onClose}>
+                    <IconButton
+                        aria-label={t('Close')}
+                        onClick={onClose}
+                        // A finger gets more room than the icon takes in the layout.
+                        sx={(theme) => ({
+                            width: theme.spacing(TOUCH_TARGET),
+                            height: theme.spacing(TOUCH_TARGET),
+                            margin: theme.spacing((CLOSE_ICON - TOUCH_TARGET) / 2),
+                        })}
+                    >
                         <S.CloseIconBox>
                             <CloseIcon />
                         </S.CloseIconBox>

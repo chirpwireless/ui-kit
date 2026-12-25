@@ -9,20 +9,13 @@ import { Skeleton } from '../../Skeleton';
 
 import { OPTION_HEIGHT } from '../sizes';
 import * as S from '../style';
-import type { AppliedMultiFilter, MultiFilterField } from '../types';
+import type { AppliedMultiFilter, EditorProps, MultiFilterField } from '../types';
 
 const SEARCHABLE_FROM = 9;
 const LOADING_ROWS = 3;
 
-export type EditorProps<Field, Applied> = {
-    field: Field;
-    current?: Applied;
-    maxValues: number;
-    onApply(filter: Applied): void;
-};
-
-const availableValues = ({ values, unavailable = [] }: AppliedMultiFilter) =>
-    values.filter((value) => !unavailable.includes(value));
+const availableValues = ({ values, unavailable = [] }: Partial<AppliedMultiFilter> = {}) =>
+    (values ?? []).filter((value) => !unavailable.includes(value));
 
 export const OptionsEditor = ({
     field,
@@ -31,12 +24,17 @@ export const OptionsEditor = ({
     onApply,
 }: EditorProps<MultiFilterField, AppliedMultiFilter>) => {
     const { t } = useTranslation('uiKit', { keyPrefix: 'ListFilterBar' });
-    const [picked, setPicked] = useState<string[]>(() => (current ? availableValues(current) : []));
+    const [picked, setPicked] = useState(() => availableValues(current));
     const [query, setQuery] = useState('');
-    // A refresh of the page must not move the rows under the pointer.
-    const [optionsWhenOpened] = useState(field.options);
+    // The first ones stay: a refresh of the page must not move the rows under the pointer.
+    const [options, setOptions] = useState(field.options);
 
-    const options = optionsWhenOpened ?? field.options;
+    if (!options && field.options) {
+        setOptions(field.options);
+        // Only now is it known which of the applied values are gone, and nothing could be ticked before.
+        setPicked(availableValues(current));
+    }
+
     const isSearchable = options !== undefined && options.length >= SEARCHABLE_FROM;
     const needle = query.trim().toLowerCase();
     const shown = options?.filter(({ label }) => label.toLowerCase().includes(needle)) ?? [];
@@ -47,7 +45,7 @@ export const OptionsEditor = ({
 
     return (
         <Stack sx={{ gap: 3 }}>
-            <Typography variant="subtitle1" color="neutral.primary">
+            <Typography variant="subtitle1" sx={{ color: 'neutral.primary' }}>
                 {field.label}
             </Typography>
             {isSearchable && (
@@ -76,20 +74,20 @@ export const OptionsEditor = ({
                                 disabled={isFull && !isPicked}
                                 onChange={() => handleToggle(value)}
                             />
-                            <Typography variant="body1" color="neutral.primary" sx={{ overflowWrap: 'anywhere' }}>
+                            <Typography variant="body1" sx={{ color: 'neutral.primary', overflowWrap: 'anywhere' }}>
                                 {label}
                             </Typography>
                         </S.OptionRow>
                     );
                 })}
                 {options !== undefined && shown.length === 0 && (
-                    <Typography variant="body2" color="neutral.grey5">
+                    <Typography variant="body2" sx={{ color: 'neutral.grey5' }}>
                         {t('Nothing matches “{{query}}”', { query: query.trim() })}
                     </Typography>
                 )}
             </S.OptionList>
             {isFull && (
-                <Typography variant="caption" color="neutral.grey5" role="status">
+                <Typography variant="caption" role="status" sx={{ color: 'neutral.grey5' }}>
                     {t('Up to {{limit}} values', { limit: maxValues })}
                 </Typography>
             )}

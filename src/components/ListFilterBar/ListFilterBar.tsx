@@ -1,5 +1,5 @@
 import { Box, Stack, Typography } from '@mui/material';
-import { useRef, useState } from 'react';
+import { Fragment, useId, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { useTranslation } from 'react-i18next';
 
@@ -42,7 +42,9 @@ export const ListFilterBar = ({
     onClear,
 }: ListFilterBarProps) => {
     const { t, i18n } = useTranslation('uiKit', { keyPrefix: 'ListFilterBar' });
+    const searchRef = useRef<HTMLInputElement>(null);
     const addButtonRef = useRef<HTMLButtonElement>(null);
+    const hintId = useId();
     const [open, setOpen] = useState<OpenOverlay | null>(null);
 
     const hasPhrases = applied.length > 0;
@@ -82,7 +84,7 @@ export const ListFilterBar = ({
     };
 
     const handleClear = () => {
-        addButtonRef.current?.focus();
+        (addButtonRef.current ?? searchRef.current)?.focus();
         onClear();
     };
 
@@ -101,6 +103,7 @@ export const ListFilterBar = ({
                 }}
             >
                 <SearchInput
+                    inputRef={searchRef}
                     size="small"
                     value={search}
                     onChange={onSearchChange}
@@ -116,18 +119,26 @@ export const ListFilterBar = ({
                         sx={{ flexWrap: 'wrap', gap: 2 }}
                     >
                         {chips.map(({ id, label, count, hint }) => (
-                            <Tooltip key={id} title={hint ?? ''} describeChild>
-                                <FilterItem
-                                    label={label}
-                                    checked={activeChips.includes(id)}
-                                    onChange={() => onChipToggle?.(id)}
-                                    endAdornmentText={
-                                        count === undefined
-                                            ? undefined
-                                            : new Intl.NumberFormat(i18n.language).format(count)
-                                    }
-                                />
-                            </Tooltip>
+                            <Fragment key={id}>
+                                <Tooltip title={hint ?? ''} describeChild>
+                                    <FilterItem
+                                        label={label}
+                                        checked={activeChips.includes(id)}
+                                        aria-describedby={hint && `${hintId}-${id}`}
+                                        onChange={() => onChipToggle?.(id)}
+                                        endAdornmentText={
+                                            count === undefined
+                                                ? undefined
+                                                : new Intl.NumberFormat(i18n.language).format(count)
+                                        }
+                                    />
+                                </Tooltip>
+                                {hint && (
+                                    <span hidden id={`${hintId}-${id}`}>
+                                        {hint}
+                                    </span>
+                                )}
+                            </Fragment>
                         ))}
                     </Stack>
                 )}
@@ -171,7 +182,7 @@ export const ListFilterBar = ({
             {isFiltered && (
                 // Accent text is for dark surfaces only, so this action keeps the primary color.
                 <Button size="small" variant="text" sx={{ flex: 'none' }} onClick={handleClear}>
-                    <Typography variant="inherit" color="neutral.primary">
+                    <Typography variant="inherit" sx={{ color: 'neutral.primary' }}>
                         {t('Clear filters')}
                     </Typography>
                 </Button>
