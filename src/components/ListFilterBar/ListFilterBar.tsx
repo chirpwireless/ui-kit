@@ -109,7 +109,7 @@ export const ListFilterBar = ({
                     onChange={onSearchChange}
                     placeholder={searchPlaceholder}
                     errorText={searchError}
-                    sx={{ width: { xs: '100%', md: (theme) => theme.spacing(SEARCH_WIDTH) } }}
+                    sx={(theme) => ({ width: { xs: '100%', md: theme.spacing(SEARCH_WIDTH) } })}
                 />
                 {chips.length > 0 && (
                     <Stack
