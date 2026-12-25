@@ -120,7 +120,8 @@ export const ListFilterBar = ({
                     >
                         {chips.map(({ id, label, count, hint }) => (
                             <Fragment key={id}>
-                                <Tooltip title={hint ?? ''} describeChild>
+                                {/* The next row of the header is right below: the hint must neither cover it nor catch its clicks. */}
+                                <Tooltip title={hint ?? ''} describeChild placement="top" disableInteractive>
                                     <FilterItem
                                         label={label}
                                         checked={activeChips.includes(id)}
