@@ -4,6 +4,7 @@ export type FilterItemProps = {
     label: string;
     checked?: boolean;
     endAdornmentText?: string;
+    'aria-describedby'?: string;
     onChange: () => void;
 };
 export declare const FilterItem: React.FC<FilterItemProps>;

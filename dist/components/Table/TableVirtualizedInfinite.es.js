@@ -1,7 +1,8 @@
 import { Table as e } from "./components/Table/index.es.js";
 import { useReactTable as t } from "./hooks/useReactTable.es.js";
 import { useDebounceCallback as n } from "../../hooks/use-debounce-callback.es.js";
-import { useCallback as r, useEffect as i, useMemo as a, useRef as o } from "react";
+import { useVirtualTableRows as r } from "./hooks/useVirtualTableRows.es.js";
+import { useCallback as i, useEffect as a, useRef as o } from "react";
 import { Box as s } from "@mui/material";
 import { jsx as c } from "react/jsx-runtime";
 import { useVirtualizer as l } from "@tanstack/react-virtual";
@@ -17,30 +18,14 @@ var u = 60, d = ({ data: u, columns: d, sx: f = {}, isLoading: p, enableSorting:
 		estimateSize: () => v,
 		getScrollElement: () => w?.current ?? null,
 		overscan: 5
-	}), { measureElement: k } = O, A = O.getVirtualItems(), j = A.length ? A[A.length - 1].end - A[0].start : 0, M = Math.max(O.getTotalSize() - j, 0), N = a(() => {
-		let e = A[0]?.start ?? 0;
-		return A.map((t) => {
-			let n = D[t.index], r = {
-				height: `${v}px`,
-				transform: `translateY(${e}px)`
-			}, i = C?.(n);
-			return {
-				...n,
-				sx: {
-					...r,
-					...i || {}
-				},
-				virtualIndex: t.index,
-				measureRef: k
-			};
-		});
-	}, [
-		A,
-		D,
-		C,
-		v,
-		k
-	]), P = r((e) => {
+	}), { rows: k, spacerSize: A } = r({
+		allRows: D,
+		virtualRows: O.getVirtualItems(),
+		totalSize: O.getTotalSize(),
+		estimateSize: v,
+		measureRef: O.measureElement,
+		rowSx: C
+	}), j = i((e) => {
 		if (!e || p || !_) return;
 		let { scrollHeight: t, scrollTop: n, clientHeight: r } = e;
 		(t - n - r < r * .3 || t <= r) && T?.();
@@ -49,15 +34,15 @@ var u = 60, d = ({ data: u, columns: d, sx: f = {}, isLoading: p, enableSorting:
 		p,
 		_
 	]);
-	i(() => {
-		P(w.current);
-	}, [P]);
-	let F = r((e) => {
-		P(e.target);
-	}, [P]), I = N.length > 0 && !!b;
+	a(() => {
+		j(w.current);
+	}, [j]);
+	let M = i((e) => {
+		j(e.target);
+	}, [j]), N = k.length > 0 && !!b;
 	return /* @__PURE__ */ c(s, {
 		ref: w,
-		onScroll: F,
+		onScroll: M,
 		sx: {
 			height: "100%",
 			overflow: "auto",
@@ -71,12 +56,12 @@ var u = 60, d = ({ data: u, columns: d, sx: f = {}, isLoading: p, enableSorting:
 		},
 		children: /* @__PURE__ */ c(e, {
 			table: E,
-			rows: N,
-			spacerSize: N.length ? M : void 0,
+			rows: k,
+			spacerSize: A,
 			sx: {
 				...f,
-				height: N.length ? "auto" : "100%",
-				cursor: I ? "pointer" : "default"
+				height: k.length ? "auto" : "100%",
+				cursor: N ? "pointer" : "default"
 			},
 			isLoading: p,
 			enableSorting: m,

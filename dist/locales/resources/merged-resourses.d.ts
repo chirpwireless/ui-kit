@@ -89,6 +89,24 @@ export declare const uiKitModule: {
                 "Search location": string;
                 "Search by name": string;
             };
+            ListFilterBar: {
+                "Add filter": string;
+                Applied: string;
+                "Applied filters": string;
+                "Quick filters": string;
+                Apply: string;
+                "Clear filters": string;
+                Close: string;
+                Search: string;
+                "Nothing matches \u201C{{query}}\u201D": string;
+                "{{label}} is": string;
+                "not available": string;
+                "{{count}} not available_one": string;
+                "{{count}} not available_other": string;
+                "Remove filter {{text}}": string;
+                "Too long, not applied (up to {{limit}} characters)": string;
+                "Up to {{limit}} values": string;
+            };
             RangePicker: {
                 "Choose date range": string;
                 "Start date": string;
@@ -216,6 +234,24 @@ export declare const uiKitModule: {
             SearchInput: {
                 "Search location": string;
                 "Search by name": string;
+            };
+            ListFilterBar: {
+                "Add filter": string;
+                Applied: string;
+                "Applied filters": string;
+                "Quick filters": string;
+                Apply: string;
+                "Clear filters": string;
+                Close: string;
+                Search: string;
+                "Nothing matches \u201C{{query}}\u201D": string;
+                "{{label}} is": string;
+                "not available": string;
+                "{{count}} not available_one": string;
+                "{{count}} not available_other": string;
+                "Remove filter {{text}}": string;
+                "Too long, not applied (up to {{limit}} characters)": string;
+                "Up to {{limit}} values": string;
             };
             RangePicker: {
                 "Choose date range": string;
@@ -345,6 +381,24 @@ export declare const uiKitModule: {
                 "Search location": string;
                 "Search by name": string;
             };
+            ListFilterBar: {
+                "Add filter": string;
+                Applied: string;
+                "Applied filters": string;
+                "Quick filters": string;
+                Apply: string;
+                "Clear filters": string;
+                Close: string;
+                Search: string;
+                "Nothing matches \u201C{{query}}\u201D": string;
+                "{{label}} is": string;
+                "not available": string;
+                "{{count}} not available_one": string;
+                "{{count}} not available_other": string;
+                "Remove filter {{text}}": string;
+                "Too long, not applied (up to {{limit}} characters)": string;
+                "Up to {{limit}} values": string;
+            };
             RangePicker: {
                 "Choose date range": string;
                 "Start date": string;
@@ -472,6 +526,24 @@ export declare const uiKitModule: {
             SearchInput: {
                 "Search location": string;
                 "Search by name": string;
+            };
+            ListFilterBar: {
+                "Add filter": string;
+                Applied: string;
+                "Applied filters": string;
+                "Quick filters": string;
+                Apply: string;
+                "Clear filters": string;
+                Close: string;
+                Search: string;
+                "Nothing matches \u201C{{query}}\u201D": string;
+                "{{label}} is": string;
+                "not available": string;
+                "{{count}} not available_one": string;
+                "{{count}} not available_other": string;
+                "Remove filter {{text}}": string;
+                "Too long, not applied (up to {{limit}} characters)": string;
+                "Up to {{limit}} values": string;
             };
             RangePicker: {
                 "Choose date range": string;
@@ -601,6 +673,26 @@ export declare const uiKitModule: {
                 "Search location": string;
                 "Search by name": string;
             };
+            ListFilterBar: {
+                "Add filter": string;
+                Applied: string;
+                "Applied filters": string;
+                "Quick filters": string;
+                Apply: string;
+                "Clear filters": string;
+                Close: string;
+                Search: string;
+                "Nothing matches \u201C{{query}}\u201D": string;
+                "{{label}} is": string;
+                "not available": string;
+                "{{count}} not available_one": string;
+                "{{count}} not available_other": string;
+                "Remove filter {{text}}": string;
+                "Too long, not applied (up to {{limit}} characters)": string;
+                "Up to {{limit}} values": string;
+                "{{count}} not available_few": string;
+                "{{count}} not available_many": string;
+            };
             RangePicker: {
                 "Choose date range": string;
                 "Start date": string;
@@ -645,6 +737,26 @@ export declare const uiKitModule: {
             "Are you sure you want to edit \"{{name}}\" tag?": string;
             "After you edit this tag, the devices it is assigned to will use the updated name.": string;
             "Yes, edit": string;
+        };
+        pt: {
+            ListFilterBar: {
+                "Add filter": string;
+                Applied: string;
+                "Applied filters": string;
+                "Quick filters": string;
+                Apply: string;
+                "Clear filters": string;
+                Close: string;
+                Search: string;
+                "Nothing matches \u201C{{query}}\u201D": string;
+                "{{label}} is": string;
+                "not available": string;
+                "{{count}} not available_one": string;
+                "{{count}} not available_other": string;
+                "Remove filter {{text}}": string;
+                "Too long, not applied (up to {{limit}} characters)": string;
+                "Up to {{limit}} values": string;
+            };
         };
     };
 };

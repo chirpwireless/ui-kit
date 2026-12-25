@@ -4,4 +4,5 @@ export const languages = {
     fr: 'Français',
     es: 'Español',
     ru: 'Русский',
+    pt: 'Português',
 };

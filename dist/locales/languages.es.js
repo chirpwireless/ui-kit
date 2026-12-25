@@ -4,6 +4,7 @@ var e = {
 	de: "Deutsch",
 	fr: "Français",
 	es: "Español",
-	ru: "Русский"
+	ru: "Русский",
+	pt: "Português"
 };
 export { e as languages };

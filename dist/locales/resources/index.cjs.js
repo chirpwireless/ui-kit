@@ -1,1 +1,1 @@
-const e=require("../../merged-resourses-D-VGNgaV.cjs"),t=require("../languages.cjs.js");var n=Object.keys(t.languages).reduce((t,n)=>(Object.keys(e.mergedResources).map(r=>{t[n]={...t[n]??{},[r]:e.mergedResources[r][n]}}),t),{});module.exports=n;
+const e=require("../../merged-resourses-BD4RQM5j.cjs"),t=require("../languages.cjs.js");var n=Object.keys(t.languages).reduce((t,n)=>(Object.keys(e.mergedResources).map(r=>{t[n]={...t[n]??{},[r]:e.mergedResources[r][n]}}),t),{});module.exports=n;

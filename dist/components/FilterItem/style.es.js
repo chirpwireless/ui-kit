@@ -31,7 +31,11 @@ var i = r("label")`
 		userSelect: "none",
 		color: s.neutral.primary,
 		width: "max-content",
-		"&:hover, &:focus-visible": { borderColor: s.borders.secondary },
+		"&:hover": { borderColor: s.borders.secondary },
+		"input:focus-visible + &": {
+			outline: `${n.spacing(.5)} solid ${s.primaryColors.accent}`,
+			outlineOffset: n.spacing(.25)
+		},
 		...i === "small" && {
 			maxHeight: "26px",
 			fontSize: "12px",
